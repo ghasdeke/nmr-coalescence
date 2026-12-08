@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the uncertainty appears in fast exchange – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="This does not mean that the short residence time has no consequences. Its consequence is that there is only one line. From a single stay of one millisecond…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/one-stay.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Where the uncertainty appears in fast exchange – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/one-stay.html">
+<meta property="og:description" content="This does not mean that the short residence time has no consequences. Its consequence is that there is only one line. From a single stay of one millisecond…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Where the uncertainty appears in fast exchange</h1>
+    <p>This does not mean that the short residence time has no consequences. Its consequence is that there is only one
+    line.</p>
+    <p>From a single stay of one millisecond the frequency of a nucleus could be determined only to within about 159&nbsp;Hz,
+    and this is far more than the 10&nbsp;Hz by which the two sites differ. Nothing that the nucleus does during so
+    short a stay can show which of the two sites it is in. In the language of our rule of thumb, the contributions of
+    the two sites move only 0.06&nbsp;rad apart during one stay.</p>
+    <p>Only over many stays can a frequency be determined, and that is the mean frequency.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">rate constant <i>k</i></span><div class="seg" id="segK"><button data-v="200">200</button><button data-v="1000" class="on">1000</button><button data-v="5000">5000 s<sup>−1</sup></button></div></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>site A, half width 1/(2πτ)</span><span class="key"><span class="sw red"></span>site B</span><span class="key"><span class="sw band"></span>line of the model</span></div>
+    <canvas class="plot" id="cLines" data-k="1000" data-x0="-250" data-x1="250" data-limit="sites" data-read="uncert" role="img" aria-label="Two curves several hundred hertz wide, centred at plus and minus 5 hertz, which almost coincide, and the narrow line of the model at the midpoint"></canvas>
+    <div class="readout" id="rLines" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>For each site a line of half width 1/(2πτ), the resolution that one stay of length τ allows, and the line of the model, for Δν = 10 Hz. The dashed line marks half height.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/lines.js"></script>
+</body>
+</html>

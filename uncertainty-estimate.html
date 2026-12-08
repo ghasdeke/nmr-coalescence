@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coalescence estimated from the uncertainty relation – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The uncertainty relation can be used to estimate where coalescence occurs. The two sites can no longer be told apart when the frequency resolution that one…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/uncertainty-estimate.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Coalescence estimated from the uncertainty relation – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/uncertainty-estimate.html">
+<meta property="og:description" content="The uncertainty relation can be used to estimate where coalescence occurs. The two sites can no longer be told apart when the frequency resolution that one…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Coalescence estimated from the uncertainty relation</h1>
+    <p>The uncertainty relation can be used to estimate where coalescence occurs. The two sites can no longer be told
+    apart when the frequency resolution that one stay allows, 1/(2πτ), has become as large as the distance of each
+    site from the midpoint, Δν/2. This gives <i>k</i> = πΔν, compared with the exact value πΔν/√2. The estimate is too
+    large by a factor of √2.</p>
+    <p>What the argument cannot provide is the exact factor, the shape of the lines, and above all the sharpening of
+    the line beyond coalescence. For these we have to follow the phase of the nuclei, as we have done in sections 4 to
+    7.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK"></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>site A, half width 1/(2πτ)</span><span class="key"><span class="sw red"></span>site B</span><span class="key"><span class="sw band"></span>exact line shape</span></div>
+    <canvas class="plot" id="cLines" data-k="31.4" data-kmin="5" data-kmax="100" data-x0="-20" data-x1="20" data-limit="sites" data-read="uncert" role="img" aria-label="Two lines centred at plus and minus 5 hertz whose half width is the uncertainty, together with the exact line shape"></canvas>
+    <div class="readout" id="rLines" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The lines of the two sites with the half width 1/(2πτ), and the exact line shape, for Δν = 10 Hz. At <i>k</i> = πΔν = 31.4 s<sup>−1</sup> each of the two lines reaches half height at the midpoint.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/lines.js"></script>
+</body>
+</html>

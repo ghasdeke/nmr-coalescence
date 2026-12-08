@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The angle at coalescence – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The condition for coalescence can also be written in terms of the angle of section 4. At coalescence The two signals merge when the residence time has…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/coalescence-angle.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The angle at coalescence – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/coalescence-angle.html">
+<meta property="og:description" content="The condition for coalescence can also be written in terms of the angle of section 4. At coalescence The two signals merge when the residence time has…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The angle at coalescence</h1>
+    <p>The condition for coalescence can also be written in terms of the angle of section 4. At coalescence</p>
+    <p class="eq">2πΔν&thinsp;τ<sub>c</sub> = 2√2 ≈ 2.8&nbsp;rad.</p>
+    <p>The two signals merge when the residence time has become so short that, during an average stay, the
+    contributions of the two sites move apart by 2.8 radians, which is a little less than half a revolution.</p>
+    <p>This agrees with the two limits. For two separate lines, the nuclei have to stay in a site long enough for the
+    contributions of the two sites to move many radians apart. For one sharp line, they have to leave so soon that the
+    contributions hardly move apart at all. The changeover comes where they move apart by an angle of the order of
+    one radian, as the rule of thumb of section 3 suggests. The precise value, 2√2, follows only from the
+    complete solution.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK" min="0" max="4500" step="1" data-k="22.2"></div></div>
+    <div class="calc" id="calc" aria-live="polite"></div>
+    <canvas class="plot strip" id="cAngle" data-kc style="margin-top:22px;height:160px" role="img" aria-label="A logarithmic scale of the angle with a mark at 2.8 radians, the angle at coalescence, and a mark at the present value"></canvas>
+    <figcaption><b class="fignum"></b>The angle by which the two sites move apart during one average stay, for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/angle.js"></script>
+</body>
+</html>

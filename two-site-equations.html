@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The equations for the two sites – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="During a short interval dt the quantity a changes for three reasons. For b the same holds with the sense of the precession reversed.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/two-site-equations.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The equations for the two sites – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/two-site-equations.html">
+<meta property="og:description" content="During a short interval dt the quantity a changes for three reasons. For b the same holds with the sense of the precession reversed.">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The equations for the two sites</h1>
+    <p>During a short interval d<i>t</i> the quantity <i>a</i> changes for three reasons.</p>
+    <ol>
+    <li>Precession turns every contribution in site A through the angle πΔν&thinsp;d<i>t</i>, which changes <i>a</i>
+    by iπΔν&thinsp;<i>a</i>&thinsp;d<i>t</i>.</li>
+    <li>A fraction <i>k</i>&thinsp;d<i>t</i> of the nuclei in site A leave and take their contributions with them,
+    which changes <i>a</i> by −<i>ka</i>&thinsp;d<i>t</i>.</li>
+    <li>A fraction <i>k</i>&thinsp;d<i>t</i> of the nuclei in site B arrive and, because an exchange event leaves the
+    phase as it is, bring their contributions with them, which changes <i>a</i> by +<i>kb</i>&thinsp;d<i>t</i>.</li>
+    </ol>
+    <p>For <i>b</i> the same holds with the sense of the precession reversed. Hence</p>
+    <p class="eq"><span class="frac"><span>d<i>a</i></span><span>d<i>t</i></span></span> = (iπΔν −
+    <i>k</i>)&thinsp;<i>a</i> + <i>kb</i>,</p>
+    <p class="eq"><span class="frac"><span>d<i>b</i></span><span>d<i>t</i></span></span> = (−iπΔν −
+    <i>k</i>)&thinsp;<i>b</i> + <i>ka</i>.</p>
+    <p>Equations of this kind were first used by Hahn and Maxwell and are known as the McConnell equations. The figure
+    compares their solution with the sums over simulated nuclei.</p>
+    <p class="source">E. L. Hahn and D. E. Maxwell, <i>Phys. Rev.</i>, 1952, <b>88</b>, 1070; H. M. McConnell,
+    <i>J. Chem. Phys.</i>, 1958, <b>28</b>, 430–431.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">rate constant <i>k</i></span><div class="seg" id="segK"><button data-v="5">5</button><button data-v="22.2" class="on">22.2</button><button data-v="100">100 s<sup>−1</sup></button></div></div><button class="btn" id="bNew">Other nuclei</button></div>
+    <div class="keys"><span class="key"><span class="sw band"></span>solution of the equations</span><span class="key"><span class="sw thin"></span><span><i>x</i> component of <i>a</i>, simulation</span></span><span class="key"><span class="sw red"></span><span><i>y</i> component of <i>a</i>, simulation</span></span></div>
+    <canvas class="plot" id="cAB" role="img" aria-label="The two components of the sum for site A against time: the simulation follows the solution of the equations"></canvas>
+    <div class="readout" id="rAB" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The two components of <i>a</i>(<i>t</i>) for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/exact.js"></script>
+</body>
+</html>

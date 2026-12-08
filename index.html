@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemical exchange in NMR spectra: coalescence and the NMR time scale</title>
+<meta name="description" content="How the coalescence of two NMR signals comes about, explained step by step with interactive figures, for the two methyl signals of dimethylformamide.">
+<link rel="stylesheet" href="css/style.css">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chemical exchange in NMR spectra: coalescence and the NMR time scale">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/">
+<meta property="og:description" content="How the coalescence of two NMR signals comes about, explained step by step with interactive figures, for the two methyl signals of dimethylformamide.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Chemical exchange in NMR spectra: coalescence and the NMR time scale", "url": "https://ghasdeke.github.io/nmr-coalescence/", "description": "How the coalescence of two NMR signals comes about, explained step by step with interactive figures, for the two methyl signals of dimethylformamide.", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "interactive tutorial", "author": {"@type": "Person", "name": "Shadan Ghassemi"}, "about": ["NMR spectroscopy", "chemical exchange", "coalescence", "NMR time scale", "dynamic NMR"], "dateModified": "2026-12-08"}</script>
+</head>
+<body>
+<main>
+  <h1 class="title">Chemical exchange in NMR spectra:<br>coalescence and the NMR time scale</h1>
+
+  <p>In NMR spectroscopy two signals can merge into one when the sample is heated. This happens when nuclei move back
+  and forth between two chemical environments, for example by rotation about a bond or by ring inversion. While this
+  exchange is slow, each environment gives its own signal. When it is fast, there is a single signal at the average
+  position. In between, the signals are broad, and at one particular rate they merge. This merging is called
+  <em>coalescence</em>.</p>
+
+  <p>The exchange is said to be ‘slow on the NMR time scale’ when two signals are seen and ‘fast on the NMR time
+  scale’ when one signal is seen. The broadening of the lines is often related to the energy–time uncertainty relation.
+  At the introductory level such explanations remain heuristic, and an explanation of coalescence that is both well
+  founded and easy to follow is, in our view, missing from introductory textbooks. These pages are meant to fill this
+  gap. They answer the following questions, which have to be answered if coalescence is to be understood:</p>
+  <ul>
+    <li>What is the NMR time scale, and what determines it?</li>
+    <li>Why do the lines become broad, then merge, and then become sharp again as the exchange gets faster, although
+    the lifetimes keep getting shorter?</li>
+    <li>How is the rate constant of the exchange related to the separation of the two signals at coalescence, and how
+    is a barrier obtained from it?</li>
+  </ul>
+
+  <p>The questions are answered for one example, the two methyl signals of <i>N,N</i>-dimethylformamide. The
+  explanation needs only two things: how often a methyl group changes its environment, and what its protons contribute
+  to the NMR signal between two changes. Many of the figures are interactive. The basics of NMR spectroscopy, as they
+  are taught in many textbooks of organic chemistry, are assumed.</p>
+
+  <p class="start"><a href="two-signals.html">Start with page 1 →</a></p>
+
+  <h2 id="contents">Contents</h2>
+  <ol class="toc" id="toc">
+    <li class="sec"><span>1</span><span>Two signals that become one</span></li>
+    <li class="item"><span class="no">1</span><a href="two-signals.html">Two methyl groups, two signals</a></li>
+    <li class="item"><span class="no">2</span><a href="one-expected.html">One signal would be expected</a></li>
+    <li class="item"><span class="no">3</span><a href="hindered-rotation.html">Partial double-bond character</a></li>
+    <li class="item"><span class="no">4</span><a href="barrier.html">The barrier to rotation</a></li>
+    <li class="item"><span class="no">5</span><a href="two-sites.html">Site A and site B</a></li>
+    <li class="item"><span class="no">6</span><a href="exchange.html">Rotation exchanges the two methyl groups</a></li>
+    <li class="item"><span class="no">7</span><a href="heating.html">Heating the sample</a></li>
+    <li class="item"><span class="no">8</span><a href="heating-broad.html">The lines broaden</a></li>
+    <li class="item"><span class="no">9</span><a href="coalescence.html">Coalescence</a></li>
+    <li class="item"><span class="no">10</span><a href="sharp-again.html">One sharp line</a></li>
+    <li class="item"><span class="no">11</span><a href="usual-explanation.html">‘Fast on the NMR time scale’</a></li>
+    <li class="item"><span class="no">12</span><a href="three-questions.html">Three questions</a></li>
+    <li class="sec"><span>2</span><span>How often does a methyl group change sites?</span></li>
+    <li class="item"><span class="no">13</span><a href="rate-constant.html">The rate constant</a></li>
+    <li class="item"><span class="no">14</span><a href="random-stays.html">The stays differ in length</a></li>
+    <li class="item"><span class="no">15</span><a href="first-order-decay.html">The first-order rate law</a></li>
+    <li class="item"><span class="no">16</span><a href="residence-time.html">The mean residence time</a></li>
+    <li class="item"><span class="no">17</span><a href="self-test-residence.html">Self-test: residence times</a></li>
+    <li class="item"><span class="no">18</span><a href="eyring.html">The Eyring equation</a></li>
+    <li class="item"><span class="no">19</span><a href="eyring-factors.html">The two factors of the Eyring equation</a></li>
+    <li class="item"><span class="no">20</span><a href="barrier-height.html">The height of the barrier</a></li>
+    <li class="item"><span class="no">21</span><a href="self-test-eyring.html">Self-test: a rate constant</a></li>
+    <li class="sec"><span>3</span><span>What an NMR spectrum records</span></li>
+    <li class="item"><span class="no">22</span><a href="precession.html">Magnetization and precession</a></li>
+    <li class="item"><span class="no">23</span><a href="nmr-signal.html">The NMR signal</a></li>
+    <li class="item"><span class="no">24</span><a href="chemical-shift.html">Chemical shift</a></li>
+    <li class="item"><span class="no">25</span><a href="shift-in-hertz.html">Shift differences in hertz</a></li>
+    <li class="item"><span class="no">26</span><a href="phase.html">Phase</a></li>
+    <li class="item"><span class="no">27</span><a href="rotating-frame.html">The rotating frame</a></li>
+    <li class="item"><span class="no">28</span><a href="two-phases.html">The two sites in the rotating frame</a></li>
+    <li class="item"><span class="no">29</span><a href="signal.html">The signal is an average</a></li>
+    <li class="item"><span class="no">30</span><a href="signal-oscillation.html">The signal without exchange</a></li>
+    <li class="item"><span class="no">31</span><a href="test-frequency.html">Testing a signal for one frequency</a></li>
+    <li class="item"><span class="no">32</span><a href="in-step.html">When the integral is large</a></li>
+    <li class="item"><span class="no">33</span><a href="spectrum.html">From the integral to the spectrum</a></li>
+    <li class="item"><span class="no">34</span><a href="two-lines.html">The spectrum of the two sites</a></li>
+    <li class="item"><span class="no">35</span><a href="decay.html">Why a line has a width</a></li>
+    <li class="item"><span class="no">36</span><a href="short-signal.html">A signal that decays quickly</a></li>
+    <li class="item"><span class="no">37</span><a href="line-width.html">The width of a line</a></li>
+    <li class="item"><span class="no">38</span><a href="one-radian.html">A rule of thumb: one radian</a></li>
+    <li class="item"><span class="no">39</span><a href="self-test-spectrum.html">Self-test: shifts, widths and phases</a></li>
+    <li class="sec"><span>4</span><span>A model for exchange</span></li>
+    <li class="item"><span class="no">40</span><a href="model.html">The model: two rules</a></li>
+    <li class="item"><span class="no">41</span><a href="phase-kept.html">Exchange leaves the phase unchanged</a></li>
+    <li class="item"><span class="no">42</span><a href="single-nuclei.html">The phases of ten nuclei</a></li>
+    <li class="item"><span class="no">43</span><a href="angle.html">Slow and fast exchange</a></li>
+    <li class="item"><span class="no">44</span><a href="slow-fast-relative.html">Slow or fast depends on the separation</a></li>
+    <li class="item"><span class="no">45</span><a href="program.html">The model as a program</a></li>
+    <li class="item"><span class="no">46</span><a href="program-run.html">Running the program</a></li>
+    <li class="sec"><span>5</span><span>Slow exchange: the lines become broader</span></li>
+    <li class="item"><span class="no">47</span><a href="slow-stay.html">One stay lasts for many revolutions</a></li>
+    <li class="item"><span class="no">48</span><a href="slow-offset.html">The phase of a nucleus that has exchanged</a></li>
+    <li class="item"><span class="no">49</span><a href="slow-lost.html">A nucleus that has exchanged is lost to the signal</a></li>
+    <li class="item"><span class="no">50</span><a href="slow-signal.html">The signal in slow exchange</a></li>
+    <li class="item"><span class="no">51</span><a href="slow-width.html">The width of the lines in slow exchange</a></li>
+    <li class="item"><span class="no">52</span><a href="lifetime-broadening.html">Lifetime broadening</a></li>
+    <li class="item"><span class="no">53</span><a href="slow-limit.html">Where the argument holds</a></li>
+    <li class="item"><span class="no">54</span><a href="self-test-slow.html">Self-test: slow exchange</a></li>
+    <li class="sec"><span>6</span><span>Fast exchange: one sharp line</span></li>
+    <li class="item"><span class="no">55</span><a href="fast-stay.html">Steps in opposite senses cancel</a></li>
+    <li class="item"><span class="no">56</span><a href="fast-mean.html">One line at the mean frequency</a></li>
+    <li class="item"><span class="no">57</span><a href="fast-spread.html">Why the line is not infinitely sharp</a></li>
+    <li class="item"><span class="no">58</span><a href="fast-pairs.html">The difference between two stays</a></li>
+    <li class="item"><span class="no">59</span><a href="random-walk.html">A random walk</a></li>
+    <li class="item"><span class="no">60</span><a href="mean-square-phase.html">The mean square phase</a></li>
+    <li class="item"><span class="no">61</span><a href="fast-signal.html">The signal in fast exchange</a></li>
+    <li class="item"><span class="no">62</span><a href="fast-width.html">The width of the line in fast exchange</a></li>
+    <li class="item"><span class="no">63</span><a href="exchange-narrowing.html">Faster exchange gives a sharper line</a></li>
+    <li class="item"><span class="no">64</span><a href="two-limits.html">The two limits compared</a></li>
+    <li class="item"><span class="no">65</span><a href="self-test-fast.html">Self-test: fast exchange</a></li>
+    <li class="sec"><span>7</span><span>Between the limits: coalescence</span></li>
+    <li class="item"><span class="no">66</span><a href="intermediate.html">Intermediate exchange</a></li>
+    <li class="item"><span class="no">67</span><a href="line-shape.html">The exact line shape</a></li>
+    <li class="item"><span class="no">68</span><a href="quick-return.html">A nucleus that returns quickly</a></li>
+    <li class="item"><span class="no">69</span><a href="lines-move.html">Why the lines move together</a></li>
+    <li class="item"><span class="no">70</span><a href="coalescence-point.html">The coalescence point</a></li>
+    <li class="item"><span class="no">71</span><a href="coalescence-angle.html">The angle at coalescence</a></li>
+    <li class="item"><span class="no">72</span><a href="coalescence-signal.html">Coalescence seen in the signal</a></li>
+    <li class="item"><span class="no">73</span><a href="site-sums.html">The contributions of the two sites</a></li>
+    <li class="item"><span class="no">74</span><a href="two-site-equations.html">The equations for the two sites</a></li>
+    <li class="item"><span class="no">75</span><a href="damped-oscillation.html">The signal as a damped oscillation</a></li>
+    <li class="item"><span class="no">76</span><a href="solution-limits.html">The solution in the two limits</a></li>
+    <li class="item"><span class="no">77</span><a href="coalescence-method.html">From the coalescence temperature to the barrier</a></li>
+    <li class="item"><span class="no">78</span><a href="coalescence-conditions.html">Conditions for the coalescence formula</a></li>
+    <li class="item"><span class="no">79</span><a href="worked-example.html">Worked example: the barrier to rotation in DMF</a></li>
+    <li class="item"><span class="no">80</span><a href="whole-range.html">The whole range of rate constants</a></li>
+    <li class="item"><span class="no">81</span><a href="self-test-coalescence.html">Self-test: coalescence</a></li>
+    <li class="sec"><span>8</span><span>What ‘the NMR time scale’ means</span></li>
+    <li class="item"><span class="no">82</span><a href="time-scale.html">A definition of the NMR time scale</a></li>
+    <li class="item"><span class="no">83</span><a href="time-scale-spectrometer.html">The time scale is not a property of the spectrometer</a></li>
+    <li class="item"><span class="no">84</span><a href="time-scale-pairs.html">Every pair of signals has its own time scale</a></li>
+    <li class="item"><span class="no">85</span><a href="time-scale-example.html">One sample, one temperature, three experiments</a></li>
+    <li class="item"><span class="no">86</span><a href="fast-or-slow.html">Fast or slow depends on the pair of signals</a></li>
+    <li class="item"><span class="no">87</span><a href="other-spectroscopy.html">Other kinds of spectroscopy</a></li>
+    <li class="item"><span class="no">88</span><a href="self-test-time-scale.html">Self-test: the NMR time scale</a></li>
+    <li class="sec"><span>9</span><span>Lifetimes, line widths and the uncertainty principle</span></li>
+    <li class="item"><span class="no">89</span><a href="uncertainty.html">Exchange broadening and the uncertainty principle</a></li>
+    <li class="item"><span class="no">90</span><a href="uncertainty-slow.html">Slow exchange: the lifetime in a site</a></li>
+    <li class="item"><span class="no">91</span><a href="uncertainty-origin.html">What went into this result</a></li>
+    <li class="item"><span class="no">92</span><a href="uncertainty-fast.html">Fast exchange: the residence time gives the wrong width</a></li>
+    <li class="item"><span class="no">93</span><a href="signal-lifetime.html">The lifetime that counts</a></li>
+    <li class="item"><span class="no">94</span><a href="one-stay.html">Where the uncertainty appears in fast exchange</a></li>
+    <li class="item"><span class="no">95</span><a href="moving-window.html">The frequency of a single nucleus</a></li>
+    <li class="item"><span class="no">96</span><a href="uncertainty-estimate.html">Coalescence estimated from the uncertainty relation</a></li>
+    <li class="sec"><span>10</span><span>Summary</span></li>
+    <li class="item"><span class="no">97</span><a href="three-answers.html">The three questions answered</a></li>
+    <li class="item"><span class="no">98</span><a href="summary.html">Summary</a></li>
+    <li class="item"><span class="no">99</span><a href="questions.html">Questions</a></li>
+    <li class="item"><span class="no">100</span><a href="sources.html">Sources and further reading</a></li>
+    <li class="sec"><span></span><span>Interactive model</span></li>
+    <li class="item"><span class="no"></span><a href="simulation.html">The model for any rate constant and any separation of the two signals</a></li>
+  </ol>
+
+  <p class="source" id="status"></p>
+</main>
+<script src="js/core.js"></script>
+<script>
+(function () {
+  let sec = 0, html = '';
+  NMR.PAGES.forEach((p, i) => {
+    if (p.sec !== sec) { sec = p.sec; html += '<li class="sec"><span>' + sec + '</span><span>' + NMR.SECTIONS[sec] + '</span></li>'; }
+    html += '<li class="item"><span class="no">' + (i + 1) + '</span><a href="' + p.file + '">' + p.title + '</a></li>';
+  });
+  sec = 0;
+  NMR.PLANNED.forEach(p => {
+    if (p.sec !== sec) { sec = p.sec; html += '<li class="sec"><span>' + sec + '</span><span>' + NMR.SECTIONS[sec] + '</span><small>in preparation</small></li>'; }
+    html += '<li class="item planned"><span class="no"></span><span>' + p.title + '</span></li>';
+  });
+  html += '<li class="sec"><span></span><span>Interactive model</span></li>' +
+          '<li class="item"><span class="no"></span><a href="simulation.html">The model for any rate constant and any separation of the two signals</a></li>';
+  document.getElementById('toc').innerHTML = html;
+  document.getElementById('status').innerHTML = NMR.PAGES.length + ' pages in ten sections. ' +
+    '<a href="about.html">About these pages</a>.';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow exchange: the lifetime in a site – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In slow exchange each line has the width 1/(πτ) of section 5. Half of this width, is the distance from the centre of the line to the point of half height.…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/uncertainty-slow.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Slow exchange: the lifetime in a site – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/uncertainty-slow.html">
+<meta property="og:description" content="In slow exchange each line has the width 1/(πτ) of section 5. Half of this width, is the distance from the centre of the line to the point of half height.…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Slow exchange: the lifetime in a site</h1>
+    <p>In slow exchange each line has the width 1/(πτ) of section 5. Half of this width,</p>
+    <p class="eq">δν = <span class="frac"><span>1</span><span>2πτ</span></span>,</p>
+    <p>is the distance from the centre of the line to the point of half height. Multiplied by <i>h</i> it becomes an
+    energy, δ<i>E</i> = <i>h</i>&thinsp;δν, and</p>
+    <p class="eq">δ<i>E</i>&thinsp;τ = ħ.</p>
+    <p>This has the form of the energy–time uncertainty relation, with the residence time as the lifetime of the state
+    ‘nucleus in site A’.</p>
+    <p>The energies involved are extremely small. For τ = 1&nbsp;s, δ<i>E</i> =
+    1.05&nbsp;×&nbsp;10<sup>−34</sup>&nbsp;J, or 6.4&nbsp;×&nbsp;10<sup>−11</sup>&nbsp;J&nbsp;mol<sup>−1</sup>.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK"></div></div>
+    <div class="calc" id="calcU" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Half the width of the line, in frequency and in energy, for the mean residence time τ.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/uncert.js"></script>
+</body>
+</html>

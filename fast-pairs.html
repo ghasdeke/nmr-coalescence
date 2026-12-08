@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The difference between two stays – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="To estimate by how much tA and tB typically differ, we group the stays in pairs, one stay in A followed by one stay in B. Each pair contributes to tA − tB…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/fast-pairs.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The difference between two stays – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/fast-pairs.html">
+<meta property="og:description" content="To estimate by how much tA and tB typically differ, we group the stays in pairs, one stay in A followed by one stay in B. Each pair contributes to tA − tB…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The difference between two stays</h1>
+    <p>To estimate by how much <i>t</i><sub>A</sub> and <i>t</i><sub>B</sub> typically differ, we group the stays in
+    pairs, one stay in A followed by one stay in B. Each pair contributes to <i>t</i><sub>A</sub> −
+    <i>t</i><sub>B</sub> the difference <i>d</i> of the two residence times. This difference is as often positive as
+    negative, so its average is zero, but its square is not zero on average.</p>
+    <p>For residence times that follow the first-order rate law, the mean square deviation of a single stay from its
+    mean is τ<sup>2</sup>. For the difference of two independent stays the two contributions add, so that the mean of
+    <i>d</i><sup>2</sup> is 2τ<sup>2</sup>. The figure shows the differences for 20&#8239;000 simulated pairs of stays
+    with τ = 1&nbsp;ms.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn" id="bNew">Other stays</button></div>
+    <div class="keys"><span class="key"><span class="sw band"></span>first-order rate law</span><span class="key"><span class="sw thin"></span>simulated pairs</span></div>
+    <canvas class="plot low" id="cDiff" role="img" aria-label="How often each difference between two stays occurs: a peak at zero that falls off symmetrically on both sides"></canvas>
+    <div class="readout" id="rDiff" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>How often each difference between two successive stays occurs, for τ = 1 ms.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/walk.js"></script>
+</body>
+</html>

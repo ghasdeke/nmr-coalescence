@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The rate constant – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The rotation about the C–⁠N bond is a first-order process, like radioactive decay. This means that in every short interval of time each molecule has the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/rate-constant.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The rate constant – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/rate-constant.html">
+<meta property="og:description" content="The rotation about the C–⁠N bond is a first-order process, like radioactive decay. This means that in every short interval of time each molecule has the…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The rate constant</h1>
+    <p>The rotation about the C–&#8288;N bond is a first-order process, like radioactive decay. This means that in every short interval of time each
+    molecule has the same small probability of rotating, regardless of how long it has already been waiting and of what
+    the other molecules are doing.</p>
+    <p>The rate constant <i>k</i> is this probability per unit time. For <i>k</i> = 1&nbsp;s<sup>−1</sup> the probability that a
+    given methyl group changes sites during one millisecond is 0.001. Out of 1000 methyl groups, one changes sites per
+    millisecond on average. The figure shows 1000 methyl groups and advances by one millisecond at each step.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn primary" id="bStep">Next millisecond</button><button class="btn" id="bRun">Run</button><button class="btn" id="bReset">Start again</button></div>
+    <canvas class="plot low" id="cGrid" role="img" aria-label="A thousand dots, one for each methyl group; in each millisecond about one of them changes sites"></canvas>
+    <div class="readout" id="rGrid" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>A thousand methyl groups, one millisecond at a time, for <i>k</i> = 1 s<sup>−1</sup>. Red: changing now; black: has changed before.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/grid.js"></script>
+</body>
+</html>

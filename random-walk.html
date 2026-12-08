@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A random walk – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In the time t there are about t/(2τ) such pairs. We therefore have to add up a large number of contributions, each of which is as likely to be positive as…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/random-walk.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A random walk – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/random-walk.html">
+<meta property="og:description" content="In the time t there are about t/(2τ) such pairs. We therefore have to add up a large number of contributions, each of which is as likely to be positive as…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>A random walk</h1>
+    <p>In the time <i>t</i> there are about <i>t</i>/(2τ) such pairs. We therefore have to add up a large number of
+    contributions, each of which is as likely to be positive as negative and is independent of the others. A sum of
+    this kind is called a <em>random walk</em>. Its average is zero, and its mean square is the number of steps times
+    the mean square of one step, because in the square of the sum the products of different steps are positive and
+    negative equally often and average to zero. With angle brackets for the average over all nuclei,</p>
+    <p class="eq">⟨(<i>t</i><sub>A</sub> − <i>t</i><sub>B</sub>)<sup>2</sup>⟩ = <span
+    class="frac"><span><i>t</i></span><span>2τ</span></span> × 2τ<sup>2</sup> = τ<i>t</i>.</p>
+    <p class="aside">For two steps, (<i>d</i><sub>1</sub> + <i>d</i><sub>2</sub>)<sup>2</sup> =
+    <i>d</i><sub>1</sub><sup>2</sup> + <i>d</i><sub>2</sub><sup>2</sup> + 2<i>d</i><sub>1</sub><i>d</i><sub>2</sub>.
+    The average of the last term is zero if the steps are independent.</p>
+    <p class="source">A random walk of the phase with steps of fixed length is used for motional narrowing in C. Kittel,
+    <i>Einführung in die Festkörperphysik</i>, Oldenbourg, Munich, ch.&nbsp;13; see also P. J. Hore, <i>Nuclear
+    Magnetic Resonance</i>, 2nd edn, Oxford University Press, 2015, ch.&nbsp;4.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn" id="bNew">Other nuclei</button></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>one nucleus</span><span class="key"><span class="sw other"></span>eleven others</span><span class="key"><span class="sw dash"></span><span>± square root of τ<i>t</i></span></span></div>
+    <canvas class="plot" id="cEnsT" data-k="1000" data-tmax="1" data-n="5000" role="img" aria-label="Twelve irregular lines that start at zero and drift apart slowly, within a pair of dashed curves that widen as the square root of the time"></canvas>
+    <div class="readout" id="rEns" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The time spent in site A minus the time spent in site B for twelve nuclei, for τ = 1 ms.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/ensemble.js"></script>
+</body>
+</html>

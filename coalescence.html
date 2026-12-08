@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coalescence – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="At about 122 °C the two broad lines merge into a single broad line. This is the coalescence, and the temperature at which it occurs is called the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/coalescence.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Coalescence – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/coalescence.html">
+<meta property="og:description" content="At about 122 °C the two broad lines merge into a single broad line. This is the coalescence, and the temperature at which it occurs is called the…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Coalescence</h1>
+    <p>At about 122&nbsp;°C the two broad lines merge into a single broad line. This is the coalescence, and the
+    temperature at which it occurs is called the <em>coalescence temperature</em>, <i>T</i><sub>c</sub>. The figure
+    shows the spectrum at 123&nbsp;°C, just above this temperature.</p>
+    <p>Nothing special happens to the molecules at the coalescence temperature. The rotation only becomes steadily more
+    frequent as the temperature rises. Why the spectrum nevertheless changes from two lines to one at a particular
+    temperature is one of the questions that these pages answer.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sT">temperature: <span class="val" id="vT"></span></label><input type="range" id="sT" min="25" max="160" step="1"></div></div>
+    <canvas class="plot" id="cSpec" data-t="123" data-ref="25" role="img" aria-label="At 123 degrees Celsius the two lines have merged into one broad band"></canvas>
+    <div class="readout" id="rSpec" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>123 °C: the two lines have just merged.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/heating.js"></script>
+</body>
+</html>

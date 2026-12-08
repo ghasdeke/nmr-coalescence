@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A nucleus that has exchanged is lost to the signal – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In slow exchange the moments at which the nuclei exchange are scattered over a time of the order of τ. This is many periods of the difference frequency…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/slow-lost.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A nucleus that has exchanged is lost to the signal – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/slow-lost.html">
+<meta property="og:description" content="In slow exchange the moments at which the nuclei exchange are scattered over a time of the order of τ. This is many periods of the difference frequency…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>A nucleus that has exchanged is lost to the signal</h1>
+    <p>In slow exchange the moments at which the nuclei exchange are scattered over a time of the order of τ. This is
+    many periods of the difference frequency, here one second compared with a tenth of a second. The angles
+    2πΔν&thinsp;<i>t</i><sub>1</sub> of the nuclei that have exchanged are therefore spread evenly over many full
+    revolutions. Their contributions point in all directions and cancel.</p>
+    <p>The figure shows the phases of 300 nuclei as points on a circle. The filled points are nuclei that have not yet
+    exchanged. They form two groups, one for each site, which move round the circle in opposite senses. The open
+    points are nuclei that have exchanged at least once, and they are scattered all round the circle. As time goes on,
+    more nuclei pass from the first kind to the second, and the average of all contributions, the black arrow, becomes
+    shorter.</p>
+    <p>In slow exchange, then, a nucleus that has exchanged is lost to the signal.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sTime">time after the pulse: <span class="val" id="vTime"></span></label><input type="range" id="sTime"></div><button class="btn" id="bPlay">Play</button></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>in site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>in site B</span><span class="key"><span class="ring"></span>has exchanged</span></div>
+    <canvas class="plot round" id="cEns" data-k="1" data-tmax="2" data-n="4000" data-t="0.425" data-form="slow" data-open role="img" aria-label="Points on a circle: two groups of filled points, and open points scattered all round the circle"></canvas>
+    <div class="readout" id="rEns" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The phases of 300 nuclei for <i>k</i> = 1 s<sup>−1</sup> and Δν = 10 Hz. The arrow is the average of 4000 nuclei.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/ensemble.js"></script>
+</body>
+</html>

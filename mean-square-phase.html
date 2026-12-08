@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mean square phase – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The phase of a nucleus is πΔν (tA − tB). Multiplying the result of the last page by (πΔν)2 therefore gives the mean square phase…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/mean-square-phase.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The mean square phase – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/mean-square-phase.html">
+<meta property="og:description" content="The phase of a nucleus is πΔν (tA − tB). Multiplying the result of the last page by (πΔν)2 therefore gives the mean square phase…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The mean square phase</h1>
+    <p>The phase of a nucleus is πΔν&thinsp;(<i>t</i><sub>A</sub> − <i>t</i><sub>B</sub>). Multiplying the result of
+    the last page by (πΔν)<sup>2</sup> therefore gives the mean square phase:</p>
+    <p class="eq">⟨φ<sup>2</sup>⟩ = (πΔν)<sup>2</sup>&thinsp;τ<i>t</i>.</p>
+    <p>The phases of the nuclei drift apart, but only slowly: their typical spread grows as the square root of the
+    time. For <i>k</i> = 1000&nbsp;s<sup>−1</sup> and Δν = 10&nbsp;Hz the root-mean-square phase is 0.31&nbsp;rad
+    (18°) after 0.1&nbsp;s and 0.99&nbsp;rad (57°) after one second. The figure compares the formula with the mean
+    square phase of 5000 simulated nuclei.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn" id="bNew">Other nuclei</button></div>
+    <div class="keys"><span class="key"><span class="sw band"></span>formula</span><span class="key"><span class="sw thin"></span>simulation</span></div>
+    <canvas class="plot" id="cEnsM" data-k="1000" data-tmax="1" data-n="5000" role="img" aria-label="The mean square phase of the simulated nuclei increases in proportion to the time and follows the formula"></canvas>
+    <div class="readout" id="rEns" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The mean square phase for <i>k</i> = 1000 s<sup>−1</sup> and Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/ensemble.js"></script>
+</body>
+</html>

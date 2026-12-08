@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The coalescence point – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The positions of the maxima follow from the line shape. The spectrum is largest where the denominator of the formula is smallest, and this is the case at…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/coalescence-point.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The coalescence point – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/coalescence-point.html">
+<meta property="og:description" content="The positions of the maxima follow from the line shape. The spectrum is largest where the denominator of the formula is smallest, and this is the case at…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The coalescence point</h1>
+    <p>The positions of the maxima follow from the line shape. The spectrum is largest where the denominator of the
+    formula is smallest, and this is the case at</p>
+    <p class="eq">ν<sub>max</sub> = ±<span class="frac"><span>1</span><span>2</span></span>√<span
+    class="root">Δν<sup>2</sup> − 2<i>k</i><sup>2</sup>/π<sup>2</sup></span></p>
+    <p>as long as the expression under the square root is positive. The two maxima approach one another as <i>k</i>
+    increases. They meet at the midpoint when the expression under the square root is zero, that is, when the rate
+    constant has the value</p>
+    <p class="eq"><i>k</i><sub>c</sub> = <span class="frac"><span>πΔν</span><span>√2</span></span> ≈ 2.22&thinsp;Δν.</p>
+    <p>This is the coalescence. For Δν = 10&nbsp;Hz it gives <i>k</i><sub>c</sub> = 22.2&nbsp;s<sup>−1</sup>. For
+    larger rate constants there is a single maximum at the midpoint, and the line becomes narrower, as described in
+    section 6.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="sw thin"></span>formula</span><span class="key"><span class="ring"></span>maxima of the exact line shape</span><span class="key"><span class="sw dash"></span>without exchange</span></div>
+    <canvas class="plot" id="cMax" role="img" aria-label="The frequencies of the two maxima against the rate constant: two branches that meet at the midpoint at 22.2 per second"></canvas>
+    <div class="readout" id="rMax" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The positions of the two maxima of the spectrum for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/overview.js"></script>
+</body>
+</html>

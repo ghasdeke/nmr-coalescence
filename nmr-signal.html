@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The NMR signal – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="From here on the magnetization is drawn as seen along the field. The left-hand part of the figure shows the xy plane of the previous page from above; the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/nmr-signal.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The NMR signal – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/nmr-signal.html">
+<meta property="og:description" content="From here on the magnetization is drawn as seen along the field. The left-hand part of the figure shows the xy plane of the previous page from above; the…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The NMR signal</h1>
+    <p>From here on the magnetization is drawn as seen along the field. The left-hand part of the figure shows the
+    <i>xy</i> plane of the previous page from above; the arrow is the precessing magnetization.</p>
+    <p>The sample is inside a coil whose axis lies along <i>x</i>. Like a rotating bar magnet, the precessing
+    magnetization induces an alternating voltage in this coil. In the form in which the spectrometer records it, the
+    voltage is proportional to the <i>x</i> component of the magnetization. It is largest when the arrow points along
+    +<i>x</i> and zero when the arrow points along <i>y</i>, and it goes through one oscillation for each revolution
+    (right-hand part of the figure).</p>
+    <p>This voltage as a function of time is the NMR signal. The spectrometer records nothing else; the spectrum is
+    calculated from the signal, as described later in this section.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn primary" id="bPlay">Play</button></div>
+    <div class="pair">
+      <canvas class="plot" id="cPrec" role="img" aria-label="The rotating magnetization in the xy plane, seen along the field, with the coil on the x axis"></canvas>
+      <canvas class="plot" id="cVolt" role="img" aria-label="The voltage in the coil oscillates once for every revolution"></canvas>
+    </div>
+    <div class="readout" id="rPrec" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The precessing magnetization, seen along the field, and the voltage it induces in the coil; about a hundred million times slower than at 60 MHz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/precession.js"></script>
+</body>
+</html>

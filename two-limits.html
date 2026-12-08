@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The two limits compared – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In slow exchange every exchange event takes a nucleus out of the signal, and the width of the lines is proportional to k. In fast exchange a single event…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/two-limits.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The two limits compared – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/two-limits.html">
+<meta property="og:description" content="In slow exchange every exchange event takes a nucleus out of the signal, and the width of the lines is proportional to k. In fast exchange a single event…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The two limits compared</h1>
+    <p>In slow exchange every exchange event takes a nucleus out of the signal, and the width of the lines is
+    proportional to <i>k</i>. In fast exchange a single event has almost no effect, because the phase hardly changes
+    between one event and the next, and the width of the line is proportional to 1/<i>k</i>.</p>
+    <p>For DMF at 60&nbsp;MHz the formula for fast exchange gives a width of 1.05&nbsp;Hz at 150&nbsp;°C, where
+    <i>k</i> = 124&nbsp;s<sup>−1</sup>, and of 0.57&nbsp;Hz at 160&nbsp;°C. The lines in the figure are wider than
+    this by the natural line width of 0.3&nbsp;Hz.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sT">temperature: <span class="val" id="vT"></span></label><input type="range" id="sT" min="130" max="160" step="1"></div></div>
+    <canvas class="plot" id="cSpec" data-t="150" data-ref="160" role="img" aria-label="The single methyl line of DMF at 150 degrees Celsius and, narrower, at 160 degrees"></canvas>
+    <div class="readout" id="rSpec" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The methyl signal of DMF at 60 MHz between 130 °C and 160 °C. Grey: 160 °C.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/heating.js"></script>
+</body>
+</html>

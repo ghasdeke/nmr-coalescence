@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked example: the barrier to rotation in DMF – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="In the 60 MHz spectrum of liquid DMF the two methyl signals are 9.1 Hz apart at low temperature, and they coalesce at 119 °C. What is the Gibbs energy of…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/worked-example.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Worked example: the barrier to rotation in DMF – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/worked-example.html">
+<meta property="og:description" content="In the 60 MHz spectrum of liquid DMF the two methyl signals are 9.1 Hz apart at low temperature, and they coalesce at 119 °C. What is the Gibbs energy of…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Worked example: the barrier to rotation in DMF</h1>
+    <p>In the 60&nbsp;MHz spectrum of liquid DMF the two methyl signals are 9.1&nbsp;Hz apart at low temperature, and
+    they coalesce at 119&nbsp;°C. What is the Gibbs energy of activation for the rotation about the C–&#8288;N
+    bond?</p>
+    <p>The rate constant at coalescence is <i>k</i><sub>c</sub> = 2.22 × 9.1&nbsp;s<sup>−1</sup> =
+    20.2&nbsp;s<sup>−1</sup>. At 119&nbsp;°C a methyl group therefore stays in its site for 1/<i>k</i><sub>c</sub> ≈
+    0.05&nbsp;s on average. The Eyring equation, solved for Δ<i>G</i><sup>‡</sup> as in section 2, gives
+    87.1&nbsp;kJ&nbsp;mol<sup>−1</sup>. The steps of the calculation are shown below.</p>
+    <p>Fitting the complete shape of the lines at several temperatures gave 87.9&nbsp;kJ&nbsp;mol<sup>−1</sup>, and
+    at 119&nbsp;°C a rate constant of 15.6&nbsp;s<sup>−1</sup>, about a quarter less than <i>k</i><sub>c</sub>. The
+    real lines are broader than those of the model, mainly because of the coupling to the formyl proton, and near
+    119&nbsp;°C the separation is only about 8.7&nbsp;Hz. Both make the maxima merge at a smaller rate constant.</p>
+    <p>The rate constant enters only through its logarithm: the difference between 20.2 and 15.6&nbsp;s<sup>−1</sup>
+    amounts to 0.8&nbsp;kJ&nbsp;mol<sup>−1</sup>, and even an error of a factor of two in <i>k</i><sub>c</sub> would
+    change Δ<i>G</i><sup>‡</sup> by no more than <i>RT</i>&thinsp;ln&thinsp;2 = 2.3&nbsp;kJ&nbsp;mol<sup>−1</sup>.
+    This is why so simple a method gives useful barriers.</p>
+    <p class="source">Separation, coalescence temperature and line-shape analysis: M. Rabinovitz and A. Pines, <i>J.
+    Am. Chem. Soc.</i>, 1969, <b>91</b>, 1585–1589. Separation near <i>T</i><sub>c</sub> and coupling to the formyl
+    proton: T. Drakenberg, K.-I. Dahlqvist and S. Forsén, <i>J. Phys. Chem.</i>, 1972, <b>76</b>, 2178–2183.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sTc">coalescence temperature: <span class="val" id="vTc"></span></label><input type="range" id="sTc" min="110" max="130" step="1" value="119"></div></div>
+    <div class="calc" id="calcTc" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The Gibbs energy of activation of DMF from the coalescence temperature, for Δν = 9.1 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/tc.js"></script>
+</body>
+</html>

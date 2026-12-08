@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heating the sample – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Heating makes the rotation about the C–⁠N bond more frequent, and this changes the spectrum. The figure shows the two methyl signals at any temperature…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/heating.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Heating the sample – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/heating.html">
+<meta property="og:description" content="Heating makes the rotation about the C–⁠N bond more frequent, and this changes the spectrum. The figure shows the two methyl signals at any temperature…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Heating the sample</h1>
+    <p>Heating makes the rotation about the C–&#8288;N bond more frequent, and this changes the spectrum. The figure shows the
+    two methyl signals at any temperature between 25&nbsp;°C and 160&nbsp;°C. The temperature is set with the slider or
+    with the buttons.</p>
+    <p>As the temperature rises, the two lines first become broader, then merge into one line, and this line then becomes
+    narrower again. The next three pages describe these three stages.</p>
+    <p class="aside">The spectra on these pages are calculated, not measured. They follow from the model explained on
+    these pages, the measured separation of the two signals and the measured barrier to rotation. Each spectrum is drawn
+    to the same height.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sT">temperature: <span class="val" id="vT"></span></label><input type="range" id="sT" min="25" max="160" step="1"></div><div class="ctl"><div class="seg" id="segT"><button data-v="25" class="on">25</button><button data-v="80">80</button><button data-v="100">100</button><button data-v="123">123</button><button data-v="150">150 °C</button></div></div></div>
+    <canvas class="plot" id="cSpec" data-t="25" role="img" aria-label="The two methyl signals of DMF at the chosen temperature"></canvas>
+    <div class="readout" id="rSpec" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The methyl signals of DMF at 60 MHz between 25 °C and 160 °C.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/heating.js"></script>
+</body>
+</html>

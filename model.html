@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The model: two rules – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="We now combine the exchange of section 2 with the precession of section 3. The model consists of two rules. The figure shows one nucleus that follows these…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/model.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The model: two rules – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/model.html">
+<meta property="og:description" content="We now combine the exchange of section 2 with the precession of section 3. The model consists of two rules. The figure shows one nucleus that follows these…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The model: two rules</h1>
+    <p>We now combine the exchange of section 2 with the precession of section 3. The model consists of two rules.</p>
+    <ol>
+      <li>Between two exchange events the contribution of a nucleus precesses steadily: in the rotating frame at the
+      frequency +Δν/2 while its methyl group is in site A, and at −Δν/2 while it is in site B.</li>
+      <li>Exchange events occur at random with the rate constant <i>k</i>. An event takes no time and leaves the phase
+      of the nucleus unchanged. Only the frequency changes, from +Δν/2 to −Δν/2 or the reverse.</li>
+    </ol>
+    <p>The figure shows one nucleus that follows these two rules.</p>
+    <p class="source">The same two rules underlie the first theory of exchange-broadened lines: H. S. Gutowsky, D. W.
+    McCall and C. P. Slichter, <i>J. Chem. Phys.</i>, 1953, <b>21</b>, 279–292.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn primary" id="bPlay">Play</button><div class="ctl wide"><label for="sTime">time: <span class="val" id="vTime"></span></label><input type="range" id="sTime" min="0" max="2000" step="1"></div><button class="btn" id="bNew">Another nucleus</button></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>in site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>in site B</span></div>
+    <canvas class="plot round" id="cRule" data-t="0" role="img" aria-label="An arrow that turns anticlockwise while the nucleus is in site A and clockwise while it is in site B"></canvas>
+    <div class="readout" id="rRule" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>One nucleus in the rotating frame (Δν = 10 Hz, <i>k</i> = 3 s<sup>−1</sup>), eight times slower than in reality.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/rules.js"></script>
+</body>
+</html>

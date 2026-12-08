@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two methyl groups, two signals – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="N,N-Dimethylformamide (DMF) has two methyl groups on its nitrogen atom. At room temperature they give two separate signals in the 1H NMR spectrum, one for…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/two-signals.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Two methyl groups, two signals – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/two-signals.html">
+<meta property="og:description" content="N,N-Dimethylformamide (DMF) has two methyl groups on its nitrogen atom. At room temperature they give two separate signals in the 1H NMR spectrum, one for…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Two methyl groups, two signals</h1>
+    <p><i>N,N</i>-Dimethylformamide (DMF) has two methyl groups on its nitrogen atom. At room temperature they give two
+    separate signals in the <sup>1</sup>H NMR spectrum, one for the three protons of each group. The two signals have the
+    same intensity and are 0.152&nbsp;ppm apart, which is 9.1&nbsp;Hz on a 60&nbsp;MHz spectrometer.</p>
+    <p>When the sample is heated, the two signals become broader and finally merge into a single signal. This is called
+    <em>coalescence</em>. On these pages we explain it step by step, with DMF as the example.</p>
+  </div>
+  <figure class="fig">
+    <svg class="mol small" id="mol" data-mode="plain" viewBox="150 40 230 172" role="img" aria-label="Structural formula of dimethylformamide, HCON(CH3)2"></svg>
+    <canvas class="plot low" id="cSpec" data-t="25" data-note="sep" role="img" aria-label="Two sharp lines of equal height, 9.1 Hz apart"></canvas>
+    <figcaption><b class="fignum"></b>DMF and the signals of its two methyl groups at room temperature (calculated for 60 MHz).</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/dmf.js"></script>
+<script src="js/heating.js"></script>
+</body>
+</html>

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the model yourself – Chemical exchange in NMR spectra</title>
+<style>
+  :root { --ink:#111111; --ink2:#333333; --grid:#e4e4e4; --axis:#555555; --a:#1244b8; --b:#a80f18;
+          --ref:#b4b4b4; --bg:#f5f6f7; --card:#ffffff; --line:#e1e4e8; }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.5 "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", "TeX Gyre Pagella", P052, Georgia, serif; }
+  .wrap { max-width:1200px; margin:0 auto; padding:18px 18px 28px; }
+  h1 { font:700 28px/1.25 Helvetica, Arial, sans-serif; color:#123e70; margin:6px 0 10px; }
+  .lead { margin:0 0 16px; color:var(--ink); max-width:800px; line-height:1.6; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; }
+  .controls { padding:12px 14px 10px; display:flex; flex-wrap:wrap; gap:10px 22px; align-items:flex-end; }
+  .ctl { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  .ctl label, .ctl .lab { font-size:15px; color:var(--ink2); }
+  .ctl .val { font-variant-numeric: tabular-nums; color:var(--ink); font-weight:600; }
+  .ctl input[type=range] { width:230px; max-width:100%; accent-color:#123e70; margin:2px 0 0; }
+  .seg { display:inline-flex; border:1px solid #c9ced4; border-radius:6px; overflow:hidden; }
+  .seg button { border:0; background:#fff; padding:5px 12px; font:inherit; font-size:16px; cursor:pointer; color:var(--ink); }
+  .seg button + button { border-left:1px solid #c9ced4; }
+  .seg button.on { background:#123e70; color:#fff; }
+  button.plain, select { font:inherit; font-size:16px; padding:5px 10px; border:1px solid #c9ced4; border-radius:6px;
+                 background:#fff; color:var(--ink); cursor:pointer; }
+  button.plain:hover, .seg button:not(.on):hover { background:#eef1f4; }
+  .hidden { display:none !important; }
+  .stats { margin-top:10px; padding:10px 14px; display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:8px 20px; }
+  .stat .lab { font-size:15px; color:var(--ink2); }
+  .stat .num { font-size:20px; font-weight:600; font-variant-numeric: tabular-nums; }
+  .stat .sub { font-size:15px; color:var(--ink2); }
+  .gaugebox { margin-top:10px; padding:8px 14px 4px; }
+  .gaugebox .lab { font-size:15px; color:var(--ink2); }
+  #cGauge { width:100%; height:74px; display:block; }
+  .grid { margin-top:10px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width: 860px) { .grid { grid-template-columns:1fr; } }
+  .grid > * { min-width:0; }
+  figure { margin:0; padding:10px 12px 8px; }
+  figcaption { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; margin-bottom:4px; }
+  figcaption b { font-size:17.5px; font-weight:700; }
+  figcaption .cap { font-size:15px; color:var(--ink2); }
+  figcaption .right { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; }
+  canvas.plot { width:100%; height:320px; display:block; }
+  #cCircle { width:100%; height:320px; display:block; }
+  .key { display:inline-flex; align-items:center; gap:5px; font-size:15px; color:var(--ink2); white-space:nowrap; }
+  .sw { display:inline-block; width:24px; height:0; border-top:6px solid var(--ref); }
+  .sw.sim { border-top:2.4px solid var(--a); }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; }
+  .note { font-size:15px; color:var(--ink2); min-height:25px; margin-top:3px; font-variant-numeric: tabular-nums; }
+  .timebar { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-top:4px; }
+  .timebar input[type=range] { flex:1; min-width:120px; accent-color:#123e70; }
+  footer { margin-top:14px; font-size:15px; color:var(--ink2); max-width:1000px; }
+  footer p { margin:0 0 6px; }
+</style>
+<meta name="description" content="Interactive model of two-site chemical exchange: the NMR signal and the spectrum, simulated nucleus by nucleus and calculated exactly, for any rate constant and any separation of the signals.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/simulation.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Try the model yourself – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/simulation.html">
+<meta property="og:description" content="Interactive model of two-site chemical exchange: the NMR signal and the spectrum, simulated nucleus by nucleus and calculated exactly, for any rate constant and any separation of the signals.">
+</head>
+<body>
+<div style="border-bottom:1px solid #dfe2e6;font:14px/1.4 Helvetica,Arial,sans-serif;background:#fff"><div style="padding:14px 28px 12px;display:flex;flex-wrap:wrap;gap:4px 24px"><a href="index.html" style="font-weight:700;color:#123e70;text-decoration:none">Chemical exchange in NMR spectra</a><span style="margin-left:auto;display:flex;gap:24px"><a href="program-run.html" style="color:#5e5e5e;text-decoration:none">← Back to the pages</a><a href="index.html#contents" style="color:#5e5e5e;text-decoration:none">Contents</a></span></div></div>
+<div class="wrap">
+  <h1>Try the model yourself</h1>
+  <p class="lead">Every nucleus follows two rules. Its contribution to the signal precesses at +Δν/2 while it is in
+  site A and at −Δν/2 while it is in site B (rotating frame at the midpoint). Exchange events occur at random with
+  the rate constant <i>k</i>; an event changes the frequency but leaves the phase as it is. The signal is the average
+  of cos φ over all nuclei, and the spectrum is its Fourier transform.</p>
+
+  <div class="card controls">
+    <div class="ctl">
+      <span class="lab">Values</span>
+      <div class="seg" id="modeSeg"><button data-mode="model" class="on">free choice</button><button data-mode="dmf">DMF example</button></div>
+    </div>
+
+    <div class="ctl model-only">
+      <label for="sDnu">separation Δν: <span class="val" id="vDnu"></span></label>
+      <input type="range" id="sDnu" min="0" max="1000" step="1">
+    </div>
+    <div class="ctl model-only">
+      <label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label>
+      <input type="range" id="sK" min="0" max="1000" step="1">
+    </div>
+    <div class="ctl model-only">
+      <span class="lab">set <i>k</i> to</span>
+      <div class="seg"><button id="bSlow">slow</button><button id="bCoal">coalescence</button><button id="bFast">fast</button></div>
+    </div>
+
+    <div class="ctl dmf-only hidden">
+      <label for="selExp">experiment</label>
+      <select id="selExp"></select>
+    </div>
+    <div class="ctl dmf-only hidden">
+      <label for="sT">temperature: <span class="val" id="vT"></span></label>
+      <input type="range" id="sT" min="20" max="220" step="1">
+    </div>
+
+    <div class="ctl">
+      <label for="selW">natural line width</label>
+      <select id="selW"><option value="0">none</option><option value="0.3">0.3 Hz</option><option value="1">1 Hz</option></select>
+    </div>
+    <div class="ctl">
+      <label for="selN">nuclei followed</label>
+      <select id="selN"><option>1000</option><option selected>4000</option><option>20000</option></select>
+    </div>
+    <div class="ctl">
+      <span class="lab">&nbsp;</span>
+      <button class="plain" id="bNew" title="Repeat the simulation with different random numbers">new nuclei</button>
+    </div>
+  </div>
+
+  <div class="card stats" id="stats"></div>
+
+  <div class="card gaugebox">
+    <div class="lab">Angle by which the contributions of the two sites move apart during one average stay, 2πΔν τ (radians)</div>
+    <canvas id="cGauge"></canvas>
+  </div>
+
+  <div class="grid">
+    <figure class="card">
+      <figcaption>
+        <b>Single nuclei</b>
+        <span class="cap">phase of ten nuclei; one is coloured by its site</span>
+        <span class="right">
+          <span class="key"><span class="dot" style="background:var(--a)"></span>site A</span>
+          <span class="key"><span class="dot" style="background:var(--b)"></span>site B</span>
+          <div class="seg" id="zoomSeg"><button data-z="0" class="on">whole signal</button><button data-z="1">first stays</button></div>
+        </span>
+      </figcaption>
+      <canvas class="plot" id="cTrace"></canvas>
+      <div class="note" id="nTrace"></div>
+    </figure>
+
+    <figure class="card">
+      <figcaption>
+        <b>All nuclei at one moment</b>
+        <span class="cap">phases of 300 nuclei; filled: not yet exchanged; arrow: average of all nuclei</span>
+      </figcaption>
+      <canvas id="cCircle"></canvas>
+      <div class="timebar">
+        <button class="plain" id="bPlay">play</button>
+        <input type="range" id="sTime" min="0" max="1000" step="1" value="0" aria-label="time">
+        <span class="note" id="vTime" style="min-width:150px;margin:0"></span>
+      </div>
+    </figure>
+
+    <figure class="card">
+      <figcaption>
+        <b>Signal</b>
+        <span class="cap">average of cos φ</span>
+        <span class="right">
+          <span class="key"><span class="sw"></span>exact</span>
+          <span class="key"><span class="sw sim"></span>simulation</span>
+        </span>
+      </figcaption>
+      <canvas class="plot" id="cSignal"></canvas>
+      <div class="note" id="nSignal"></div>
+    </figure>
+
+    <figure class="card">
+      <figcaption>
+        <b>Spectrum</b>
+        <span class="cap">drawn to the height of the exact line shape; dashed: positions without exchange</span>
+        <span class="right">
+          <span class="key"><span class="sw"></span>exact</span>
+          <span class="key"><span class="sw sim"></span>simulation</span>
+        </span>
+      </figcaption>
+      <canvas class="plot" id="cSpec"></canvas>
+      <div class="note" id="nSpec"></div>
+    </figure>
+  </div>
+
+  <footer>
+    <p><b>How the curves are obtained.</b> Simulation: each nucleus starts with phase zero in site A or B with equal
+    probability; the times between exchange events are drawn from the exponential distribution with mean τ = 1/<i>k</i>,
+    and the phase is advanced exactly between events, so that there is no time-step error. Exact: the solution of the
+    model for an infinite number of nuclei (the line shape is <i>I</i>(ν) = 2<i>k</i>Δν² / [π²(Δν² − 4ν²)² + 16<i>k</i>²ν²] when
+    there is no natural line width). The remaining difference between the two is the statistical scatter of a finite
+    number of nuclei; its size is given below the signal.</p>
+    <p><b>DMF example.</b> Rate constants from the Eyring equation with ΔG<sup>‡</sup> = 87.9 kJ mol<sup>−1</sup>, taken as
+    independent of temperature; separations 0.152 ppm (protons) and 5.0 ppm (carbon-13).</p>
+    <p><a href="checks.html" style="color:inherit">How the calculations were checked</a>. © 2026 Shadan Ghassemi · <a href="about.html" style="color:inherit">About these pages</a> · <a href="legal.html" style="color:inherit">Legal notice (Impressum)</a> · <a href="privacy.html" style="color:inherit">Privacy</a></p>
+  </footer>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+const PI = Math.PI, TWO_PI = 2 * Math.PI;
+const COL = { ink:'#000000', ink2:'#333333', grid:'#e4e4e4', axis:'#555555', A:'#1244b8', B:'#a80f18', ref:'#b4b4b4', other:'#8a8a8a' };
+const FONT = '16px "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", "TeX Gyre Pagella", P052, Georgia, serif';
+const KB = 1.380649e-23, HP = 6.62607015e-34, RGAS = 8.314462618, DG = 87.9e3;
+const EXPERIMENTS = [
+  { id:'h60',  label:'¹H at 60 MHz (Δν = 9.1 Hz)',     dnu: 9.1 },
+  { id:'h400', label:'¹H at 400 MHz (Δν = 60.8 Hz)',   dnu: 0.152 * 400 },
+  { id:'h600', label:'¹H at 600 MHz (Δν = 91.2 Hz)',   dnu: 0.152 * 600 },
+  { id:'c151', label:'¹³C at 150.9 MHz (Δν = 754.5 Hz)', dnu: 5.0 * 150.9 }
+];
+const BUDGET = 4e7;      // upper limit for (nuclei) x (samples + exchange events)
+const NSHOW = 300;       // nuclei drawn on the circle
+const NTRACE = 10;       // nuclei drawn as phase traces
+const MAXJ = 20000;      // exchange events stored per traced nucleus
+
+const st = { mode:'model', dnu:10, k:PI * 10 / Math.SQRT2, w0:0, N:4000, seed:1, tempC:120, exp:'h60',
+             zoom:false, tAnim:0, playing:false };
+
+// ------------------------------------------------------------------ helpers
+const $ = id => document.getElementById(id);
+function sig(x, n) {
+  n = n || 3;
+  if (!isFinite(x)) return '–';
+  if (x === 0) return '0';
+  const a = Math.abs(x);
+  if (a >= 1e6 || a < 1e-4) {
+    const e = Math.floor(Math.log10(a));
+    return (x / Math.pow(10, e)).toFixed(n - 1) + ' × 10' + sup(e);
+  }
+  return String(Number(x.toPrecision(n))).replace('-', '−');
+}
+function sup(e) {
+  const map = { '-':'⁻', '0':'⁰', '1':'¹', '2':'²', '3':'³', '4':'⁴', '5':'⁵', '6':'⁶', '7':'⁷', '8':'⁸', '9':'⁹' };
+  return String(e).split('').map(c => map[c]).join('');
+}
+function fmtTime(t) {
+  if (t === 0) return '0 s';
+  if (t >= 1) return sig(t) + ' s';
+  if (t >= 1e-3) return sig(t * 1e3) + ' ms';
+  if (t >= 1e-6) return sig(t * 1e6) + ' µs';
+  return sig(t * 1e9) + ' ns';
+}
+function ticks(lo, hi, n) {
+  const span = hi - lo, raw = span / Math.max(1, n);
+  const p = Math.pow(10, Math.floor(Math.log10(raw))), e = raw / p;
+  const step = p * (e >= 7.5 ? 10 : e >= 3.5 ? 5 : e >= 1.5 ? 2 : 1);
+  const vals = [];
+  for (let v = Math.ceil(lo / step - 1e-9) * step; v <= hi + 1e-9 * span; v += step) vals.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+  return { vals, step };
+}
+function fmtTick(v, step) {
+  const d = Math.max(0, Math.min(8, -Math.floor(Math.log10(step) + 1e-9)));
+  return v.toFixed(d).replace('-', '−');
+}
+function mulberry32(seed) {
+  let s = seed | 0;
+  return function () {
+    s = (s + 0x6D2B79F5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function kEyring(tempC) { const T = tempC + 273.15; return KB * T / HP * Math.exp(-DG / (RGAS * T)); }
+
+// ------------------------------------------------------------------ the model: exact results
+// a = pi*dnu is half the angular separation; R = pi*w0 the decay rate due to the natural line width.
+function params(k, dnu, w0) {
+  const a = PI * dnu, R = PI * w0, d = k * k - a * a;
+  const Om = d > 0 ? Math.sqrt(d) : 0;
+  const rate = (d > 0 ? a * a / (k + Om) : k) + R;      // slowest decay rate of the signal
+  const T = 6 / rate;                                    // length of the record
+  const dt = Math.min(1 / (4 * dnu), T / 400);
+  const M = Math.ceil(T / dt) + 1;
+  return { k, dnu, w0, a, R, d, Om, rate, T, dt, M, kc: a / Math.SQRT2, tau: 1 / k, angle: 2 * a / k };
+}
+function exactSignal(t, p) {
+  const k = p.k, a = p.a, R = p.R;
+  if (p.d < 0) {
+    const w = Math.sqrt(-p.d);
+    return Math.exp(-(R + k) * t) * (Math.cos(w * t) + k * Math.sin(w * t) / w);
+  }
+  const Om = p.Om;
+  if (Om * t < 1e-4) { const z = Om * t; return Math.exp(-(R + k) * t) * (1 + z * z / 2 + k * t * (1 + z * z / 6)); }
+  const slow = a * a / (k + Om);
+  return 0.5 * (1 + k / Om) * Math.exp(-(R + slow) * t) + 0.5 * (1 - k / Om) * Math.exp(-(R + k + Om) * t);
+}
+// Real part of the Fourier transform of the signal: Re[(z + k) / (z^2 + a^2 - k^2)], z = R + k + i*2*pi*f
+function exactSpectrum(f, p) {
+  const k = p.k, a = p.a, om = TWO_PI * f, zr = p.R + k;
+  const nr = zr + k, ni = om;
+  const dr = zr * zr - om * om + a * a - k * k, di = 2 * zr * om;
+  return (nr * dr + ni * di) / (dr * dr + di * di);
+}
+// position of the maximum for f >= 0 and width at half height
+function lineInfo(p) {
+  const S = f => exactSpectrum(f, p);
+  let lo = 0, hi = 0.75 * p.dnu;
+  for (let i = 0; i < 80; i++) { const m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3; if (S(m1) < S(m2)) lo = m1; else hi = m2; }
+  let fm = 0.5 * (lo + hi); if (fm < 1e-3 * p.dnu || S(fm) - S(0) < 1e-9 * S(0)) fm = 0;   // flat top counts as one line
+  const half = S(fm) / 2;
+  let o1 = fm, o2 = fm + p.dnu; while (S(o2) > half) o2 += p.dnu;
+  for (let i = 0; i < 80; i++) { const m = 0.5 * (o1 + o2); if (S(m) > half) o1 = m; else o2 = m; }
+  const fo = 0.5 * (o1 + o2);
+  if (fm > 0 && S(0) < half) {
+    let i1 = 0, i2 = fm;
+    for (let i = 0; i < 80; i++) { const m = 0.5 * (i1 + i2); if (S(m) < half) i1 = m; else i2 = m; }
+    return { fm, resolved: true, width: fo - 0.5 * (i1 + i2) };
+  }
+  return { fm, resolved: false, width: 2 * fo };
+}
+
+// ------------------------------------------------------------------ the model: simulation
+function makeSim(p, Nwanted, seed) {
+  const cost = p.M + p.k * p.T;
+  const N = Math.min(Nwanted, Math.floor(BUDGET / cost));
+  if (N < 200) return null;
+  const stride = Math.max(1, Math.ceil(p.M / 2000));
+  const Ms = Math.ceil(p.M / stride);
+  const nShow = Math.min(NSHOW, N);
+  return { p, N, n: 0, stride, Ms, nShow, rng: mulberry32(seed),
+           sumC: new Float64Array(p.M), sumS: new Float64Array(p.M), sumC2: new Float64Array(p.M),
+           ph: new Float32Array(nShow * Ms), sg: new Int8Array(nShow * Ms), jumps: [],
+           done: false, spec: null, rms: NaN, rmsExpected: NaN };
+}
+function oneNucleus(S) {
+  const p = S.p, M = p.M, dt = p.dt, k = p.k, w = p.a, rng = S.rng;
+  const i = S.n, store = i < S.nShow, stride = S.stride, Ms = S.Ms;
+  const sumC = S.sumC, sumS = S.sumS, sumC2 = S.sumC2;
+  let s = rng() < 0.5 ? 1 : -1;          // +1: site A, -1: site B
+  let phi = 0, ex = 1, tAbs = 0;
+  let tn = -Math.log(1 - rng()) / k;     // time until the next exchange event
+  let jl = null;
+  if (i < NTRACE) { jl = { s0: s, t: [], complete: true }; S.jumps.push(jl); }
+  for (let j = 0; j < M; j++) {
+    const c = Math.cos(phi);
+    sumC[j] += c; sumC2[j] += c * c; sumS[j] += Math.sin(phi);
+    if (store && j % stride === 0) { const q = i * Ms + (j / stride | 0); S.ph[q] = phi; S.sg[q] = s * ex; }
+    let rem = dt;
+    while (tn < rem) {                   // rule 2: exchange; the phase is left as it is
+      phi += s * w * tn; rem -= tn; tAbs += tn; s = -s; ex = 2;
+      if (jl) { if (jl.t.length < MAXJ) jl.t.push(tAbs); else jl.complete = false; }
+      tn = -Math.log(1 - rng()) / k;
+    }
+    phi += s * w * rem; tn -= rem; tAbs += rem;   // rule 1: precession
+  }
+  S.n++;
+}
+function simSignal(S) {
+  const M = S.p.M, out = new Float64Array(M), n = Math.max(1, S.n);
+  for (let j = 0; j < M; j++) out[j] = S.sumC[j] / n * Math.exp(-S.p.R * j * S.p.dt);
+  return out;
+}
+function finishSim(S) {
+  const p = S.p, M = p.M, n = S.n, sgn = simSignal(S);
+  let d2 = 0, v = 0;
+  for (let j = 0; j < M; j++) {
+    const t = j * p.dt, e = Math.exp(-p.R * t), m = S.sumC[j] / n;
+    const diff = sgn[j] - exactSignal(t, p);
+    d2 += diff * diff;
+    v += (S.sumC2[j] / n - m * m) * e * e / n;
+  }
+  S.rms = Math.sqrt(d2 / M); S.rmsExpected = Math.sqrt(v / M);
+  const grid = freqGrid(p), spec = new Float64Array(grid.length);
+  for (let q = 0; q < grid.length; q++) spec[q] = cosTransform(sgn, p.dt, grid[q]);
+  S.grid = grid; S.spec = spec; S.done = true;
+}
+// sum of s(t) cos(2 pi f t) dt, with half weight for the first point
+function cosTransform(s, dt, f) {
+  const th = TWO_PI * f * dt, c1 = Math.cos(th);
+  let cm = 1, c = c1, acc = 0.5 * s[0];
+  for (let j = 1; j < s.length; j++) { acc += s[j] * c; const cn = 2 * c1 * c - cm; cm = c; c = cn; }
+  return acc * dt;
+}
+// frequencies at which the spectrum is drawn: uniform, plus extra points around the lines
+function freqGrid(p) {
+  const F = p.dnu, g = [];
+  for (let i = 0; i <= 600; i++) g.push(-F + 2 * F * i / 600);
+  const hw = p.rate / TWO_PI, q = p.dnu * p.dnu - 2 * p.k * p.k / (PI * PI);
+  const centres = q > 0 ? [0.5 * Math.sqrt(q), -0.5 * Math.sqrt(q), 0] : [0];
+  const offs = [];
+  for (let u = 0.1; u <= 3.001; u += 0.1) offs.push(u);
+  for (let u = 3.6; u < 120; u *= 1.25) offs.push(u);
+  for (const c of centres) { g.push(c); for (const u of offs) { g.push(c + u * hw); g.push(c - u * hw); } }
+  return Float64Array.from(g.filter(f => f >= -F && f <= F).sort((x, y) => x - y));
+}
+
+// ------------------------------------------------------------------ drawing: a plot with a buffer for the static part
+class Panel {
+  constructor(id) {
+    this.cv = $(id); this.ctx = this.cv.getContext('2d');
+    this.buf = document.createElement('canvas'); this.g = this.buf.getContext('2d');
+    this.m = { l: 72, r: 16, t: 12, b: 54 }; this.hover = null; this.onPresent = null;
+    this.cv.addEventListener('mousemove', e => { const r = this.cv.getBoundingClientRect(); this.hover = e.clientX - r.left; this.present(); });
+    this.cv.addEventListener('mouseleave', () => { this.hover = null; this.present(); });
+  }
+  resize() {
+    const r = this.cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    this.W = Math.max(220, r.width); this.H = Math.max(120, r.height); this.dpr = dpr;
+    for (const c of [this.cv, this.buf]) { c.width = Math.round(this.W * dpr); c.height = Math.round(this.H * dpr); }
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  scale(x0, x1, y0, y1) { this.x0 = x0; this.x1 = x1; this.y0 = y0; this.y1 = y1; }
+  get pw() { return this.W - this.m.l - this.m.r; }
+  get ph() { return this.H - this.m.t - this.m.b; }
+  X(x) { return this.m.l + (x - this.x0) / (this.x1 - this.x0) * this.pw; }
+  Y(y) { return this.H - this.m.b - (y - this.y0) / (this.y1 - this.y0) * this.ph; }
+  xInv(px) { return this.x0 + (px - this.m.l) / this.pw * (this.x1 - this.x0); }
+  axes(xl, yl) {
+    const g = this.g, m = this.m, W = this.W, H = this.H;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    const xt = ticks(this.x0, this.x1, Math.max(3, Math.floor(this.pw / 100)));
+    const yt = ticks(this.y0, this.y1, Math.max(3, Math.floor(this.ph / 56)));
+    g.lineWidth = 1; g.strokeStyle = COL.grid; g.beginPath();
+    for (const v of xt.vals) { const x = Math.round(this.X(v)) + 0.5; g.moveTo(x, m.t); g.lineTo(x, H - m.b); }
+    for (const v of yt.vals) { const y = Math.round(this.Y(v)) + 0.5; g.moveTo(m.l, y); g.lineTo(W - m.r, y); }
+    g.stroke();
+    g.strokeStyle = COL.axis; g.lineWidth = 1.3; g.beginPath();
+    g.moveTo(m.l + 0.5, m.t); g.lineTo(m.l + 0.5, H - m.b + 0.5); g.lineTo(W - m.r, H - m.b + 0.5); g.stroke();
+    g.font = FONT; g.fillStyle = COL.ink; g.textAlign = 'center'; g.textBaseline = 'top';
+    for (const v of xt.vals) g.fillText(fmtTick(v, xt.step), this.X(v), H - m.b + 8);
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (const v of yt.vals) g.fillText(fmtTick(v, yt.step), m.l - 9, this.Y(v));
+    g.fillStyle = COL.ink; g.textAlign = 'center'; g.textBaseline = 'bottom';
+    g.fillText(xl, m.l + this.pw / 2, H - 3);
+    if (yl) { g.save(); g.translate(14, m.t + this.ph / 2); g.rotate(-PI / 2); g.textBaseline = 'middle'; g.fillText(yl, 0, 0); g.restore(); }
+  }
+  clip(g) { g.beginPath(); g.rect(this.m.l, this.m.t, this.pw, this.ph); g.clip(); }
+  line(n, xf, yf, color, lw, dash) {
+    const g = this.g; g.save(); this.clip(g); g.beginPath();
+    for (let i = 0; i < n; i++) { const x = this.X(xf(i)), y = this.Y(yf(i)); if (i) g.lineTo(x, y); else g.moveTo(x, y); }
+    g.strokeStyle = color; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round'; if (dash) g.setLineDash(dash);
+    g.stroke(); g.restore();
+  }
+  message(text) {
+    const g = this.g; g.font = FONT; g.fillStyle = COL.ink2; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(text, this.m.l + this.pw / 2, this.m.t + this.ph / 2);
+  }
+  present() {
+    const c = this.ctx; c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, this.cv.width, this.cv.height); c.drawImage(this.buf, 0, 0); c.restore();
+    if (this.onPresent) this.onPresent(c);
+  }
+  vline(c, x, color) {
+    const px = Math.round(this.X(x)) + 0.5;
+    if (px < this.m.l || px > this.W - this.m.r) return;
+    c.save(); c.strokeStyle = color; c.lineWidth = 1; c.beginPath(); c.moveTo(px, this.m.t); c.lineTo(px, this.H - this.m.b); c.stroke(); c.restore();
+  }
+  tag(c, text) {
+    c.save(); c.font = FONT; const w = c.measureText(text).width + 12;
+    const x = this.W - this.m.r - w - 2, y = this.m.t + 3;
+    c.fillStyle = 'rgba(255,255,255,0.94)'; c.fillRect(x, y, w, 26);
+    c.fillStyle = COL.ink; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(text, x + 6, y + 13); c.restore();
+  }
+}
+
+let pTrace, pSignal, pSpec, sim = null, simNote = '', runToken = 0, simTimer = null, lastDraw = 0;
+let cur = null;          // parameters for the current settings
+let tUnit = 1, tLabel = 'time (s)';
+
+function setTimeUnit() { if (cur.T < 2) { tUnit = 1000; tLabel = 'time (ms)'; } else { tUnit = 1; tLabel = 'time (s)'; } }
+
+// ---- signal
+function drawSignal() {
+  const P = pSignal, p = cur, g = P.g;
+  const nx = Math.min(Math.max(3 * p.M, 800), 20000);
+  const ex = new Float64Array(nx); let mn = 0;
+  for (let i = 0; i < nx; i++) { ex[i] = exactSignal(p.T * i / (nx - 1), p); if (ex[i] < mn) mn = ex[i]; }
+  const periods = p.d < 0 ? Math.sqrt(-p.d) / TWO_PI * p.T : 0;
+  P.scale(0, p.T * tUnit, Math.min(-0.06, 1.1 * mn), 1.06);
+  P.axes(tLabel, 'signal');
+  if (periods > 300) {             // too many oscillations to draw: show the envelope instead
+    const amp = Math.sqrt(1 + p.k * p.k / (-p.d));
+    g.save(); P.clip(g); g.beginPath();
+    for (let i = 0; i <= 200; i++) { const t = p.T * i / 200; g.lineTo(P.X(t * tUnit), P.Y(amp * Math.exp(-(p.R + p.k) * t))); }
+    for (let i = 200; i >= 0; i--) { const t = p.T * i / 200; g.lineTo(P.X(t * tUnit), P.Y(-amp * Math.exp(-(p.R + p.k) * t))); }
+    g.closePath(); g.fillStyle = '#d2d2d2'; g.fill(); g.restore();
+  } else {
+    P.line(nx, i => p.T * i / (nx - 1) * tUnit, i => ex[i], COL.ref, 6);
+  }
+  if (p.d < 0 && p.k < 0.5 * p.a) {  // decay of the amplitude in slow exchange
+    for (const sgn of [1, -1]) P.line(120, i => p.T * i / 119 * tUnit, i => sgn * Math.exp(-(p.R + p.k) * p.T * i / 119), COL.ink2, 1.2, [5, 4]);
+  }
+  let note = simNote;
+  if (sim && sim.n > 0) {
+    const s = simSignal(sim);
+    P.line(p.M, i => i * p.dt * tUnit, i => s[i], COL.A, 1.8);
+    note = sim.done
+      ? sim.N + ' nuclei. Deviation of the simulation from the exact signal (root mean square): ' + sig(sim.rms, 2) +
+        '; expected from the scatter of ' + sim.N + ' nuclei: ' + sig(sim.rmsExpected, 2) + '.'
+      : 'Adding up nuclei: ' + sim.n + ' of ' + sim.N + ' …';
+  }
+  $('nSignal').textContent = note;
+  P.onPresent = c => {
+    P.vline(c, st.tAnim * tUnit, 'rgba(25,25,25,0.45)');
+    if (P.hover !== null) {
+      const t = P.xInv(P.hover) / tUnit;
+      if (t >= 0 && t <= p.T) {
+        P.vline(c, t * tUnit, COL.ink2);
+        let txt = 't = ' + fmtTime(t) + '   exact ' + exactSignal(t, p).toFixed(3);
+        if (sim && sim.n > 0) { const j = Math.min(p.M - 1, Math.round(t / p.dt)); txt += '   simulation ' + (sim.sumC[j] / sim.n * Math.exp(-p.R * j * p.dt)).toFixed(3); }
+        P.tag(c, txt);
+      }
+    }
+  };
+  P.present();
+}
+
+// ---- spectrum
+function drawSpec() {
+  const P = pSpec, p = cur, g = P.g;
+  const grid = freqGrid(p), n = grid.length, ex = new Float64Array(n); let mx = 0;
+  for (let i = 0; i < n; i++) { ex[i] = exactSpectrum(grid[i], p); if (ex[i] > mx) mx = ex[i]; }
+  P.scale(-p.dnu, p.dnu, -0.06, 1.14);
+  P.axes('frequency relative to the midpoint (Hz)', 'intensity');
+  g.save(); P.clip(g); g.strokeStyle = COL.ink2; g.setLineDash([5, 4]); g.lineWidth = 1.2; g.beginPath();
+  for (const f of [-p.dnu / 2, p.dnu / 2]) { const x = Math.round(P.X(f)) + 0.5; g.moveTo(x, P.Y(1.12)); g.lineTo(x, P.Y(0)); }
+  g.stroke(); g.restore();
+  P.line(n, i => grid[i], i => ex[i] / mx, COL.ref, 6);
+  if (sim && sim.done) P.line(sim.grid.length, i => sim.grid[i], i => sim.spec[i] / mx, COL.A, 1.8);
+  const li = lineInfo(p);
+  let note = li.resolved
+    ? 'Two lines at ±' + sig(li.fm) + ' Hz, each ' + sig(li.width) + ' Hz wide at half height.'
+    : (li.fm > 0 ? 'Two maxima at ±' + sig(li.fm) + ' Hz that are not separated at half height; overall width ' + sig(li.width) + ' Hz.'
+                 : 'One line at the midpoint, ' + sig(li.width) + ' Hz wide at half height.');
+  if (li.fm === 0 && p.d < 0) note += ' The signal still oscillates (k < πΔν).';
+  $('nSpec').textContent = note;
+  P.onPresent = c => {
+    if (P.hover !== null) {
+      const f = P.xInv(P.hover);
+      if (f >= -p.dnu && f <= p.dnu) { P.vline(c, f, COL.ink2); P.tag(c, 'ν = ' + sig(f) + ' Hz   exact ' + (exactSpectrum(f, p) / mx).toFixed(3)); }
+    }
+  };
+  P.present();
+}
+
+// ---- single nuclei
+function traceFromJumps(jl, w, tEnd) {
+  const ts = [0], ph = [0], ss = []; let s = jl.s0, t = 0, phi = 0;
+  for (const tj of jl.t) {
+    if (tj >= tEnd) break;
+    phi += s * w * (tj - t); t = tj; ss.push(s); s = -s; ts.push(t); ph.push(phi);
+  }
+  phi += s * w * (tEnd - t); ss.push(s); ts.push(tEnd); ph.push(phi);
+  return { ts, ph, ss };
+}
+function drawTrace() {
+  const P = pTrace, p = cur, g = P.g;
+  const tEnd = st.zoom ? Math.min(p.T, 12 * p.tau) : p.T;
+  const tr = [];
+  if (sim) {
+    const nTr = Math.min(NTRACE, sim.n);
+    for (let i = 0; i < nTr; i++) {
+      const jl = sim.jumps[i];
+      if (jl.complete || (jl.t.length && jl.t[jl.t.length - 1] >= tEnd)) tr.push(traceFromJumps(jl, p.a, tEnd));
+      else {                                // too many events: use the stored samples
+        const ts = [], ph = [], ss = [], step = p.dt * sim.stride;
+        for (let j = 0; j < sim.Ms && j * step <= tEnd; j++) { ts.push(j * step); ph.push(sim.ph[i * sim.Ms + j]); ss.push(sim.sg[i * sim.Ms + j] > 0 ? 1 : -1); }
+        tr.push({ ts, ph, ss });
+      }
+    }
+  }
+  let ym = 0.02;
+  for (const T of tr) for (const v of T.ph) { const r = Math.abs(v) / TWO_PI; if (r > ym) ym = r; }
+  ym *= 1.15;
+  const m0 = P.m.t; P.m.t = 30;             // room for the strip that shows the site
+  P.scale(0, tEnd * tUnit, -ym, ym);
+  P.axes(tLabel, 'phase (revolutions)');
+  for (const sgn of [1, -1]) P.line(2, i => i * tEnd * tUnit, i => sgn * p.dnu / 2 * i * tEnd, COL.ink2, 1.2, [5, 4]);
+  if (!tr.length) P.message(simNote || '…');
+  for (let q = tr.length - 1; q >= 1; q--) { const T = tr[q]; P.line(T.ts.length, i => T.ts[i] * tUnit, i => T.ph[i] / TWO_PI, COL.other, 1.2); }
+  if (tr.length) {
+    const T = tr[0];
+    g.save(); P.clip(g); g.lineWidth = 3; g.lineJoin = 'round'; g.lineCap = 'round';
+    for (const sgn of [1, -1]) {
+      g.strokeStyle = sgn > 0 ? COL.A : COL.B; g.beginPath();
+      for (let i = 0; i < T.ts.length - 1; i++) if (T.ss[i] === sgn) { g.moveTo(P.X(T.ts[i] * tUnit), P.Y(T.ph[i] / TWO_PI)); g.lineTo(P.X(T.ts[i + 1] * tUnit), P.Y(T.ph[i + 1] / TWO_PI)); }
+      g.stroke();
+    }
+    g.restore();
+    for (let i = 0; i < T.ts.length - 1; i++) {   // strip: site of the coloured nucleus
+      const x1 = P.X(T.ts[i] * tUnit), x2 = P.X(T.ts[i + 1] * tUnit);
+      g.fillStyle = T.ss[i] > 0 ? COL.A : COL.B; g.fillRect(x1, 6, Math.max(0.6, x2 - x1), 14);
+    }
+  }
+  P.m.t = m0;
+  const stays = p.k * tEnd;
+  $('nTrace').textContent = 'Mean residence time τ = ' + fmtTime(p.tau) + '; the window shown covers about ' + sig(stays, 2) +
+    ' stays. Dashed: a nucleus that never exchanges.';
+  P.onPresent = c => { const m = P.m.t; P.m.t = 30; P.vline(c, st.tAnim * tUnit, 'rgba(25,25,25,0.45)'); P.m.t = m; };
+  P.present();
+}
+
+// ---- all nuclei on the circle
+function drawCircle() {
+  const cv = $('cCircle'), r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = r.width, H = r.height, cx = W / 2, cy = H / 2 + 2, rad = Math.min(W, H) / 2 - 34;
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  c.strokeStyle = COL.axis; c.lineWidth = 1.3; c.beginPath();
+  c.moveTo(cx - rad - 14, cy + 0.5); c.lineTo(cx + rad + 14, cy + 0.5); c.moveTo(cx + 0.5, cy - rad - 14); c.lineTo(cx + 0.5, cy + rad + 14); c.stroke();
+  c.strokeStyle = COL.grid; c.beginPath(); c.arc(cx, cy, rad, 0, TWO_PI); c.stroke();
+  c.font = 'italic ' + FONT; c.fillStyle = COL.ink; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('x', cx + rad + 19, cy);
+  c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText('y', cx, cy - rad - 15); c.font = FONT;
+  const p = cur;
+  if (!sim || sim.n === 0) { c.fillStyle = COL.ink2; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(simNote || '…', cx, cy + rad / 2); $('vTime').textContent = ''; return; }
+  const js = Math.min(sim.Ms - 1, Math.round(st.tAnim / (p.dt * sim.stride)));
+  const j = Math.min(p.M - 1, js * sim.stride);
+  const nS = Math.min(sim.nShow, sim.n);
+  c.lineWidth = 1.2;
+  for (let i = 0; i < nS; i++) {
+    const phi = sim.ph[i * sim.Ms + js], code = sim.sg[i * sim.Ms + js];
+    const rr = rad * (1 + 0.09 * ((i * 0.6180339887) % 1 - 0.5));   // small radial offset, so that points in a group remain visible
+    const x = cx + rr * Math.cos(phi), y = cy - rr * Math.sin(phi), col = code > 0 ? COL.A : COL.B;
+    c.beginPath(); c.arc(x, y, 3.6, 0, TWO_PI);
+    if (Math.abs(code) === 1) { c.fillStyle = col; c.globalAlpha = 0.85; c.fill(); c.globalAlpha = 1; }
+    else { c.strokeStyle = col; c.stroke(); }
+  }
+  const ax = sim.sumC[j] / sim.n, ay = sim.sumS[j] / sim.n;
+  const x2 = cx + rad * ax, y2 = cy - rad * ay, len = Math.hypot(x2 - cx, y2 - cy);
+  c.strokeStyle = COL.ink; c.fillStyle = COL.ink; c.lineWidth = 4; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(cx, cy); c.lineTo(x2, y2); c.stroke();
+  if (len > 14) {
+    const ux = (x2 - cx) / len, uy = (y2 - cy) / len;
+    c.beginPath(); c.moveTo(x2 + 8 * ux, y2 + 8 * uy); c.lineTo(x2 - 8 * ux + 7 * uy, y2 - 8 * uy - 7 * ux); c.lineTo(x2 - 8 * ux - 7 * uy, y2 - 8 * uy + 7 * ux); c.closePath(); c.fill();
+  } else { c.beginPath(); c.arc(cx, cy, 4.5, 0, TWO_PI); c.fill(); }
+  $('vTime').textContent = 't = ' + fmtTime(j * p.dt) + ',  average of cos φ = ' + ax.toFixed(2);
+}
+
+// ---- gauge for the angle 2 pi dnu tau
+function drawGauge() {
+  const cv = $('cGauge'), r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = r.width, H = r.height, pad = 46, y = 37, hi = 3, lo = -3, narrow = W < 760;
+  const X = v => pad + (hi - Math.log10(v)) / (hi - lo) * (W - 2 * pad);
+  c.clearRect(0, 0, W, H); c.font = FONT;
+  c.fillStyle = '#eceef0'; c.fillRect(X(1000), y - 4, X(0.001) - X(1000), 8);
+  c.fillStyle = '#d5d9de'; c.fillRect(X(10), y - 4, X(0.5) - X(10), 8);   // intermediate exchange
+  c.fillStyle = COL.ink2; c.textAlign = 'center'; c.textBaseline = 'top';
+  for (const v of [1000, 100, 10, 1, 0.1, 0.01, 0.001]) { c.fillRect(Math.round(X(v)), y - 4, 1, 12); if (!narrow || Math.round(Math.log10(v)) % 2 !== 0) c.fillText(String(v), X(v), y + 10); }
+  c.textBaseline = 'bottom';
+  c.textAlign = 'left'; c.fillText(narrow ? 'slow' : 'slow exchange: two lines', pad, y - 10);
+  c.textAlign = 'right'; c.fillText(narrow ? 'fast' : 'fast exchange: one line', W - pad, y - 10);
+  const xc = X(2 * Math.SQRT2);
+  c.fillStyle = COL.ink; c.fillRect(Math.round(xc), y - 8, 1.5, 16); c.textAlign = 'center'; c.fillText(narrow ? 'coalescence' : 'coalescence, 2√2', xc, y - 10);
+  const ang = Math.min(1000, Math.max(0.001, cur.angle)), xm = X(ang);
+  c.beginPath(); c.moveTo(xm, y - 5); c.lineTo(xm - 6, y - 15); c.lineTo(xm + 6, y - 15); c.closePath(); c.fillStyle = COL.B; c.fill();
+  c.fillRect(Math.round(xm) - 0.5, y - 6, 1.5, 12);
+}
+
+// ---- numbers
+function drawStats() {
+  const p = cur, li = lineInfo(p);
+  const regime = Math.abs(p.k / p.kc - 1) < 0.03 ? 'at coalescence' : p.angle >= 10 ? 'slow exchange' : p.angle <= 0.5 ? 'fast exchange' : 'intermediate exchange';
+  const lim = p.angle >= 10 ? 'limiting law <i>k</i>/π = ' + sig(p.k / PI) + ' Hz' + (p.w0 ? ' + natural width' : '')
+            : p.angle <= 0.5 ? 'limiting law πΔν²/2<i>k</i> = ' + sig(PI * p.dnu * p.dnu / (2 * p.k)) + ' Hz' + (p.w0 ? ' + natural width' : '')
+            : 'between the limiting laws';
+  const cells = [];
+  if (st.mode === 'dmf') cells.push(['temperature', st.tempC + ' °C', 'k from the Eyring equation']);
+  cells.push(['rate constant <i>k</i>', sig(p.k) + ' s⁻¹', 'mean residence time τ = 1/<i>k</i> = ' + fmtTime(p.tau)]);
+  cells.push(['separation Δν', sig(p.dnu, 4) + ' Hz', 'NMR time scale 1/(2πΔν) = ' + fmtTime(1 / (TWO_PI * p.dnu))]);
+  cells.push(['angle during one stay, 2πΔν τ', sig(p.angle) + ' rad', regime]);
+  cells.push(['<i>k</i> relative to coalescence', sig(p.k / p.kc) + ' <i>k</i><sub>c</sub>', '<i>k</i><sub>c</sub> = πΔν/√2 = ' + sig(p.kc) + ' s⁻¹']);
+  cells.push([li.resolved ? 'width of each line' : 'width of the line', sig(li.width) + ' Hz', lim]);
+  cells.push(['frequency defined by one stay to within', '±' + sig(1 / (TWO_PI * p.tau)) + ' Hz', 'the sites lie ±' + sig(p.dnu / 2) + ' Hz from the midpoint']);
+  $('stats').innerHTML = cells.map(c => '<div class="stat"><div class="lab">' + c[0] + '</div><div class="num">' + c[1] + '</div><div class="sub">' + c[2] + '</div></div>').join('');
+}
+
+function drawAll() { drawStats(); drawGauge(); drawTrace(); drawCircle(); drawSignal(); drawSpec(); }
+
+// ------------------------------------------------------------------ control
+function refresh(restart) {
+  if (st.mode === 'dmf') { st.k = kEyring(st.tempC); st.dnu = EXPERIMENTS.find(e => e.id === st.exp).dnu; }
+  cur = params(st.k, st.dnu, st.w0); setTimeUnit();
+  if (st.tAnim > cur.T) st.tAnim = 0;
+  $('vDnu').textContent = sig(st.dnu, 3) + ' Hz';
+  $('vK').textContent = sig(st.k, 3) + ' s⁻¹';
+  $('vT').textContent = st.tempC + ' °C';
+  if (restart) {
+    runToken++; sim = null; simNote = 'simulation starts …'; st.tAnim = 0; $('sTime').value = 0;
+    clearTimeout(simTimer); simTimer = setTimeout(startSim, 140);
+  }
+  drawAll();
+}
+function startSim() {
+  const p = cur, token = ++runToken;
+  sim = makeSim(p, st.N, st.seed);
+  if (!sim) {
+    simNote = 'No simulation for these values: it would need more than ' + sig(BUDGET, 1) + ' steps. The exact curves are shown.';
+    drawAll(); return;
+  }
+  simNote = '';
+  lastDraw = performance.now();
+  (function step() {
+    if (token !== runToken) return;
+    const t0 = performance.now();
+    while (sim.n < sim.N && performance.now() - t0 < 24) for (let c = 0; c < 10 && sim.n < sim.N; c++) oneNucleus(sim);
+    if (sim.n >= sim.N) { finishSim(sim); drawAll(); return; }
+    if (performance.now() - lastDraw > 150) { drawTrace(); drawCircle(); drawSignal(); lastDraw = performance.now(); }
+    defer(step);
+  })();
+}
+// yield to the browser between pieces of work, without the delay of a timer
+const chan = new MessageChannel(); let chanCb = null;
+chan.port1.onmessage = () => { const f = chanCb; chanCb = null; if (f) f(); };
+function defer(f) { chanCb = f; chan.port2.postMessage(0); }
+function kFromSlider(v) { return Math.pow(10, -2 + 7 * v / 1000); }
+function sliderFromK(k) { return Math.round((Math.log10(k) + 2) / 7 * 1000); }
+function dnuFromSlider(v) { return Math.pow(10, 3 * v / 1000); }
+function sliderFromDnu(d) { return Math.round(Math.log10(d) / 3 * 1000); }
+function setK(k) { st.k = k; $('sK').value = sliderFromK(k); refresh(true); }
+
+let rafId = 0, lastT = 0;
+function frame(now) {
+  if (!st.playing) return;
+  const dtm = Math.min(0.5, (now - lastT) / 1000); lastT = now;
+  st.tAnim += dtm * cur.T / 14;                 // the whole record plays in 14 seconds
+  if (st.tAnim >= cur.T) { st.tAnim = cur.T; st.playing = false; $('bPlay').textContent = 'play'; }
+  $('sTime').value = Math.round(st.tAnim / cur.T * 1000);
+  drawCircle(); pTrace.present(); pSignal.present();
+  if (st.playing) rafId = requestAnimationFrame(frame);
+}
+
+function init() {
+  pTrace = new Panel('cTrace'); pSignal = new Panel('cSignal'); pSpec = new Panel('cSpec');
+  for (const P of [pTrace, pSignal, pSpec]) P.resize();
+  const sel = $('selExp'); for (const e of EXPERIMENTS) { const o = document.createElement('option'); o.value = e.id; o.textContent = e.label; sel.appendChild(o); }
+  $('sDnu').value = sliderFromDnu(st.dnu); $('sK').value = sliderFromK(st.k); $('sT').value = st.tempC;
+  $('sDnu').addEventListener('input', e => { st.dnu = Number(dnuFromSlider(e.target.value).toPrecision(3)); refresh(true); });
+  $('sK').addEventListener('input', e => { st.k = Number(kFromSlider(e.target.value).toPrecision(3)); refresh(true); });
+  $('sT').addEventListener('input', e => { st.tempC = Number(e.target.value); refresh(true); });
+  sel.addEventListener('change', e => { st.exp = e.target.value; refresh(true); });
+  $('selW').addEventListener('change', e => { st.w0 = Number(e.target.value); refresh(true); });
+  $('selN').addEventListener('change', e => { st.N = Number(e.target.value); refresh(true); });
+  $('bNew').addEventListener('click', () => { st.seed++; refresh(true); });
+  $('bSlow').addEventListener('click', () => setK(st.dnu / 10));
+  $('bCoal').addEventListener('click', () => setK(PI * st.dnu / Math.SQRT2));
+  $('bFast').addEventListener('click', () => setK(100 * st.dnu));
+  $('modeSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st.mode = b.dataset.mode;
+    for (const x of $('modeSeg').children) x.classList.toggle('on', x === b);
+    document.querySelectorAll('.model-only').forEach(x => x.classList.toggle('hidden', st.mode !== 'model'));
+    document.querySelectorAll('.dmf-only').forEach(x => x.classList.toggle('hidden', st.mode !== 'dmf'));
+    if (st.mode === 'dmf') { st.w0 = 0.3; $('selW').value = '0.3'; }
+    else { st.w0 = 0; $('selW').value = '0'; st.dnu = Number(st.dnu.toPrecision(3)); st.k = Number(st.k.toPrecision(3)); $('sDnu').value = sliderFromDnu(st.dnu); $('sK').value = sliderFromK(st.k); }
+    refresh(true);
+  });
+  $('zoomSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st.zoom = b.dataset.z === '1';
+    for (const x of $('zoomSeg').children) x.classList.toggle('on', x === b);
+    drawTrace();
+  });
+  $('sTime').addEventListener('input', e => { st.tAnim = e.target.value / 1000 * cur.T; drawCircle(); pTrace.present(); pSignal.present(); });
+  $('bPlay').addEventListener('click', () => {
+    st.playing = !st.playing; $('bPlay').textContent = st.playing ? 'pause' : 'play';
+    if (st.playing) { if (st.tAnim >= cur.T) st.tAnim = 0; lastT = performance.now(); rafId = requestAnimationFrame(frame); }
+  });
+  let rz = 0;
+  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { for (const P of [pTrace, pSignal, pSpec]) P.resize(); drawAll(); }, 80); });
+  refresh(true);
+}
+
+// ------------------------------------------------------------------ self-test (call exchangeSelfTest() in the console)
+window.exchangeSelfTest = function () {
+  const out = {};
+  // 1. exact signal against a direct numerical solution of the two coupled equations (Runge-Kutta)
+  function rk(k, dnu, w0, tEnd, h) {
+    const a = PI * dnu, R = PI * w0;
+    let y = [0.5, 0, 0.5, 0];                         // Re A, Im A, Re B, Im B
+    const f = v => [-(k + R) * v[0] - a * v[1] + k * v[2], a * v[0] - (k + R) * v[1] + k * v[3],
+                    -(k + R) * v[2] + a * v[3] + k * v[0], -a * v[2] - (k + R) * v[3] + k * v[1]];
+    const n = Math.round(tEnd / h);
+    for (let i = 0; i < n; i++) {
+      const k1 = f(y), k2 = f(y.map((v, q) => v + h / 2 * k1[q])), k3 = f(y.map((v, q) => v + h / 2 * k2[q])), k4 = f(y.map((v, q) => v + h * k3[q]));
+      y = y.map((v, q) => v + h / 6 * (k1[q] + 2 * k2[q] + 2 * k3[q] + k4[q]));
+    }
+    return y[0] + y[2];
+  }
+  let worst = 0;
+  for (const [k, dnu, w0] of [[1, 10, 0], [22.2, 10, 0], [31.4159, 10, 0.3], [40, 10, 0], [1000, 10, 0], [124.4, 91.2, 0.3]]) {
+    const p = params(k, dnu, w0);
+    for (const frac of [0.05, 0.2, 0.5]) { const t = frac * p.T; worst = Math.max(worst, Math.abs(exactSignal(t, p) - rk(k, dnu, w0, t, t / 40000))); }
+  }
+  out.exactSignal_vs_RungeKutta_maxDiff = worst;
+  // 2. exact spectrum against the chapter formula (no natural width) and against a numerical transform
+  let w2 = 0, w3 = 0;
+  for (const [k, dnu] of [[1, 10], [22.2, 10], [200, 10]]) {
+    const p = params(k, dnu, 0);
+    for (const nu of [0, 1.3, 4.9, 5, 7.7]) {
+      const ch = 2 * k * dnu * dnu / (PI * PI * Math.pow(dnu * dnu - 4 * nu * nu, 2) + 16 * k * k * nu * nu);
+      w2 = Math.max(w2, Math.abs(exactSpectrum(nu, p) / ch - 1));
+    }
+    const h = p.T * 3 / 400000, s = new Float64Array(400001);
+    for (let j = 0; j <= 400000; j++) s[j] = exactSignal(j * h, p);
+    for (const nu of [0, 2.5, 5]) w3 = Math.max(w3, Math.abs(cosTransform(s, h, nu) / exactSpectrum(nu, p) - 1));
+  }
+  out.exactSpectrum_vs_chapterFormula_maxRelDiff = w2;
+  out.exactSpectrum_vs_numericalTransform_maxRelDiff = w3;
+  // 3. simulation against the exact signal
+  out.simulation = [];
+  for (const [k, dnu, w0] of [[1, 10, 0], [22.2, 10, 0], [1000, 10, 0], [124.4, 91.2, 0.3]]) {
+    const p = params(k, dnu, w0), S = makeSim(p, 20000, 7);
+    while (S.n < S.N) oneNucleus(S);
+    finishSim(S);
+    let ms = 0; for (let j = 0; j < p.M; j++) ms += Math.pow(S.sumS[j] / S.n, 2);
+    out.simulation.push({ k, dnu, w0, nuclei: S.N, samples: p.M, rms: S.rms, rmsExpected: S.rmsExpected, ratio: S.rms / S.rmsExpected, rmsOfYComponent: Math.sqrt(ms / p.M) });
+  }
+  // 4. numbers of the chapter
+  const li1 = lineInfo(params(1, 10, 0)), li2 = lineInfo(params(1000, 10, 0)), li3 = lineInfo(params(PI * 10 / Math.SQRT2, 10, 0));
+  out.chapter = { k150C: kEyring(150), k100C: kEyring(100), kc10Hz: PI * 10 / Math.SQRT2,
+                  widthSlow_k1: li1.width, widthFast_k1000: li2.width, widthAtCoalescence: li3.width, maximaAt_k1: li1.fm };
+  return out;
+};
+
+// the functions of the model, for checks from the console
+window.exchangeModel = { params, exactSignal, exactSpectrum, lineInfo, makeSim, oneNucleus, finishSim, simSignal, kEyring };
+
+init();
+})();
+</script>
+</body>
+</html>

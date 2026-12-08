@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The spectrum of the two sites – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="For the two sites without exchange the signal is cos(πΔν t), an oscillation at the frequency Δν/2. The integral of the last pages is therefore large at f =…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/two-lines.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The spectrum of the two sites – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/two-lines.html">
+<meta property="og:description" content="For the two sites without exchange the signal is cos(πΔν t), an oscillation at the frequency Δν/2. The integral of the last pages is therefore large at f =…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The spectrum of the two sites</h1>
+    <p>For the two sites without exchange the signal is cos(πΔν&thinsp;<i>t</i>), an oscillation at the frequency Δν/2. The integral
+    of the last pages is therefore large at <i>f</i> = +Δν/2 and at <i>f</i> = −Δν/2.</p>
+    <p>These are the two lines of the spectrum, one for each site. They are Δν apart; for Δν = 10&nbsp;Hz they lie
+    5&nbsp;Hz on either side of the midpoint.</p>
+    <p class="aside">The cosine cannot distinguish +<i>f</i> from −<i>f</i>. The spectrometer distinguishes the two by
+    recording the <i>y</i>&nbsp;component as well. Our spectra are symmetrical about the midpoint, so nothing is lost by
+    using the cosine alone.</p>
+  </div>
+  <figure class="fig">
+    <canvas class="plot" id="cFC" role="img" aria-label="Two lines, at plus and minus 5 Hz"></canvas>
+    <figcaption><b class="fignum"></b>The spectrum of the signal cos(πΔν&thinsp;<i>t</i>) for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/fourier.js"></script>
+<script>
+NMR.fourierDemo({ T2: 0.5, f: 5, curve: true, labels: true });
+</script>
+</body>
+</html>

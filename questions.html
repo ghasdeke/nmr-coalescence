@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Questions on chemical exchange in NMR spectra, with answers: Gibbs energy of activation, residence times, line widths in slow and fast exchange, coalescence and the NMR time scale.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/questions.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Questions – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/questions.html">
+<meta property="og:description" content="Questions on chemical exchange in NMR spectra, with answers: Gibbs energy of activation, residence times, line widths in slow and fast exchange, coalescence and the NMR time scale.">
+</head>
+<body>
+<main>
+  <div class="text">
+    <h1>Questions</h1>
+    <ol class="questions">
+    <li>The inversion of a six-membered ring has a rate constant of 5.0&nbsp;×&nbsp;10<sup>4</sup>&nbsp;s<sup>−1</sup>
+    at 25&nbsp;°C. Calculate the Gibbs energy of activation.
+    <details><summary>Show the answer</summary>
+    <p>Δ<i>G</i><sup>‡</sup> = <i>RT</i>&thinsp;ln[<i>k</i><sub>B</sub><i>T</i>/(<i>hk</i>)]. At 25&nbsp;°C, <i>RT</i>
+    = 2.48&nbsp;kJ&nbsp;mol<sup>−1</sup> and <i>k</i><sub>B</sub><i>T</i>/<i>h</i> =
+    6.21&nbsp;×&nbsp;10<sup>12</sup>&nbsp;s<sup>−1</sup>. The ratio is 1.24&nbsp;×&nbsp;10<sup>8</sup> and its
+    logarithm 18.6, so that Δ<i>G</i><sup>‡</sup> = 46.2&nbsp;kJ&nbsp;mol<sup>−1</sup>.</p></details></li>
+    <li>The residence times in a site are distributed according to the exponential law of section 2. (a) What fraction
+    of all stays is shorter than half the mean residence time? (b) Show that half of all stays are shorter than
+    τ&thinsp;ln&thinsp;2.
+    <details><summary>Show the answer</summary>
+    <p>(a) The fraction of stays that are longer than <i>t</i> is e<sup>−<i>t</i>/τ</sup>. For <i>t</i> = τ/2 this is
+    e<sup>−0.5</sup> = 0.61, so that 0.39 of all stays are shorter. (b) e<sup>−<i>t</i>/τ</sup> = ½ gives <i>t</i> =
+    τ&thinsp;ln&thinsp;2 = 0.69&thinsp;τ.</p></details></li>
+    <li>Two signals of equal intensity are 40&nbsp;Hz apart when there is no exchange. Calculate (a) the width of each
+    line for <i>k</i> = 5&nbsp;s<sup>−1</sup>, (b) the rate constant at coalescence, and (c) the width of the single
+    line for <i>k</i> = 2000&nbsp;s<sup>−1</sup>. In (a) and (c), check that the limiting formula you have used is
+    appropriate.
+    <details><summary>Show the answer</summary>
+    <p>(a) <i>k</i>/π = 1.6&nbsp;Hz. The angle 2πΔν&thinsp;τ is 50&nbsp;rad, which is much larger than one. (b)
+    <i>k</i><sub>c</sub> = 2.22 × 40&nbsp;s<sup>−1</sup> = 89&nbsp;s<sup>−1</sup>. (c) πΔν<sup>2</sup>/(2<i>k</i>) =
+    1.26&nbsp;Hz. The angle is 0.13&nbsp;rad, which is much smaller than one.</p></details></li>
+    <li>Show from the formula for the exact line shape (section 7) that at coalescence the spectrum is proportional to
+    1/(Δν<sup>4</sup> + 16ν<sup>4</sup>), and hence that the width of the line at half height is then equal to Δν.
+    <details><summary>Show the answer</summary>
+    <p>With <i>k</i><sup>2</sup> = π<sup>2</sup>Δν<sup>2</sup>/2 the denominator becomes π<sup>2</sup>[(Δν<sup>2</sup>
+    − 4ν<sup>2</sup>)<sup>2</sup> + 8Δν<sup>2</sup>ν<sup>2</sup>] = π<sup>2</sup>(Δν<sup>4</sup> + 16ν<sup>4</sup>).
+    The spectrum has fallen to half of its height at the midpoint where 16ν<sup>4</sup> = Δν<sup>4</sup>, that is, at
+    ν = ±Δν/2. The width is therefore Δν.</p></details></li>
+    <li>At which spectrometer frequency would the two methyl proton signals of DMF, which are 0.152&nbsp;ppm apart,
+    coalesce at exactly 150&nbsp;°C? The rate constant of DMF at 150&nbsp;°C is 124&nbsp;s<sup>−1</sup>.
+    <details><summary>Show the answer</summary>
+    <p>At coalescence Δν = √2&thinsp;<i>k</i>/π = 56&nbsp;Hz. A separation of 0.152&nbsp;ppm amounts to 56&nbsp;Hz at
+    56&nbsp;Hz/(0.152&nbsp;×&nbsp;10<sup>−6</sup>) = 367&nbsp;MHz.</p></details></li>
+    <li>A student argues as follows: ‘At 150&nbsp;°C a methyl group of DMF stays in its site for only 8&nbsp;ms. By
+    the uncertainty principle the line must therefore be about 40&nbsp;Hz wide.’ At 60&nbsp;MHz the line is in fact
+    about 1&nbsp;Hz wide. Explain what is wrong with the argument, and calculate the width from the appropriate
+    formula.
+    <details><summary>Show the answer</summary>
+    <p>The student has inserted the residence time into the uncertainty relation. At 60&nbsp;MHz the exchange is fast
+    at 150&nbsp;°C (2πΔν&thinsp;τ = 0.46&nbsp;rad), and an exchange event does not end the contribution of a nucleus
+    to the signal. The time that counts is the time for which the signal lasts, <i>T</i><sub>2</sub> =
+    2/[(πΔν)<sup>2</sup>τ] = 0.30&nbsp;s. The width is πΔν<sup>2</sup>/(2<i>k</i>) = π × (9.1&nbsp;Hz)<sup>2</sup>/(2
+    × 124&nbsp;s<sup>−1</sup>) = 1.05&nbsp;Hz.</p></details></li>
+    <li>Explain in your own words why the two lines move towards one another before they merge, although the chemical
+    shifts of the two sites do not change.
+    <details><summary>Show the answer</summary>
+    <p>A nucleus that leaves its site for a time that is short compared with 1/(2πΔν) rejoins its group only slightly
+    behind (<a href="quick-return.html">A nucleus that returns quickly</a>). The group as a whole therefore precesses
+    more slowly than at Δν/2, and the more so the more frequent such short stays in the other site are. In addition
+    the broadened lines overlap, which moves the maxima of their sum inwards (<a href="lines-move.html">Why the lines
+    move together</a>).</p></details></li>
+    <li>(For those who have run <a href="program.html">the program of section 4</a>.) Change rule 2 so that an
+    exchange event does not preserve the phase but replaces it by a random angle, by adding the line
+    <code>phi[exchange] = rng.uniform(0, 2*np.pi, size=exchange.sum())</code> after the line that changes the site.
+    Run the program for <i>k</i> = 1, 22 and 200&nbsp;s<sup>−1</sup>. How does the spectrum now change with <i>k</i>,
+    and what does this tell you about the origin of the single sharp line in fast exchange?
+    <details><summary>Show the answer</summary>
+    <p>Every nucleus that exchanges is now lost to the signal, at every rate constant. The signal is
+    e<sup>−<i>kt</i></sup>&thinsp;cos(πΔν&thinsp;<i>t</i>) throughout, and the spectrum consists of two lines at ±Δν/2
+    that are each <i>k</i>/π wide: 0.32&nbsp;Hz, 7&nbsp;Hz and 64&nbsp;Hz. For <i>k</i> = 200&nbsp;s<sup>−1</sup> they
+    overlap to one broad band, which becomes still broader when <i>k</i> is increased further. The single sharp line
+    of fast exchange therefore depends on rule 2: it appears only because an exchange event leaves the phase
+    unchanged.</p>
+    <p class="source">The two cases are compared in C. S. Johnson, Jr., <i>Adv. Magn. Reson.</i>, 1965, <b>1</b>,
+    33–102, p.&nbsp;36.</p></details></li>
+    </ol>
+  </div>
+</main>
+<script src="js/core.js"></script>
+</body>
+</html>

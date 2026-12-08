@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast exchange: the residence time gives the wrong width – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Now take k = 1000 s−1 and Δν = 10 Hz again, so that τ = 1 ms. If we insert this residence time into δE τ = ħ, we obtain δν = 159 Hz and expect a line 318 Hz…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/uncertainty-fast.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fast exchange: the residence time gives the wrong width – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/uncertainty-fast.html">
+<meta property="og:description" content="Now take k = 1000 s−1 and Δν = 10 Hz again, so that τ = 1 ms. If we insert this residence time into δE τ = ħ, we obtain δν = 159 Hz and expect a line 318 Hz…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Fast exchange: the residence time gives the wrong width</h1>
+    <p>Now take <i>k</i> = 1000&nbsp;s<sup>−1</sup> and Δν = 10&nbsp;Hz again, so that τ = 1&nbsp;ms. If we insert
+    this residence time into δ<i>E</i>&thinsp;τ = ħ, we obtain δν = 159&nbsp;Hz and expect a line 318&nbsp;Hz wide.
+    The line that is actually found is 0.16&nbsp;Hz wide (section 6), which is two thousand times less.</p>
+    <p>Moreover, making the exchange faster makes the line narrower, whereas the uncertainty relation used in this way
+    predicts the opposite.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">rate constant <i>k</i></span><div class="seg" id="segK"><button data-v="200">200</button><button data-v="1000" class="on">1000</button><button data-v="5000">5000 s<sup>−1</sup></button></div></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>line of the model</span><span class="key"><span class="sw band"></span><span>line of width 1/(πτ)</span></span></div>
+    <canvas class="plot" id="cLines" data-k="1000" data-x0="-250" data-x1="250" data-limit="tau" data-read="tau" role="img" aria-label="A very narrow line at the midpoint, and the line several hundred hertz wide that the residence time would give"></canvas>
+    <div class="readout" id="rLines" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The line of the model for Δν = 10 Hz and the line that would follow from the residence time. Both are drawn to the same height.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/lines.js"></script>
+</body>
+</html>

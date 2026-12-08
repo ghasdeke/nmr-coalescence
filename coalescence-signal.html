@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coalescence seen in the signal – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Two lines in the spectrum mean that the signal oscillates, with its amplitude going through zero whenever the contributions of the two sites are opposed. At…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/coalescence-signal.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Coalescence seen in the signal – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/coalescence-signal.html">
+<meta property="og:description" content="Two lines in the spectrum mean that the signal oscillates, with its amplitude going through zero whenever the contributions of the two sites are opposed. At…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Coalescence seen in the signal</h1>
+    <p>Two lines in the spectrum mean that the signal oscillates, with its amplitude going through zero whenever the
+    contributions of the two sites are opposed. At coalescence the phases of the nuclei spread so quickly that this
+    oscillation can no longer develop. After 50&nbsp;ms, when without exchange the two sites would be exactly opposed, the phases
+    of the nuclei are already spread over half of the circle. After 100&nbsp;ms, when the two sites would point in the same direction
+    again, they are spread all round it and the signal has gone.</p>
+    <p>Below coalescence the signal still oscillates. At coalescence it only just dips below zero. At
+    60&nbsp;s<sup>−1</sup> it falls away without going below zero.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">rate constant <i>k</i></span><div class="seg" id="segK"><button data-v="10">10</button><button data-v="22.2" class="on">22.2</button><button data-v="60">60 s<sup>−1</sup></button></div></div><div class="ctl wide"><label for="sTime">time after the pulse: <span class="val" id="vTime"></span></label><input type="range" id="sTime"></div></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>in site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>in site B</span><span class="key"><span class="sw band"></span>exact solution</span><span class="key"><span class="sw thin"></span>simulation</span></div>
+    <div class="pair"><canvas class="plot" id="cEns" data-k="22.2" data-tmax="0.2" data-n="20000" data-t="0.05" role="img" aria-label="The phases of 300 nuclei as points on a circle"></canvas><canvas class="plot" id="cEnsS" role="img" aria-label="The signal against time, from the simulation and from the exact solution"></canvas></div>
+    <div class="readout" id="rEns" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The phases of 300 nuclei and the signal of 20&#8239;000 nuclei below, at and above coalescence, for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/ensemble.js"></script>
+</body>
+</html>

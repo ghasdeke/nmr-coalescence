@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The contributions of the two sites – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="This page and the next three show how the exact solution of the model is obtained. They use complex numbers and differential equations and can be left out…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/site-sums.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The contributions of the two sites – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/site-sums.html">
+<meta property="og:description" content="This page and the next three show how the exact solution of the model is obtained. They use complex numbers and differential equations and can be left out…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The contributions of the two sites</h1>
+    <p>This page and the next three show how the exact solution of the model is obtained. They use complex numbers and
+    differential equations and can be left out; the later pages do not depend on them.</p>
+    <p>The contribution of a nucleus is described by the complex number e<sup>iφ</sup> = cos&thinsp;φ +
+    i&thinsp;sin&thinsp;φ, whose real part is the <i>x</i> component and whose imaginary part is the <i>y</i>
+    component. Let <i>a</i>(<i>t</i>) be the sum of the contributions of all nuclei that are in site A at the time
+    <i>t</i>, divided by the total number of nuclei, and <i>b</i>(<i>t</i>) the same for site B. The signal is
+    <i>s</i> = <i>a</i> + <i>b</i>.</p>
+    <p>The figure shows <i>a</i>, <i>b</i> and <i>s</i> as arrows, calculated from 20&#8239;000 simulated nuclei. Just
+    after the pulse <i>a</i> and <i>b</i> are both ½.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">rate constant <i>k</i></span><div class="seg" id="segK"><button data-v="5">5</button><button data-v="22.2" class="on">22.2</button><button data-v="100">100 s<sup>−1</sup></button></div></div><div class="ctl wide"><label for="sTime">time after the pulse: <span class="val" id="vTime"></span></label><input type="range" id="sTime"></div></div>
+    <canvas class="plot round" id="cSites" role="img" aria-label="Three arrows from the centre of a circle: the sums for site A and for site B, and their sum, the signal, along the x axis"></canvas>
+    <div class="readout" id="rSites" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The sums <i>a</i> and <i>b</i> for the two sites and the signal <i>s</i> = <i>a</i> + <i>b</i>, for Δν = 10 Hz. The radius of the circle is 1.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/exact.js"></script>
+</body>
+</html>

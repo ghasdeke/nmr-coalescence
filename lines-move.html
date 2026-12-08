@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the lines move together – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Short stays are the most frequent ones (section 2), and the faster the exchange, the larger is the proportion of stays that are short compared with…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/lines-move.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why the lines move together – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/lines-move.html">
+<meta property="og:description" content="Short stays are the most frequent ones (section 2), and the faster the exchange, the larger is the proportion of stays that are short compared with…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Why the lines move together</h1>
+    <p>Short stays are the most frequent ones (section 2), and the faster the exchange, the larger is the proportion
+    of stays that are short compared with 1/(2πΔν). The group of nuclei in site A therefore contains more and more
+    members that have fallen slightly behind, and taken as a whole it precesses a little more slowly than at +Δν/2. In
+    the spectrum, line A moves towards the midpoint, and line B does the same from the other side.</p>
+    <p>In addition, the two lines become broader and begin to overlap, which fills in the dip between them and brings
+    the two maxima still closer together. The figure marks the two maxima.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK"></div></div>
+    <canvas class="plot" id="cLines" data-k="10" data-kmin="1" data-kmax="22.2" data-mark="max" data-read="max" role="img" aria-label="The spectrum with its two maxima marked; they lie inside the positions without exchange"></canvas>
+    <div class="readout" id="rLines" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The spectrum for Δν = 10 Hz. The dashed lines mark the positions of the two lines without exchange.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/lines.js"></script>
+</body>
+</html>

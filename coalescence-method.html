@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From the coalescence temperature to the barrier – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The formula for kc is the basis of the simplest way of measuring a barrier by NMR. The spectrum is recorded at a series of temperatures, and the temperature…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/coalescence-method.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From the coalescence temperature to the barrier – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/coalescence-method.html">
+<meta property="og:description" content="The formula for kc is the basis of the simplest way of measuring a barrier by NMR. The spectrum is recorded at a series of temperatures, and the temperature…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>From the coalescence temperature to the barrier</h1>
+    <p>The formula for <i>k</i><sub>c</sub> is the basis of the simplest way of measuring a barrier by NMR. The
+    spectrum is recorded at a series of temperatures, and the temperature <i>T</i><sub>c</sub> at which the two
+    signals merge is noted. At this temperature the rate constant is approximately <i>k</i><sub>c</sub> = πΔν/√2, and the Eyring
+    equation in the form of section 2 then gives Δ<i>G</i><sup>‡</sup>. In the figure, which is calculated for DMF,
+    the two maxima merge between 122&nbsp;°C and 123&nbsp;°C.</p>
+    <p class="aside">The method gives Δ<i>G</i><sup>‡</sup> at one temperature only. To obtain the enthalpy and the
+    entropy of activation separately, rate constants at several temperatures are needed, and these are obtained by
+    fitting the line shape to the measured spectra. Enthalpies and entropies of activation are much less reliable
+    than Δ<i>G</i><sup>‡</sup>: for DMF, early measurements gave activation energies between 26 and
+    118&nbsp;kJ&nbsp;mol<sup>−1</sup>.</p>
+    <p class="source">G. Binsch, <i>Top. Stereochem.</i>, 1968, <b>3</b>, 97–192; G. Binsch and H. Kessler,
+    <i>Angew. Chem. Int. Ed. Engl.</i>, 1980, <b>19</b>, 411–428.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sT">temperature: <span class="val" id="vT"></span></label><input type="range" id="sT" min="105" max="135" step="1"></div></div>
+    <canvas class="plot" id="cSpec" data-t="115" role="img" aria-label="The methyl signals of DMF close to the temperature at which they merge"></canvas>
+    <div class="readout" id="rSpec" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The methyl signals of DMF at 60 MHz between 105 °C and 135 °C, calculated with Δ<i>G</i><sup>‡</sup> = 87.9 kJ mol<sup>−1</sup>.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/heating.js"></script>
+</body>
+</html>

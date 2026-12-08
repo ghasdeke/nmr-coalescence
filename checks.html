@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the calculations were checked – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Every curve on these pages is calculated in the browser, either from a formula or by following nuclei one at a time with random numbers. This page repeats…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/checks.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How the calculations were checked – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/checks.html">
+<meta property="og:description" content="Every curve on these pages is calculated in the browser, either from a formula or by following nuclei one at a time with random numbers. This page repeats…">
+</head>
+<body>
+<main>
+  <h1>How the calculations were checked</h1>
+  <p>Every curve on these pages is calculated in the browser, either from a formula or by following nuclei one at a
+  time with random numbers. This page repeats the calculations and compares each of them with an independent
+  reference: a formula with a different derivation, a direct numerical solution, or the numbers printed in the text.
+  The checks run when the page is opened and take a few seconds.</p>
+  <table class="checks" id="tab"><thead><tr><th>What is compared</th><th>Result</th><th>What to expect</th></tr></thead><tbody id="rows"><tr><td colspan="3">Running …</td></tr></tbody></table>
+  <p class="source">The same checks can be run from the console of the browser with <code>NMR.runChecks()</code>.</p>
+</main>
+<script src="js/core.js"></script>
+<script src="js/checks.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The two sites in the rotating frame – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="We choose the reference frequency half-way between the frequencies of the two sites. In the rotating frame a contribution from site A then precesses at the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/two-phases.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The two sites in the rotating frame – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/two-phases.html">
+<meta property="og:description" content="We choose the reference frequency half-way between the frequencies of the two sites. In the rotating frame a contribution from site A then precesses at the…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The two sites in the rotating frame</h1>
+    <p>We choose the reference frequency half-way between the frequencies of the two sites. In the rotating frame a
+    contribution from site A then precesses at the frequency +Δν/2 and a contribution from site B at −Δν/2, that is,
+    at the same rate in the opposite sense. After a time <i>t</i> their phases are</p>
+    <p class="eq">φ<sub>A</sub> = +πΔν&thinsp;<i>t</i>, &emsp; φ<sub>B</sub> = −πΔν&thinsp;<i>t</i>.</p>
+    <p>In the figures we use Δν = 10&nbsp;Hz, which is close to the value for DMF at 60&nbsp;MHz and gives round
+    numbers. Each contribution then precesses at 5&nbsp;Hz. After 25&nbsp;ms each has turned through
+    45°, after 50&nbsp;ms the two point in opposite directions, and after 100&nbsp;ms they point in the same direction
+    again.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn primary" id="bPlay">Play</button><div class="ctl wide"><label for="sTime">time after the pulse: <span class="val" id="vTime"></span></label><input type="range" id="sTime" min="0" max="400" step="1" value="25"></div><div class="ctl"><div class="seg" id="segTime"><button data-v="0">0</button><button data-v="25" class="on">25</button><button data-v="50">50</button><button data-v="75">75</button><button data-v="100">100 ms</button></div></div></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>site B</span></div>
+    <canvas class="plot round" id="cCirc" data-t="25" role="img" aria-label="Two arrows that turn in opposite senses at the same rate"></canvas>
+    <div class="readout" id="rPh" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The contributions of the two sites in the rotating frame, fifty times slower than in reality.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/phase.js"></script>
+</body>
+</html>

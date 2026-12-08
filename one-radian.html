@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A rule of thumb: one radian – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Two results of this section are used on the following pages. The first is that anything that makes the signal decay faster makes the line broader, whatever…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/one-radian.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A rule of thumb: one radian – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/one-radian.html">
+<meta property="og:description" content="Two results of this section are used on the following pages. The first is that anything that makes the signal decay faster makes the line broader, whatever…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>A rule of thumb: one radian</h1>
+    <p>Two results of this section are used on the following pages. The first is that anything that makes the signal
+    decay faster makes the line broader, whatever the cause. The second is a rule of thumb:</p>
+    <p class="rule-of-thumb">Two frequencies can be told apart only if they are observed for long enough for their phases
+    to move about one radian apart.</p>
+    <p>The signal of a real sample decays even without exchange, because of relaxation and because the magnetic field is
+    never perfectly uniform. This gives every line a natural width of a few tenths of a hertz. We leave it out from now
+    on, so that the effect of exchange can be seen on its own.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sObs">the signal dies away with the time constant <i>T</i> = <span class="val" id="vObs"></span></label><input type="range" id="sObs" min="0" max="2000" step="1" value="700"></div></div>
+    <canvas class="plot half" id="cDur" role="img" aria-label="A signal at 5 hertz that dies away with the chosen time constant"></canvas>
+    <div class="sub">its line</div>
+    <canvas class="plot half" id="cDurLine" role="img" aria-label="The line of this signal; the sooner the signal dies away, the broader the line"></canvas>
+    <div class="readout" id="rDur" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>A signal that dies away sooner has a broader line.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/duration.js"></script>
+</body>
+</html>

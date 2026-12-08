@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifetime broadening – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="This answers the first of the three questions of section 1. Exchange that is still slow broadens the lines because every exchange event removes a nucleus…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/lifetime-broadening.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lifetime broadening – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/lifetime-broadening.html">
+<meta property="og:description" content="This answers the first of the three questions of section 1. Exchange that is still slow broadens the lines because every exchange event removes a nucleus…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Lifetime broadening</h1>
+    <p>This answers the first of the three questions of section 1. Exchange that is still slow broadens the lines
+    because every exchange event removes a nucleus from the group of nuclei that precess with a common phase, so that the signal
+    decays with the residence time. This kind of broadening is called <em>lifetime broadening</em>. The additional
+    width of the lines, 1/(πτ), measures the residence time directly.</p>
+    <p>For DMF at 100&nbsp;°C, where <i>k</i> = 3.9&nbsp;s<sup>−1</sup>, the formula gives a broadening of
+    1.2&nbsp;Hz. The figure shows the spectrum at 100&nbsp;°C in blue and at 25&nbsp;°C in grey.</p>
+    <p class="aside">The spectra of DMF on these pages are calculated with a natural line width of 0.3&nbsp;Hz. This
+    is the width of the lines at 25&nbsp;°C, where the exchange contributes nothing. At 100&nbsp;°C the lines are
+    wider by the broadening due to exchange.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sT">temperature: <span class="val" id="vT"></span></label><input type="range" id="sT" min="25" max="110" step="1"></div></div>
+    <canvas class="plot" id="cSpec" data-t="100" data-ref="25" role="img" aria-label="The two methyl lines of DMF at 100 degrees Celsius are broader than at 25 degrees"></canvas>
+    <div class="readout" id="rSpec" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The methyl signals of DMF at 60 MHz between 25 °C and 110 °C.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/heating.js"></script>
+</body>
+</html>

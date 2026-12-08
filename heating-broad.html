@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The lines broaden – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Up to about 80 °C the spectrum hardly changes. Above this temperature the two lines become broader, and at the same time they move slightly towards each…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/heating-broad.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The lines broaden – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/heating-broad.html">
+<meta property="og:description" content="Up to about 80 °C the spectrum hardly changes. Above this temperature the two lines become broader, and at the same time they move slightly towards each…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The lines broaden</h1>
+    <p>Up to about 80&nbsp;°C the spectrum hardly changes. Above this temperature the two lines become broader, and at
+    the same time they move slightly towards each other.</p>
+    <p>The figure shows the spectrum at 100&nbsp;°C in blue and, for comparison, the spectrum at 25&nbsp;°C in grey. At
+    100&nbsp;°C each line is about five times as wide as at 25&nbsp;°C.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sT">temperature: <span class="val" id="vT"></span></label><input type="range" id="sT" min="25" max="160" step="1"></div></div>
+    <canvas class="plot" id="cSpec" data-t="100" data-ref="25" role="img" aria-label="At 100 degrees Celsius the two lines are broader than at 25 degrees"></canvas>
+    <div class="readout" id="rSpec" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>100 °C (blue) and 25 °C (grey).</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/heating.js"></script>
+</body>
+</html>

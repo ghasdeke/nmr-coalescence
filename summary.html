@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summary – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The contribution of a nucleus to the NMR signal precesses at the frequency of the site it is in, and an exchange event changes this frequency but not the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/summary.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Summary – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/summary.html">
+<meta property="og:description" content="The contribution of a nucleus to the NMR signal precesses at the frequency of the site it is in, and an exchange event changes this frequency but not the…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Summary</h1>
+    <p>The contribution of a nucleus to the NMR signal precesses at the frequency of the site it is in, and an
+    exchange event changes this frequency but not the phase that has been reached. What then happens depends on how
+    far the contributions of the two sites move apart during one stay, that is, on the angle 2πΔν&thinsp;τ. The figure
+    collects the results.</p>
+    <p>The time 1/(2πΔν), with which the residence time has to be compared, is the NMR time scale. It is set by the
+    separation of the two signals in hertz, and therefore differs from one pair of signals to another and from one
+    spectrometer to another.</p>
+    <p>The energy–time uncertainty relation expresses the connection between the width of a line and the time for
+    which its signal lasts. That time is the residence time in slow exchange, but in fast exchange it is very much
+    longer.</p>
+  </div>
+  <figure class="fig">
+    <div class="cols3">
+    <div><div class="ptitle">Slow exchange</div><canvas class="plot panel" data-spec data-k="1" data-dnu="10" data-w0="0" role="img" aria-label="Two sharp lines"></canvas>
+    <ul class="facts"><li>2πΔν&thinsp;τ ≫ 1</li><li>two lines at ±Δν/2</li><li>width of each line: <span class="nw">1/(πτ) = <i>k</i>/π</span></li><li>the signal lasts for <span class="nw"><i>T</i><sub>2</sub> = τ</span></li><li>an exchange event removes the nucleus from the signal</li><li><i>k</i> = 1&nbsp;s<sup>−1</sup>: 0.32&nbsp;Hz wide</li></ul></div>
+    <div><div class="ptitle">Coalescence</div><canvas class="plot panel" data-spec data-k="22.2" data-dnu="10" data-w0="0" role="img" aria-label="One line with a flat top"></canvas>
+    <ul class="facts"><li>2πΔν&thinsp;τ = 2√2</li><li>one line with a flat top</li><li>width: Δν</li><li>the signal lasts for about τ</li><li><i>k</i> = 22.2&nbsp;s<sup>−1</sup>: 10&nbsp;Hz wide</li></ul></div>
+    <div><div class="ptitle">Fast exchange</div><canvas class="plot panel" data-spec data-k="1000" data-dnu="10" data-w0="0" role="img" aria-label="One sharp line at the midpoint"></canvas>
+    <ul class="facts"><li>2πΔν&thinsp;τ ≪ 1</li><li>one line at the midpoint</li><li>width: <span class="nw">πΔν<sup>2</sup>τ/2</span> = <span class="nw">πΔν<sup>2</sup>/(2<i>k</i>)</span></li><li>the signal lasts for <span class="nw"><i>T</i><sub>2</sub> = 2/[(πΔν)<sup>2</sup>τ]</span></li><li>an exchange event changes the phase only slightly</li><li><i>k</i> = 1000&nbsp;s<sup>−1</sup>: 0.16&nbsp;Hz wide</li></ul></div>
+    </div>
+    <figcaption><b class="fignum"></b>Exchange between two equally populated sites whose signals are Δν apart. The spectra and the numbers in the last line are for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/spectra.js"></script>
+</body>
+</html>

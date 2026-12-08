@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other kinds of spectroscopy – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The same definition of the time scale applies to other kinds of spectroscopy, but there the differences in frequency are larger by many orders of magnitude.…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/other-spectroscopy.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Other kinds of spectroscopy – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/other-spectroscopy.html">
+<meta property="og:description" content="The same definition of the time scale applies to other kinds of spectroscopy, but there the differences in frequency are larger by many orders of magnitude.…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Other kinds of spectroscopy</h1>
+    <p>The same definition of the time scale applies to other kinds of spectroscopy, but there the differences in
+    frequency are larger by many orders of magnitude. Two infrared bands that are 10&nbsp;cm<sup>−1</sup> apart differ in
+    frequency by 3&nbsp;×&nbsp;10<sup>11</sup>&nbsp;Hz, so that the corresponding time scale is half a picosecond.
+    Two such bands merge only when the rate constant approaches 10<sup>12</sup>&nbsp;s<sup>−1</sup>, that is, for
+    barriers below about 10&nbsp;kJ&nbsp;mol<sup>−1</sup>. This has been observed for the CO stretching bands of
+    Fe(CO)<sub>3</sub>(η<sup>4</sup>-norbornadiene). The line shapes of the model apply there only with
+    reservations, because the passage from one site to the other itself takes 0.1 to 1&nbsp;ps.</p>
+    <p>Two conformers that interconvert a million times per second give a single set of averaged signals in the NMR
+    spectrum, but separate bands in the infrared spectrum, because on the infrared time scale they hardly interconvert
+    at all.</p>
+    <p>In practice these relations are used in both directions. If separate signals of two exchanging forms are
+    wanted, the sample is cooled, or a higher field is used. If a simple averaged spectrum is wanted, the sample is
+    heated.</p>
+    <p class="source">J. J. Turner, F.-W. Grevels, S. M. Howdle, J. Jacke, M. T. Haward and W. E. Klotzbücher, <i>J.
+    Am. Chem. Soc.</i>, 1991, <b>113</b>, 8347–8353; R. A. MacPhail and H. L. Strauss, <i>J. Chem. Phys.</i>, 1985,
+    <b>82</b>, 1156–1166.</p>
+  </div>
+  <figure class="fig">
+    <div class="keys"><span class="key"><span class="tri"></span>a mean residence time of 1 µs</span></div>
+    <canvas class="plot scale" id="cScale" data-kind="methods" role="img" aria-label="A logarithmic scale of times from a tenth of a picosecond to ten seconds with the time scales of two infrared bands and of two pairs of NMR signals, and a residence time of one microsecond between them"></canvas>
+    <div class="marks" id="lScale"></div>
+    <figcaption><b class="fignum"></b>The time scales 1/(2πΔν) of three pairs of signals. A residence time of 1 µs is long for the first and short for the other two.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/timescale.js"></script>
+</body>
+</html>

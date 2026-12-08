@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast or slow depends on the pair of signals – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The question whether the rotation about the C–⁠N bond is fast or slow at 150 °C therefore has no answer as it stands. It is fast for one pair of signals and…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/fast-or-slow.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fast or slow depends on the pair of signals – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/fast-or-slow.html">
+<meta property="og:description" content="The question whether the rotation about the C–⁠N bond is fast or slow at 150 °C therefore has no answer as it stands. It is fast for one pair of signals and…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Fast or slow depends on the pair of signals</h1>
+    <p>The question whether the rotation about the C–&#8288;N bond is fast or slow at 150&nbsp;°C therefore has no
+    answer as it stands. It is fast for one pair of signals and slow for another.</p>
+    <p>For the same reason the coalescence temperature is not a property of the molecule alone, but of the molecule
+    and the experiment together, whereas the Gibbs energy of activation obtained from it is, to a good approximation,
+    a property of the molecule in the given medium.</p>
+    <p>The figure shows the temperature at which the two proton signals of DMF coalesce on spectrometers from
+    60&nbsp;MHz to 1000&nbsp;MHz, calculated from <i>k</i><sub>c</sub> = πΔν/√2 and the Eyring equation with
+    Δ<i>G</i><sup>‡</sup> = 87.9&nbsp;kJ&nbsp;mol<sup>−1</sup>. Each doubling of the spectrometer frequency raises
+    the coalescence temperature by 10 to 12&nbsp;°C.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sF">spectrometer frequency: <span class="val" id="vF"></span></label><input type="range" id="sF" min="60" max="1000" step="10" value="400"></div></div>
+    <canvas class="plot" id="cTc" role="img" aria-label="The coalescence temperature of the two proton signals of DMF against the spectrometer frequency: it rises from 122 degrees at 60 megahertz to 167 degrees at 1000 megahertz"></canvas>
+    <div class="readout" id="rTc" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The coalescence temperature of the two methyl proton signals of DMF, which are 0.152 ppm apart.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/timescale.js"></script>
+</body>
+</html>

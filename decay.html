@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a line has a width – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The lines on the previous pages have a width because the signals used there decay. The connection between the time for which a signal lasts and the width of…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/decay.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why a line has a width – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/decay.html">
+<meta property="og:description" content="The lines on the previous pages have a width because the signals used there decay. The connection between the time for which a signal lasts and the width of…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Why a line has a width</h1>
+    <p>The lines on the previous pages have a width because the signals used there decay. The connection between the
+    time for which a signal lasts and the width of its line is needed for everything that follows, because exchange
+    broadens lines by making the signal decay faster.</p>
+    <p>The figure shows two oscillations whose frequencies differ by 1&nbsp;Hz. At the beginning they are practically
+    indistinguishable. A difference in frequency δν appears only as a difference in phase that increases with time,
+    2π&thinsp;δν&thinsp;<i>t</i>. For δν = 1&nbsp;Hz the phase difference reaches one radian after 0.16&nbsp;s.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sD">difference in frequency: <span class="val" id="vD"></span></label><input type="range" id="sD" min="0.2" max="3" step="0.1" value="1"></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>5 Hz</span><span class="key"><span class="sw red"></span>slightly faster</span></div>
+    <canvas class="plot half" id="cTwo" role="img" aria-label="Two oscillations that slowly get out of step"></canvas>
+    <canvas class="plot half" id="cDiff" role="img" aria-label="The difference between their phases grows in proportion to the time"></canvas>
+    <div class="readout" id="rRad" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Two oscillations, and the difference between their phases.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/radian.js"></script>
+</body>
+</html>

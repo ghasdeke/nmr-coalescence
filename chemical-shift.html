@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chemical shift – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The field at a nucleus is slightly smaller than the applied field, because the electrons around the nucleus shield it. With the shielding constant σ, the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/chemical-shift.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Chemical shift – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/chemical-shift.html">
+<meta property="og:description" content="The field at a nucleus is slightly smaller than the applied field, because the electrons around the nucleus shield it. With the shielding constant σ, the…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Chemical shift</h1>
+    <p>The field at a nucleus is slightly smaller than the applied field, because the electrons around the nucleus
+    shield it. With the shielding constant σ, the precession frequency of the nucleus is</p>
+    <p class="eq">ν = <span class="frac"><span>γ</span><span>2π</span></span>&thinsp;(1 − σ)&thinsp;<i>B</i><sub>0</sub> = (1 − σ)&thinsp;ν<sub>0</sub>.</p>
+    <p>σ depends on the chemical environment. Protons in different environments therefore precess at slightly
+    different frequencies. These differences are the chemical shifts; they are given in parts per million (ppm) of
+    ν<sub>0</sub>.</p>
+    <p>The magnetization of the sample is the sum of the contributions of all its nuclei. In DMF the methyl protons in
+    site A contribute a magnetization that precesses at one frequency, and the methyl protons in site B one that
+    precesses at a frequency 0.152&nbsp;ppm away.</p>
+  </div>
+  <figure class="fig">
+    <canvas class="plot low" id="cPpm" role="img" aria-label="Two lines, 0.152 ppm apart"></canvas>
+    <figcaption><b class="fignum"></b>The two methyl signals of DMF on the ppm scale.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/shift.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The phases of ten nuclei – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The spectrum is produced by all nuclei together. The figure therefore shows the phases of ten nuclei. One of them is coloured according to its site.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/single-nuclei.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The phases of ten nuclei – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/single-nuclei.html">
+<meta property="og:description" content="The spectrum is produced by all nuclei together. The figure therefore shows the phases of ten nuclei. One of them is coloured according to its site.">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The phases of ten nuclei</h1>
+    <p>The spectrum is produced by all nuclei together. The figure therefore shows the phases of ten nuclei. One of them
+    is coloured according to its site.</p>
+    <p>For <i>k</i> = 1&nbsp;s<sup>−1</sup> the stays are long, and within two seconds the phases of the ten nuclei are spread
+    over many revolutions. For <i>k</i> = 1000&nbsp;s<sup>−1</sup> the stays are so short that they can be seen only in the
+    enlargement of the first twelve stays, and the phase of every nucleus remains close to zero. For
+    <i>k</i> = 22.2&nbsp;s<sup>−1</sup> the result lies between these two cases.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">rate constant <i>k</i></span><div class="seg" id="segK"><button data-v="1" class="on">1 s<sup>−1</sup></button><button data-v="22.2">22.2 s<sup>−1</sup></button><button data-v="1000">1000 s<sup>−1</sup></button></div></div><div class="ctl"><span class="lab">time shown</span><div class="seg" id="segView"><button data-v="whole" class="on">2 seconds</button><button data-v="zoom">the first 12 stays</button></div></div><button class="btn" id="bNew">Other nuclei</button></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>one nucleus in site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>in site B</span><span class="key"><span class="sw other"></span>nine others</span><span class="key"><span class="sw dash"></span>no exchange</span></div>
+    <canvas class="plot" id="cTr" role="img" aria-label="The phases of ten nuclei against time, as zigzag lines"></canvas>
+    <div class="readout" id="rTr" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The phases of ten nuclei for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/model.js"></script>
+</body>
+</html>

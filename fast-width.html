@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The width of the line in fast exchange – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The signal of fast exchange is again an exponential decay, now with the time constant T2 = 2/[(πΔν)2τ]. The relation between T2 and the width of the line…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/fast-width.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The width of the line in fast exchange – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/fast-width.html">
+<meta property="og:description" content="The signal of fast exchange is again an exponential decay, now with the time constant T2 = 2/[(πΔν)2τ]. The relation between T2 and the width of the line…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The width of the line in fast exchange</h1>
+    <p>The signal of fast exchange is again an exponential decay, now with the time constant <i>T</i><sub>2</sub> =
+    2/[(πΔν)<sup>2</sup>τ]. The relation between <i>T</i><sub>2</sub> and the width of the line, Δν<sub>1/2</sub> =
+    1/(π<i>T</i><sub>2</sub>), gives</p>
+    <p class="eq">Δν<sub>1/2</sub> = <span class="frac"><span>πΔν<sup>2</sup>&thinsp;τ</span><span>2</span></span> =
+    <span class="frac"><span>πΔν<sup>2</sup></span><span>2<i>k</i></span></span>.</p>
+    <p>For <i>k</i> = 1000&nbsp;s<sup>−1</sup> and Δν = 10&nbsp;Hz the signal decays with <i>T</i><sub>2</sub> =
+    2.0&nbsp;s and the line is 0.16&nbsp;Hz wide. The figure shows the exact line shape of the model on top of a line
+    of this width.</p>
+    <p class="aside">The derivation assumes that the phase changes only a little during one stay, that is, that
+    πΔν&thinsp;τ is much smaller than one, and that the time <i>t</i> covers many stays.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK"></div></div>
+    <div class="keys"><span class="key"><span class="sw band"></span><span>line of width πΔν<sup>2</sup>/(2<i>k</i>)</span></span><span class="key"><span class="sw thin"></span>exact line shape</span></div>
+    <canvas class="plot" id="cLines" data-k="1000" data-x0="-1" data-x1="1" data-kmin="200" data-kmax="5000" data-limit="fast" data-mark="width" data-read="fast" role="img" aria-label="One line at the midpoint whose width at half height is marked"></canvas>
+    <div class="readout" id="rLines" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The line at the midpoint for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/lines.js"></script>
+</body>
+</html>

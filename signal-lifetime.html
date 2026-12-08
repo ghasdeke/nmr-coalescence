@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The lifetime that counts – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The relation between duration and width is not at fault; we have inserted the wrong time. What determines the width of a line is the time for which the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/signal-lifetime.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The lifetime that counts – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/signal-lifetime.html">
+<meta property="og:description" content="The relation between duration and width is not at fault; we have inserted the wrong time. What determines the width of a line is the time for which the…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The lifetime that counts</h1>
+    <p>The relation between duration and width is not at fault; we have inserted the wrong time. What determines the width of a line is the time
+    for which the signal lasts, that is, the time for which the nuclei continue to precess with a common phase. This is the time
+    constant <i>T</i><sub>2</sub> of section 3, and multiplying Δν<sub>1/2</sub> = 1/(π<i>T</i><sub>2</sub>) by
+    <i>h</i>/2 gives</p>
+    <p class="eq">δ<i>E</i>&thinsp;<i>T</i><sub>2</sub> = ħ,</p>
+    <p>which holds whatever makes the signal decay.</p>
+    <p>In slow exchange an exchange event ends the contribution of the nucleus to its line, so that
+    <i>T</i><sub>2</sub> is equal to τ and we recover δ<i>E</i>&thinsp;τ = ħ. In fast exchange an exchange event ends
+    nothing. The nucleus takes its phase with it to the other site and goes on contributing to the same signal, and
+    this signal lasts for <i>T</i><sub>2</sub> = 2/[(πΔν)<sup>2</sup>τ] = 2&nbsp;s, which is two thousand residence
+    times. The lifetime that counts is the lifetime of the signal, not the time spent in a site.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sTau">mean residence time τ: <span class="val" id="vTau"></span></label><input type="range" id="sTau"></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>signal of the model</span><span class="key"><span class="sw dash"></span><span><i>T</i><sub>2</sub> = τ and <i>T</i><sub>2</sub> = 2/[(πΔν)<sup>2</sup>τ]</span></span></div>
+    <canvas class="plot" id="cLife" data-tau="0.001" role="img" aria-label="The time constant of the signal against the mean residence time on logarithmic scales: equal to the residence time when this is long, and increasing as the residence time becomes shorter"></canvas>
+    <div class="readout" id="rLife" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The time constant with which the signal of the model decays, for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/overview.js"></script>
+</body>
+</html>

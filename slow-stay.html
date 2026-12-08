@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One stay lasts for many revolutions – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="We begin with slow exchange and take k = 1 s−1 and Δν = 10 Hz. A methyl group then stays in a site for one second on average. In the rotating frame the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/slow-stay.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One stay lasts for many revolutions – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/slow-stay.html">
+<meta property="og:description" content="We begin with slow exchange and take k = 1 s−1 and Δν = 10 Hz. A methyl group then stays in a site for one second on average. In the rotating frame the…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>One stay lasts for many revolutions</h1>
+    <p>We begin with slow exchange and take <i>k</i> = 1&nbsp;s<sup>−1</sup> and Δν = 10&nbsp;Hz. A methyl group then
+    stays in a site for one second on average. In the rotating frame the phase of a nucleus in site A increases by
+    five revolutions per second, and the phase of a nucleus in site B decreases at the same rate. During a stay of one
+    second the contributions of the two sites therefore move ten revolutions apart.</p>
+    <p>The figure shows the phase of one nucleus that starts in site A. The line is blue while the nucleus is in site
+    A and red while it is in site B. The dashed lines are the phases of nuclei that do not exchange. At each exchange
+    the nucleus keeps the phase it has reached and continues in the opposite sense.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn" id="bNew">Another nucleus</button></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>in site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>in site B</span><span class="key"><span class="sw dash"></span>no exchange</span></div>
+    <canvas class="plot" id="cStay" data-k="1" data-tmax="3" data-seed="11" role="img" aria-label="The phase of one nucleus against time: straight segments that rise in site A and fall in site B"></canvas>
+    <div class="readout" id="rStay" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The phase of one nucleus for <i>k</i> = 1 s<sup>−1</sup> and Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/stay.js"></script>
+</body>
+</html>

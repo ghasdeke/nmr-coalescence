@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The phase of a nucleus that has exchanged – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Consider the nuclei that are in site A at time zero. As long as they stay there they precess together: at time t every one of them has the phase +πΔν t. Now…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/slow-offset.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The phase of a nucleus that has exchanged – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/slow-offset.html">
+<meta property="og:description" content="Consider the nuclei that are in site A at time zero. As long as they stay there they precess together: at time t every one of them has the phase +πΔν t. Now…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The phase of a nucleus that has exchanged</h1>
+    <p>Consider the nuclei that are in site A at time zero. As long as they stay there they precess together: at time
+    <i>t</i> every one of them has the phase +πΔν&thinsp;<i>t</i>. Now take one nucleus that exchanges at some time
+    <i>t</i><sub>1</sub>. Up to that moment it has reached the phase +πΔν&thinsp;<i>t</i><sub>1</sub>, and from then
+    on it precesses in the opposite sense, so that at a later time <i>t</i> its phase is</p>
+    <p class="eq">φ = πΔν&thinsp;<i>t</i><sub>1</sub> − πΔν&thinsp;(<i>t</i> − <i>t</i><sub>1</sub>) =
+    −πΔν&thinsp;<i>t</i> + 2πΔν&thinsp;<i>t</i><sub>1</sub>.</p>
+    <p>The first term is the phase of the nuclei that have been in site B all along. The nucleus that has exchanged
+    precesses at the same frequency as these, but not with their phase: its phase differs from theirs by the
+    angle 2πΔν&thinsp;<i>t</i><sub>1</sub>, which depends on the moment at which it exchanged.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sT1">time of the exchange <i>t</i><sub>1</sub>: <span class="val" id="vT1"></span></label><input type="range" id="sT1" min="5" max="190" step="1" value="50"></div></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>in site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>in site B</span><span class="key"><span class="sw dash"></span>no exchange</span></div>
+    <canvas class="plot" id="cStay" data-tmax="2" role="img" aria-label="The phase of a nucleus that exchanges once: after the exchange its line runs parallel to that of the nuclei in site B, at a distance that is marked"></canvas>
+    <div class="readout" id="rStay" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>A nucleus that exchanges once, at the time <i>t</i><sub>1</sub>, for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/stay.js"></script>
+</body>
+</html>

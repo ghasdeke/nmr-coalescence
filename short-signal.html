@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A signal that decays quickly – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Suppose that a signal oscillates at 5 Hz, decays with the time constant T2, and is tested at 6 Hz. The phase difference between the signal and the test…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/short-signal.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A signal that decays quickly – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/short-signal.html">
+<meta property="og:description" content="Suppose that a signal oscillates at 5 Hz, decays with the time constant T2, and is tested at 6 Hz. The phase difference between the signal and the test…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>A signal that decays quickly</h1>
+    <p>Suppose that a signal oscillates at 5&nbsp;Hz, decays with the time constant <i>T</i><sub>2</sub>, and is tested at 6&nbsp;Hz.
+    The phase difference between the signal and the test oscillation grows by 2π&nbsp;rad per second. For
+    <i>T</i><sub>2</sub> = 1&nbsp;s it exceeds one radian while the signal is still large. The product is then positive and negative
+    in turn, and the integral is small.</p>
+    <p>For <i>T</i><sub>2</sub> = 0.1&nbsp;s the signal has almost disappeared before the phase difference has reached one radian.
+    The integral at 6&nbsp;Hz is then about 70% of the integral at 5&nbsp;Hz. The spectrum of the short signal therefore has
+    considerable intensity at 6&nbsp;Hz as well: its line is broad.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">the signal decays with <i>T</i><sub>2</sub> =</span><div class="seg" id="segT2"><button data-v="1" class="on">1 s</button><button data-v="0.3">0.3 s</button><button data-v="0.1">0.1 s</button></div></div><div class="ctl wide"><label for="sF">test frequency <i>f</i>: <span class="val" id="vF"></span></label><input type="range" id="sF" min="0" max="200" step="1" value="120"></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>signal, 5 Hz</span><span class="key"><span class="sw"></span>test oscillation</span></div>
+    <canvas class="plot half" id="cFA" role="img" aria-label="The decaying signal and the test oscillation against time"></canvas>
+    <div class="sub">their product; the integral is the area above the axis (blue) minus the area below it (red)</div>
+    <canvas class="plot half" id="cFB" role="img" aria-label="The product of the signal and the test oscillation against time"></canvas>
+    <div class="readout" id="rF" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Testing a signal at 5 Hz with an oscillation at 6 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/fourier.js"></script>
+<script>
+NMR.fourierDemo({ T2: 1, f: 6, withT2: true });
+</script>
+</body>
+</html>

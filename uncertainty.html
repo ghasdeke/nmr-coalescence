@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange broadening and the uncertainty principle – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Exchange broadening is often explained with the uncertainty principle, in the form of the energy–time uncertainty relation: a state that exists only for a…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/uncertainty.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exchange broadening and the uncertainty principle – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/uncertainty.html">
+<meta property="og:description" content="Exchange broadening is often explained with the uncertainty principle, in the form of the energy–time uncertainty relation: a state that exists only for a…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Exchange broadening and the uncertainty principle</h1>
+    <p>Exchange broadening is often explained with the uncertainty principle, in the form of the energy–time
+    uncertainty relation: a state that exists only for a time τ does not have a sharply defined energy, but one that
+    is uncertain by about ħ/τ, where ħ = <i>h</i>/2π.</p>
+    <p>A line at the frequency ν corresponds to an energy difference <i>h</i>ν between the two states of the nucleus
+    that are involved, so an uncertainty δν in the frequency is an uncertainty δ<i>E</i> = <i>h</i>&thinsp;δν in the
+    energy. The shorter the lifetime, the larger is δ<i>E</i> and the broader is the line.</p>
+    <p>This section shows what the relation has to do with our spectra. In slow exchange it gives the width of the
+    lines when the residence time is inserted for τ. In fast exchange the time that has to be inserted is not the
+    residence time but the time for which the signal lasts.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">lifetime τ</span><div class="seg" id="segTau"><button data-v="2">2 s</button><button data-v="1" class="on">1 s</button><button data-v="0.5">0.5 s</button></div></div></div>
+    <div class="pair"><canvas class="plot" id="cLevels" role="img" aria-label="Two energy levels a distance h nu apart; the upper one is drawn as a band of thickness delta E"></canvas><canvas class="plot" id="cLevLine" role="img" aria-label="The line that belongs to the two levels, with delta nu marked from its centre to the point of half height"></canvas></div>
+    <div class="readout" id="rLev" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The usual picture: an energy difference <i>h</i>ν that is uncertain by δ<i>E</i>, drawn as a blurred upper level (not to scale), and the line that results.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/uncert.js"></script>
+</body>
+</html>

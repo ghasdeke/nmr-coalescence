@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The signal without exchange – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Without exchange, that is, as long as every nucleus stays in its site, half of the nuclei have the phase +πΔν t and half the phase −πΔν t. Both phases have…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/signal-oscillation.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The signal without exchange – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/signal-oscillation.html">
+<meta property="og:description" content="Without exchange, that is, as long as every nucleus stays in its site, half of the nuclei have the phase +πΔν t and half the phase −πΔν t. Both phases have…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The signal without exchange</h1>
+    <p>Without exchange, that is, as long as every nucleus stays in its site, half of the nuclei have the phase +πΔν&thinsp;<i>t</i> and half the phase −πΔν&thinsp;<i>t</i>. Both phases have the
+    same cosine, so the signal is</p>
+    <p class="eq"><i>s</i>(<i>t</i>) = cos(πΔν&thinsp;<i>t</i>).</p>
+    <p>The signal is largest when the contributions of the two sites point in the same direction, and it passes through
+    zero when they point in opposite directions. For Δν = 10&nbsp;Hz it oscillates at 5&nbsp;Hz.</p>
+    <p class="aside">The component along <i>y</i> averages to zero, because for every nucleus with the phase +φ there
+    is, on average, one with the phase −φ.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn primary" id="bPlay">Play</button><div class="ctl wide"><label for="sTime">time after the pulse: <span class="val" id="vTime"></span></label><input type="range" id="sTime" min="0" max="400" step="1" value="25"></div></div>
+    <div class="pair">
+      <canvas class="plot" id="cCirc" data-t="25" role="img" aria-label="The two contributions and their average"></canvas>
+      <canvas class="plot" id="cSig" role="img" aria-label="The signal oscillates at 5 Hz"></canvas>
+    </div>
+    <div class="readout" id="rPh" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The two contributions, their average, and the signal.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/phase.js"></script>
+</body>
+</html>

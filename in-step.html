@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the integral is large – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The product of two oscillations with the frequencies f0 and f is the sum of two oscillations, one at the difference and one at the sum of the two frequencies…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/in-step.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When the integral is large – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/in-step.html">
+<meta property="og:description" content="The product of two oscillations with the frequencies f0 and f is the sum of two oscillations, one at the difference and one at the sum of the two frequencies…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>When the integral is large</h1>
+    <p>The product of two oscillations with the frequencies <i>f</i><sub>0</sub> and <i>f</i> is the sum of two
+    oscillations, one at the difference and one at the sum of the two frequencies:</p>
+    <p class="eq">cos(2π<i>f</i><sub>0</sub><i>t</i>)&thinsp;cos(2π<i>ft</i>) = ½&thinsp;cos[2π(<i>f</i><sub>0</sub> − <i>f</i>)<i>t</i>] + ½&thinsp;cos[2π(<i>f</i><sub>0</sub> + <i>f</i>)<i>t</i>].</p>
+    <p>If the test frequency is equal to the frequency of the signal, 5&nbsp;Hz, the first term is constant. The
+    product is then never negative, and the integral is large.</p>
+    <p>At a test frequency of 3&nbsp;Hz, as in the figure, the two terms oscillate at 2&nbsp;Hz and at 8&nbsp;Hz. The
+    areas above and below the axis nearly cancel, and the integral is close to zero. The integral is therefore large
+    only when the test frequency is close to a frequency that the signal contains.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sF">test frequency <i>f</i>: <span class="val" id="vF"></span></label><input type="range" id="sF" min="0" max="200" step="1" value="60"></div><div class="ctl"><div class="seg" id="segF"><button data-v="3" class="on">3 Hz</button><button data-v="4.5">4.5 Hz</button><button data-v="5">5 Hz</button></div></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>signal, 5 Hz</span><span class="key"><span class="sw"></span>test oscillation</span></div>
+    <canvas class="plot half" id="cFA" role="img" aria-label="The signal and the test oscillation against time"></canvas>
+    <div class="sub">their product; the integral is the area above the axis (blue) minus the area below it (red)</div>
+    <canvas class="plot half" id="cFB" role="img" aria-label="The product of the signal and the test oscillation against time, with the area above the axis in blue and the area below it in red"></canvas>
+    <div class="readout" id="rF" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The signal at 5 Hz, the test oscillation at the chosen frequency, and their product.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/fourier.js"></script>
+<script>
+NMR.fourierDemo({ T2: 0.5, f: 3 });
+</script>
+</body>
+</html>

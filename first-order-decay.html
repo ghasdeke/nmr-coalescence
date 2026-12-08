@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first-order rate law – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="For a single methyl group we cannot say when it will leave its site. For a large number of groups we can say what fraction is still there after a given…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/first-order-decay.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The first-order rate law – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/first-order-decay.html">
+<meta property="og:description" content="For a single methyl group we cannot say when it will leave its site. For a large number of groups we can say what fraction is still there after a given…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The first-order rate law</h1>
+    <p>For a single methyl group we cannot say when it will leave its site. For a large number of groups we can say what
+    fraction is still there after a given time. Suppose that <i>N</i> groups have not yet left their site. During the
+    next short interval δ<i>t</i> a fraction <i>k</i>&nbsp;δ<i>t</i> of them leave, so that <i>N</i> changes by
+    δ<i>N</i> = −<i>k</i><i>N</i>&nbsp;δ<i>t</i>. This is the first-order rate law, and its solution is an exponential
+    decay:</p>
+    <p class="eq"><i>N</i>(<i>t</i>) = <i>N</i><sub>0</sub> e<sup>−<i>kt</i></sup>.</p>
+    <p>The curve in the figure is this function. The dots are a simulation of 20&nbsp;000 groups, each of which leaves
+    its site at a random time. Because the simulation is random, the dots do not lie exactly on the curve. With
+    20&nbsp;000 groups the deviations are a few thousandths and cannot be seen in the figure.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">rate constant <i>k</i></span><div class="seg" id="segK"><button data-v="0.3">0.3 s<sup>−1</sup></button><button data-v="1" class="on">1 s<sup>−1</sup></button><button data-v="3">3 s<sup>−1</sup></button></div></div><button class="btn" id="bNew">Repeat</button></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span><span>e<sup>−<i>kt</i></sup></span></span><span class="key"><span class="dot" style="background:var(--ink)"></span>simulation of 20 000 groups</span></div>
+    <canvas class="plot" id="cSurv" role="img" aria-label="The fraction of groups still in their site falls off exponentially with time"></canvas>
+    <div class="readout" id="rRes" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The fraction of the groups that have not yet left their site.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/residence.js"></script>
+</body>
+</html>

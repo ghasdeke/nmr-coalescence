@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the argument holds – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The argument rests on the angles 2πΔν t1 being spread over many revolutions, that is, on 2πΔν τ being much larger than one. When the residence time becomes…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/slow-limit.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Where the argument holds – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/slow-limit.html">
+<meta property="og:description" content="The argument rests on the angles 2πΔν t1 being spread over many revolutions, that is, on 2πΔν τ being much larger than one. When the residence time becomes…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Where the argument holds</h1>
+    <p>The argument rests on the angles 2πΔν&thinsp;<i>t</i><sub>1</sub> being spread over many revolutions, that is,
+    on 2πΔν&thinsp;τ being much larger than one. When the residence time becomes shorter this is no longer true: the
+    phase of a nucleus that has exchanged is then no longer random relative to the phases of the others.</p>
+    <p>The figure shows the exact line shape of the model on top of two lines of the width <i>k</i>/π. For <i>k</i> =
+    1&nbsp;s<sup>−1</sup> the two agree. When <i>k</i> is increased, the lines of the model become broader than
+    <i>k</i>/π, their maxima move towards the midpoint, and the dip between them fills up. Section 7 deals with this
+    range.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK"></div></div>
+    <div class="keys"><span class="key"><span class="sw band"></span><span>two lines of width <i>k</i>/π</span></span><span class="key"><span class="sw thin"></span>exact line shape</span></div>
+    <canvas class="plot" id="cLines" data-k="1" data-kmin="1" data-kmax="30" data-limit="slow" data-read="holds" role="img" aria-label="The exact spectrum and the two lines of the formula for slow exchange"></canvas>
+    <div class="readout" id="rLines" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The spectrum for Δν = 10 Hz when the exchange is no longer slow.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/lines.js"></script>
+</body>
+</html>

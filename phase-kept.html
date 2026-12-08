@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange leaves the phase unchanged – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The second rule contains the central physical assumption of the model: an exchange event does not change the phase. The reason is that the direction of a…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/phase-kept.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exchange leaves the phase unchanged – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/phase-kept.html">
+<meta property="og:description" content="The second rule contains the central physical assumption of the model: an exchange event does not change the phase. The reason is that the direction of a…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Exchange leaves the phase unchanged</h1>
+    <p>The second rule contains the central physical assumption of the model: an exchange event does not change the
+    phase. The reason is that the direction of a nuclear magnetization is determined by the magnetic field and not by
+    the orientation of the molecule. When a methyl group rotates to the other site, the magnetization of its protons is
+    not carried round with it. In this, exchange broadening differs from the broadening of optical lines by
+    collisions, where each collision changes the phase of the emitted wave abruptly.</p>
+    <p>After an exchange event the contribution therefore continues from the direction it has reached, at the other
+    frequency. In a plot of the phase against time, as in the figure, the line changes its slope at each exchange event
+    but has no jumps.</p>
+    <p class="aside">An exchange event can be treated as instantaneous because the passage over the barrier takes a time
+    that is extremely short compared with the milliseconds considered here.</p>
+    <p class="source">C. S. Johnson, Jr., <i>Adv. Magn. Reson.</i>, 1965, <b>1</b>, 33–102, pp.&nbsp;36 and 47;
+    C. Kittel, <i>Einführung in die Festkörperphysik</i>, Oldenbourg, Munich, ch.&nbsp;13.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn primary" id="bPlay">Play</button><div class="ctl wide"><label for="sTime">time: <span class="val" id="vTime"></span></label><input type="range" id="sTime" min="0" max="2000" step="1"></div><button class="btn" id="bNew">Another nucleus</button></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>in site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>in site B</span></div>
+    <canvas class="plot" id="cRuleTr" data-t="2" role="img" aria-label="The phase of one nucleus against time: a zigzag line without jumps"></canvas>
+    <div class="readout" id="rRule" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The phase of one nucleus against time. The strip at the top shows its site.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/rules.js"></script>
+</body>
+</html>

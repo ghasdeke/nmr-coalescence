@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One line at the mean frequency – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="A phase that stays at zero in the rotating frame means precession at exactly the reference frequency, which lies half-way between the frequencies of the two…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/fast-mean.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One line at the mean frequency – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/fast-mean.html">
+<meta property="og:description" content="A phase that stays at zero in the rotating frame means precession at exactly the reference frequency, which lies half-way between the frequencies of the two…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>One line at the mean frequency</h1>
+    <p>A phase that stays at zero in the rotating frame means precession at exactly the reference frequency, which
+    lies half-way between the frequencies of the two sites. In fast exchange all nuclei therefore precess together at
+    the mean frequency, and the spectrum shows one line at the midpoint.</p>
+    <p>This is what is meant by saying that in fast exchange the average chemical shift is observed. The averaging is
+    not done by the spectrometer. Each nucleus precesses alternately at the two frequencies, and the phase that it
+    accumulates is the sum over all its stays.</p>
+  </div>
+  <figure class="fig">
+    <canvas class="plot" id="cLines" data-k="1000" data-read="general" role="img" aria-label="One sharp line at the midpoint between the positions of the two sites"></canvas>
+    <div class="readout" id="rLines" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The spectrum for <i>k</i> = 1000 s<sup>−1</sup> and Δν = 10 Hz. The dashed lines mark the positions of the two lines without exchange.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/lines.js"></script>
+</body>
+</html>

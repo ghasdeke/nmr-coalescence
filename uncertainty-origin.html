@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What went into this result – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="We used two things to obtain δE τ = ħ: that a nucleus contributes to line A only for as long as it stays in site A (section 5), and that a signal which…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/uncertainty-origin.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What went into this result – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/uncertainty-origin.html">
+<meta property="og:description" content="We used two things to obtain δE τ = ħ: that a nucleus contributes to line A only for as long as it stays in site A (section 5), and that a signal which…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>What went into this result</h1>
+    <p>We used two things to obtain δ<i>E</i>&thinsp;τ = ħ: that a nucleus contributes to line A only for as long as
+    it stays in site A (section 5), and that a signal which lasts only for a certain time has a line about as wide as
+    the inverse of that time (section 3).</p>
+    <p>For NMR lines the uncertainty relation is therefore not an additional principle that has to be called upon. It
+    is the relation between the duration of a signal and the width of its spectrum, written in units of energy.</p>
+    <p>The figure shows a signal that decays with the time constant τ and its line. The line has two frequency scales,
+    one in hertz and one, multiplied by <i>h</i>, in joules.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">lifetime τ</span><div class="seg" id="segTau"><button data-v="2">2 s</button><button data-v="1" class="on">1 s</button><button data-v="0.5">0.5 s</button></div></div></div>
+    <div class="pair"><canvas class="plot" id="cSigU" role="img" aria-label="The amplitude of a signal that decays exponentially with the time constant tau"></canvas><canvas class="plot" id="cLineU" role="img" aria-label="The line of this signal, with a frequency axis in hertz below and an energy axis in joules above"></canvas></div>
+    <div class="readout" id="rSigU" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The amplitude of a signal that lasts for τ (left) and its line (right), with the frequency measured from the centre of the line.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/uncert.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The signal is an average – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The signal is the sum of the contributions of all nuclei. We divide this sum by the number of nuclei, so that we deal with the average contribution, and we…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/signal.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The signal is an average – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/signal.html">
+<meta property="og:description" content="The signal is the sum of the contributions of all nuclei. We divide this sum by the number of nuclei, so that we deal with the average contribution, and we…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The signal is an average</h1>
+    <p>The signal is the sum of the contributions of all nuclei. We divide this sum by the number of nuclei, so that we
+    deal with the average contribution, and we consider its component along <i>x</i>. A contribution of unit length
+    with the phase φ has the <i>x</i>&nbsp;component cos&nbsp;φ, so the signal is</p>
+    <p class="eq"><i>s</i>(<i>t</i>) = ⟨cos φ(<i>t</i>)⟩,</p>
+    <p>where the angle brackets denote the average over all nuclei. In the figure the black arrow is the average of
+    the two contributions.</p>
+    <p>So far every nucleus has stayed in its site while the signal is recorded. We call this case ‘without exchange’.
+    It applies to DMF at room temperature, where the mean residence time is seven minutes. When nuclei change sites
+    during the signal, their phases are different (section 4), but the signal is still the average of cos&nbsp;φ over
+    all nuclei.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn primary" id="bPlay">Play</button><div class="ctl wide"><label for="sTime">time after the pulse: <span class="val" id="vTime"></span></label><input type="range" id="sTime" min="0" max="400" step="1" value="25"></div><div class="ctl"><div class="seg" id="segTime"><button data-v="0">0</button><button data-v="25" class="on">25</button><button data-v="50">50</button><button data-v="75">75</button><button data-v="100">100 ms</button></div></div></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>site B</span><span class="key"><span class="dot" style="background:var(--ink)"></span>average</span></div>
+    <canvas class="plot round" id="cCirc" data-t="25" data-avg role="img" aria-label="The two contributions and their average, which lies along x"></canvas>
+    <div class="readout" id="rPh" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The average of the two contributions lies along <i>x</i>; its length is the signal.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/phase.js"></script>
+</body>
+</html>

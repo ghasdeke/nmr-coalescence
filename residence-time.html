@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mean residence time – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The time that a methyl group spends in a site between its arrival and its departure is called its residence time, or lifetime.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/residence-time.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The mean residence time – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/residence-time.html">
+<meta property="og:description" content="The time that a methyl group spends in a site between its arrival and its departure is called its residence time, or lifetime.">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The mean residence time</h1>
+    <p>The time that a methyl group spends in a site between its arrival and its departure is called its
+    <em>residence time</em>, or lifetime. The mean residence time is</p>
+    <p class="eq">τ = <span class="frac"><span>1</span><span><i>k</i></span></span>.</p>
+    <p>For <i>k</i> = 1&nbsp;s<sup>−1</sup> it is one second, and for <i>k</i> = 1000&nbsp;s<sup>−1</sup> it is one millisecond.</p>
+    <p>The individual residence times are spread widely about the mean, and short ones are the most frequent: 63% of all
+    stays are shorter than τ, and 5% are longer than 3τ. The figure shows the distribution for 10&nbsp;000 stays.</p>
+    <p>The process has no memory: a methyl group that has already been in its site for a long time is no more likely to
+    leave during the next millisecond than one that has just arrived. <i>k</i> and τ are the same for both sites,
+    because every rotation moves one methyl group from A to B and another from B to A.</p>
+    <p class="aside">Some texts use the sum of the rate constants for the two directions, which is 2<i>k</i> here. The
+    definition should be checked before formulas from different sources are compared.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn" id="bNew">Another 10 000 stays</button></div>
+    <canvas class="plot" id="cHist" role="img" aria-label="Histogram of the lengths of 10 000 stays: short stays are the most frequent"></canvas>
+    <div class="readout" id="rRes" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The lengths of 10 000 stays for <i>k</i> = 1 s<sup>−1</sup>. The curve is the exponential distribution.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/residence.js"></script>
+</body>
+</html>

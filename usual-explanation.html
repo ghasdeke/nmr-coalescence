@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>‘Fast on the NMR time scale’ – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The single line at high temperature is usually described as follows. At 150 °C a methyl group changes sites so often that it spends half of its time in each…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/usual-explanation.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="‘Fast on the NMR time scale’ – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/usual-explanation.html">
+<meta property="og:description" content="The single line at high temperature is usually described as follows. At 150 °C a methyl group changes sites so often that it spends half of its time in each…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>‘Fast on the NMR time scale’</h1>
+    <p>The single line at high temperature is usually described as follows. At 150&nbsp;°C a methyl group changes sites
+    so often that it spends half of its time in each site. Its protons therefore show the average of the two chemical
+    shifts, and the exchange is said to be ‘fast on the NMR time scale’. What this time scale is, and with what the
+    rate of the exchange has to be compared, is not yet clear at this point; section 8 gives a definition.</p>
+    <p>The figure follows one methyl group in each of three molecules at 150&nbsp;°C. Each of the three spends close to
+    half of the time in each site, as the description assumes. The description does not say why the lines become
+    broader and merge at lower temperatures.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn" id="bNew">Three other groups</button></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>in site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>in site B</span></div>
+    <canvas class="plot low" id="cBars" data-rows="3" data-tmax="0.2" data-k="124.4" data-share role="img" aria-label="Three methyl groups that change sites about twenty-five times each within 0.2 seconds"></canvas>
+    <div class="readout" id="rRes" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Three methyl groups in three different molecules at 150 °C, followed for a fifth of a second.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/residence.js"></script>
+</body>
+</html>

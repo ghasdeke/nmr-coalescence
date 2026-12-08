@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three questions – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The three stages of the spectrum raise three questions. To answer these questions we need to know two things: how often a methyl group changes sites at a…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/three-questions.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Three questions – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/three-questions.html">
+<meta property="og:description" content="The three stages of the spectrum raise three questions. To answer these questions we need to know two things: how often a methyl group changes sites at a…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Three questions</h1>
+    <p>The three stages of the spectrum raise three questions.</p>
+    <ol>
+      <li>At 100&nbsp;°C the exchange is still infrequent. Why does it already make the two lines broader?</li>
+      <li>How frequent does the exchange have to be for the two lines to merge, and why?</li>
+      <li>Why is the single line at 150&nbsp;°C sharp, and why does it become sharper when the exchange becomes
+      faster?</li>
+    </ol>
+    <p>To answer these questions we need to know two things: how often a methyl group changes sites at a given
+    temperature, and what its protons contribute to the NMR signal. Sections 2 and 3 deal with these in turn.</p>
+    <p class="source">The same three questions are discussed qualitatively in P. J. Hore, <i>Nuclear Magnetic
+    Resonance</i>, 2nd edn, Oxford University Press, 2015, ch.&nbsp;4.</p>
+  </div>
+  <figure class="fig">
+    <div class="trio">
+      <div><div class="ptitle">100 °C</div><canvas class="plot panel" data-spec data-t="100" role="img" aria-label="Two broadened lines"></canvas><div class="pnote"><b>1</b>broader</div></div>
+      <div><div class="ptitle">123 °C</div><canvas class="plot panel" data-spec data-t="123" role="img" aria-label="One broad band"></canvas><div class="pnote"><b>2</b>merged</div></div>
+      <div><div class="ptitle">150 °C</div><canvas class="plot panel" data-spec data-t="150" role="img" aria-label="One line at the midpoint"></canvas><div class="pnote"><b>3</b>sharp again</div></div>
+    </div>
+    <figcaption><b class="fignum"></b>The three stages, and the number of the question each one raises.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/spectra.js"></script>
+</body>
+</html>

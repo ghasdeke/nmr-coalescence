@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A nucleus that returns quickly – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="We start again from slow exchange and ask what changes when k is increased. In section 5 every nucleus that leaves its site was treated as lost to the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/quick-return.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A nucleus that returns quickly – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/quick-return.html">
+<meta property="og:description" content="We start again from slow exchange and ask what changes when k is increased. In section 5 every nucleus that leaves its site was treated as lost to the…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>A nucleus that returns quickly</h1>
+    <p>We start again from slow exchange and ask what changes when <i>k</i> is increased. In section 5 every nucleus
+    that leaves its site was treated as lost to the signal. This is not quite true of a nucleus that comes back
+    quickly.</p>
+    <p>Suppose that a nucleus leaves site A, spends a short time <i>t</i><sub>B</sub> in site B, and returns. Compared
+    with the nuclei that stayed in site A all the time it has fallen behind by the angle
+    2πΔν&thinsp;<i>t</i><sub>B</sub>. If <i>t</i><sub>B</sub> is much shorter than 1/(2πΔν), this angle is small, and
+    the nucleus still has nearly the phase of the group it left. It rejoins the group with a small phase lag.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sTB">length of the stay in site B: <span class="val" id="vTB"></span></label><input type="range" id="sTB" min="1" max="100" step="1" value="10"></div></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>in site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>in site B</span><span class="key"><span class="sw dash"></span>no exchange</span></div>
+    <canvas class="plot" id="cStay" data-tmax="0.25" data-unit="rad" data-ymax="8" role="img" aria-label="The phase of a nucleus that leaves site A for a short time: afterwards its line runs parallel to that of the nuclei in site A, a little below it"></canvas>
+    <div class="readout" id="rStay" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>A nucleus that leaves site A after 80 ms and returns, for Δν = 10 Hz. Here 1/(2πΔν) is 16 ms.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/stay.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running the program – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The figure carries out the same steps in the browser with 4000 nuclei. The blue curves are the signal and the spectrum from the program. The grey curves are…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/program-run.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Running the program – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/program-run.html">
+<meta property="og:description" content="The figure carries out the same steps in the browser with 4000 nuclei. The blue curves are the signal and the spectrum from the program. The grey curves are…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Running the program</h1>
+    <p>The figure carries out the same steps in the browser with 4000 nuclei. The blue curves are the signal and the
+    spectrum from the program. The grey curves are the exact solution of the model, which is derived in section 7.</p>
+    <p>The program contains only the two rules. Line widths, coalescence and time scales do not appear in it; they are
+    results of the rules. The following sections derive these results: section 5 for slow exchange, section 6 for fast
+    exchange and section 7 for the range in between.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">rate constant <i>k</i></span><div class="seg" id="segK"><button data-v="5">5 s<sup>−1</sup></button><button data-v="22" class="on">22 s<sup>−1</sup></button><button data-v="100">100 s<sup>−1</sup></button></div></div><button class="btn" id="bRun">Run again</button></div>
+    <div class="keys"><span class="key"><span class="sw band"></span>exact solution</span><span class="key"><span class="sw thin"></span>program</span></div>
+    <canvas class="plot half" id="cRunS" role="img" aria-label="The signal of the simulated nuclei follows the exact signal"></canvas>
+    <canvas class="plot half" id="cRunF" role="img" aria-label="The spectrum of the simulated signal follows the exact spectrum"></canvas>
+    <div class="readout" id="rRun" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>Signal (above) and spectrum (below) from the program, for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/run.js"></script>
+</body>
+</html>

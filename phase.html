@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The direction of a contribution in the xy plane is described by its phase φ. In the figure the grey arrow is the direction of the contribution immediately…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/phase.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Phase – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/phase.html">
+<meta property="og:description" content="The direction of a contribution in the xy plane is described by its phase φ. In the figure the grey arrow is the direction of the contribution immediately…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Phase</h1>
+    <p>The direction of a contribution in the <i>xy</i> plane is described by its <em>phase</em> φ. In the figure the
+    grey arrow is the direction of the contribution immediately after the pulse, along <i>x</i>, and the blue arrow is
+    its direction at the time <i>t</i>. The phase is the angle between the two, drawn in red: the angle through which
+    the contribution has precessed since the pulse.</p>
+    <p>For a precession frequency ν the phase at the time <i>t</i> is</p>
+    <p class="eq">φ = 2πν<i>t</i>.</p>
+    <p>The figure shows the phase for ν = 5&nbsp;Hz. After 25&nbsp;ms it is π/4, or 45°, and after 200&nbsp;ms it is
+    2π, one full revolution.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sPh">time after the pulse: <span class="val" id="vPh"></span></label><input type="range" id="sPh" min="0" max="400" step="1" value="25"></div><div class="ctl"><div class="seg" id="segPh"><button data-v="0">0</button><button data-v="25" class="on">25</button><button data-v="50">50</button><button data-v="100">100</button><button data-v="200">200 ms</button></div></div></div>
+    <canvas class="plot round" id="cPrec" role="img" aria-label="A grey arrow along x, a blue arrow that has turned away from it, and the angle between the two"></canvas>
+    <div class="readout" id="rPh" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The phase of a contribution that precesses at 5 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/precession.js"></script>
+</body>
+</html>

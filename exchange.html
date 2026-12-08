@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotation exchanges the two methyl groups – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Occasionally a molecule has enough energy to rotate about the C–⁠N bond. A rotation by 180° moves the methyl group in site A to site B and, at the same…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/exchange.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rotation exchanges the two methyl groups – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/exchange.html">
+<meta property="og:description" content="Occasionally a molecule has enough energy to rotate about the C–⁠N bond. A rotation by 180° moves the methyl group in site A to site B and, at the same…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Rotation exchanges the two methyl groups</h1>
+    <p>Occasionally a molecule has enough energy to rotate about the C–&#8288;N bond. A rotation by 180° moves the methyl
+    group in site A to site B and, at the same time, the other methyl group from B to A. The button in the figure
+    carries out one such rotation. One methyl group is shaded so that it can be followed.</p>
+    <p>After the rotation the molecule cannot be distinguished from the molecule before it, and at any moment half of
+    all methyl groups are in each site. What changes is the environment of each individual methyl group, and with it
+    the chemical shift of its protons. A process of this kind is called <em>chemical exchange</em>.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn primary" id="bRotate">Rotate by 180° about the C–&#8288;N bond</button></div>
+    <svg class="mol" id="mol" data-mode="rotate" viewBox="150 34 500 186" role="img" aria-label="Structural formula of dimethylformamide; one methyl group is shaded"></svg>
+    <div class="readout" id="rMol" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>A rotation about the C–&#8288;N bond exchanges the two methyl groups.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/dmf.js"></script>
+</body>
+</html>

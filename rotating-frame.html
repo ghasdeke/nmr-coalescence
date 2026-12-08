@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The rotating frame – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The magnetization of the methyl protons of DMF precesses at about 60 MHz, whereas the precession frequencies of the two sites differ by only 9 Hz. To make…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/rotating-frame.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The rotating frame – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/rotating-frame.html">
+<meta property="og:description" content="The magnetization of the methyl protons of DMF precesses at about 60 MHz, whereas the precession frequencies of the two sites differ by only 9 Hz. To make…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The rotating frame</h1>
+    <p>The magnetization of the methyl protons of DMF precesses at about 60&nbsp;MHz, whereas the precession
+    frequencies of the two sites differ by only 9&nbsp;Hz. To make this small difference visible, a fixed reference
+    frequency is subtracted from all precession frequencies. This corresponds to observing the precession from a frame
+    of reference that itself rotates at the reference frequency, the <em>rotating frame</em>. The spectrometer makes
+    the same subtraction: the voltage from the coil is mixed with an oscillation at the reference frequency, and only
+    the difference frequencies are recorded.</p>
+    <p>The figure shows the contributions of the two sites in the laboratory frame and in the rotating frame.</p>
+    <p class="aside">In the laboratory view the common rotation is drawn at 75&nbsp;Hz instead of 60&nbsp;MHz, so that it
+    can be followed.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn primary" id="bPlay">Play</button><div class="ctl"><span class="lab">seen from</span><div class="seg" id="segFrame"><button data-v="lab" class="on">the laboratory</button><button data-v="rot">the rotating frame</button></div></div><div class="ctl wide"><label for="sTime">time: <span class="val" id="vTime"></span></label><input type="range" id="sTime" min="0" max="400" step="1" value="15"></div></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>site B</span></div>
+    <canvas class="plot round" id="cCirc" data-t="15" role="img" aria-label="Two arrows, one for each site; in the laboratory both rotate rapidly together, in the rotating frame they move slowly apart"></canvas>
+    <div class="readout" id="rPh" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The contributions of the two sites, seen from the laboratory and from the rotating frame.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/phase.js"></script>
+</body>
+</html>

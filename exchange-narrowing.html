@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faster exchange gives a sharper line – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="This answers the third of the three questions of section 1. In fast exchange the width of the line is proportional to the residence time, so that the line…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/exchange-narrowing.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Faster exchange gives a sharper line – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/exchange-narrowing.html">
+<meta property="og:description" content="This answers the third of the three questions of section 1. In fast exchange the width of the line is proportional to the residence time, so that the line…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Faster exchange gives a sharper line</h1>
+    <p>This answers the third of the three questions of section 1. In fast exchange the width of the line is
+    proportional to the residence time, so that the line becomes sharper as the exchange becomes faster.</p>
+    <p>The random walk shows why. If the residence time is halved, each step of the walk is half as long, so that its
+    mean square is a quarter of what it was, while the number of steps in a given time is doubled. The mean square
+    phase after a given time is therefore halved, and the phases of the nuclei stay together for twice as long. This effect is known
+    as <em>exchange narrowing</em>.</p>
+    <p>The figure shows the line for the rate constant set with the slider and, in grey, the line for <i>k</i> =
+    500&nbsp;s<sup>−1</sup>. Both are drawn to the same height.</p>
+    <p class="source">The explanation of motional narrowing goes back to N. Bloembergen, E. M. Purcell and R. V. Pound,
+    <i>Phys. Rev.</i>, 1948, <b>73</b>, 679–712. General theory: P. W. Anderson and P. R. Weiss, <i>Rev. Mod.
+    Phys.</i>, 1953, <b>25</b>, 269–276; R. Kubo, <i>Adv. Chem. Phys.</i>, 1969, <b>15</b>, 101–127.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK"></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span><span>line for the chosen <i>k</i></span></span><span class="key"><span class="sw other"></span><span>line for <i>k</i> = 500 s<sup>−1</sup></span></span></div>
+    <canvas class="plot" id="cLines" data-k="1000" data-x0="-1" data-x1="1" data-kmin="250" data-kmax="5000" data-refk="500" data-read="fast" role="img" aria-label="The line at the midpoint for two rate constants: the line for the larger rate constant is narrower"></canvas>
+    <div class="readout" id="rLines" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The line at the midpoint for Δν = 10 Hz and two rate constants.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/lines.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing a signal for one frequency – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The spectrum is obtained from the signal by a Fourier transformation. Its value at the frequency f is found by multiplying the signal by an oscillation of…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/test-frequency.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Testing a signal for one frequency – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/test-frequency.html">
+<meta property="og:description" content="The spectrum is obtained from the signal by a Fourier transformation. Its value at the frequency f is found by multiplying the signal by an oscillation of…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Testing a signal for one frequency</h1>
+    <p>The spectrum is obtained from the signal by a Fourier transformation. Its value at the frequency <i>f</i> is
+    found by multiplying the signal by an oscillation of this frequency, cos(2π<i>ft</i>), and integrating the product
+    over time:</p>
+    <p class="eq"><i>I</i>(<i>f</i>) = <span class="int">∫</span><span class="lim"><span>∞</span><span>0</span></span>
+    <i>s</i>(<i>t</i>) cos(2π<i>ft</i>) d<i>t</i>.</p>
+    <p>The figure shows this for a signal that oscillates at 5&nbsp;Hz and decays. The frequency <i>f</i> of the test
+    oscillation is set with the slider.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sF">test frequency <i>f</i>: <span class="val" id="vF"></span></label><input type="range" id="sF" min="0" max="200" step="1" value="100"></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>signal, 5 Hz</span><span class="key"><span class="sw"></span>test oscillation</span></div>
+    <canvas class="plot half" id="cFA" role="img" aria-label="The signal and the test oscillation against time"></canvas>
+    <div class="sub">their product; the integral is the area above the axis (blue) minus the area below it (red)</div>
+    <canvas class="plot half" id="cFB" role="img" aria-label="The product of the signal and the test oscillation against time, with the area above the axis in blue and the area below it in red"></canvas>
+    <div class="readout" id="rF" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>A signal at 5 Hz, a test oscillation, and their product.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/fourier.js"></script>
+<script>
+NMR.fourierDemo({ T2: 0.5, f: 5 });
+</script>
+</body>
+</html>

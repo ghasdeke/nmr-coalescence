@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The exact line shape – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The model can be solved exactly. The result for the spectrum is where the frequency ν is measured from the midpoint between the two signals. The formula…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/line-shape.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The exact line shape – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/line-shape.html">
+<meta property="og:description" content="The model can be solved exactly. The result for the spectrum is where the frequency ν is measured from the midpoint between the two signals. The formula…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The exact line shape</h1>
+    <p>The model can be solved exactly. The result for the spectrum is</p>
+    <p class="eq"><i>I</i>(ν) = <span
+    class="frac"><span>2<i>k</i>&thinsp;Δν<sup>2</sup></span><span>π<sup>2</sup>(Δν<sup>2</sup> −
+    4ν<sup>2</sup>)<sup>2</sup> + 16<i>k</i><sup>2</sup>ν<sup>2</sup></span></span>,</p>
+    <p>where the frequency ν is measured from the midpoint between the two signals. The formula goes back to the work
+    of Gutowsky and his co-workers in the 1950s, who applied it to the hindered rotation in amides. How it is derived
+    is shown later in this section.</p>
+    <p>The formula covers the whole range. For small <i>k</i> it gives two lines at ±Δν/2 with the width <i>k</i>/π of
+    section 5, and for large <i>k</i> a single line with the width πΔν<sup>2</sup>/(2<i>k</i>) of section 6. The
+    figure shows the exact line shape together with these two limiting forms.</p>
+    <p class="source">H. S. Gutowsky, D. W. McCall and C. P. Slichter, <i>J. Chem. Phys.</i>, 1953, <b>21</b>,
+    279–292; H. S. Gutowsky and C. H. Holm, <i>J. Chem. Phys.</i>, 1956, <b>25</b>, 1228–1234.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK"></div><div class="ctl"><div class="seg" id="segK"><button data-v="2" class="on">2</button><button data-v="22.2">22.2</button><button data-v="300">300 s<sup>−1</sup></button></div></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>exact line shape</span><span class="key"><span class="sw band"></span>formula for slow exchange</span><span class="key"><span class="sw dash"></span>formula for fast exchange</span></div>
+    <canvas class="plot" id="cLines" data-k="2" data-kmin="1" data-kmax="1000" data-limit="both" data-read="both" role="img" aria-label="The exact line shape together with the formulas for slow and for fast exchange"></canvas>
+    <div class="readout" id="rLines" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The exact line shape and its two limiting forms for Δν = 10 Hz. All three curves have the same area.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/lines.js"></script>
+</body>
+</html>

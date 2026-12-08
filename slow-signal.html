@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The signal in slow exchange – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The signal is carried by the nuclei that have not yet exchanged. Section 2 showed that their fraction at the time t is e−kt. The signal is therefore the one…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/slow-signal.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The signal in slow exchange – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/slow-signal.html">
+<meta property="og:description" content="The signal is carried by the nuclei that have not yet exchanged. Section 2 showed that their fraction at the time t is e−kt. The signal is therefore the one…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The signal in slow exchange</h1>
+    <p>The signal is carried by the nuclei that have not yet exchanged. Section 2 showed that their fraction at the
+    time <i>t</i> is e<sup>−<i>kt</i></sup>. The signal is therefore the one found without exchange,
+    cos(πΔν&thinsp;<i>t</i>), multiplied by this fraction:</p>
+    <p class="eq"><i>s</i>(<i>t</i>) = e<sup>−<i>kt</i></sup> cos(πΔν&thinsp;<i>t</i>).</p>
+    <p>The figure compares this formula with the signal of 4000 simulated nuclei. The signal oscillates as it does
+    without exchange, and its amplitude decays as e<sup>−<i>kt</i></sup>, which is shown by the dashed lines.</p>
+    <p class="aside">The formula holds in the limit of slow exchange. For <i>k</i> = 1&nbsp;s<sup>−1</sup> and Δν =
+    10&nbsp;Hz it differs from the exact solution of the model, which is given in section 7, by at most 0.03.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn" id="bNew">Other nuclei</button></div>
+    <div class="keys"><span class="key"><span class="sw band"></span>formula</span><span class="key"><span class="sw thin"></span>simulation</span><span class="key"><span class="sw dash"></span><span>±e<sup>−<i>kt</i></sup></span></span></div>
+    <canvas class="plot" id="cEnsS" data-k="1" data-tmax="2" data-n="4000" data-form="slow" role="img" aria-label="An oscillation whose amplitude decays; the simulated signal follows the formula"></canvas>
+    <div class="readout" id="rEns" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The signal for <i>k</i> = 1 s<sup>−1</sup> and Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/ensemble.js"></script>
+</body>
+</html>

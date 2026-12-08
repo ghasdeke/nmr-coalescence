@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The signal as a damped oscillation – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Adding and subtracting the two equations and eliminating the difference a − b gives a single equation for the signal, This is the equation of a damped…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/damped-oscillation.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The signal as a damped oscillation – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/damped-oscillation.html">
+<meta property="og:description" content="Adding and subtracting the two equations and eliminating the difference a − b gives a single equation for the signal, This is the equation of a damped…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The signal as a damped oscillation</h1>
+    <p>Adding and subtracting the two equations and eliminating the difference <i>a</i> − <i>b</i> gives a single
+    equation for the signal,</p>
+    <p class="eq"><span class="frac"><span>d<sup>2</sup><i>s</i></span><span>d<i>t</i><sup>2</sup></span></span> +
+    2<i>k</i>&thinsp;<span class="frac"><span>d<i>s</i></span><span>d<i>t</i></span></span> +
+    (πΔν)<sup>2</sup>&thinsp;<i>s</i> = 0.</p>
+    <p>This is the equation of a damped oscillation, and the term with <i>k</i> is the damping. With <i>s</i> = 1 and
+    d<i>s</i>/d<i>t</i> = 0 at <i>t</i> = 0 its solution for <i>k</i> &lt; πΔν is</p>
+    <p class="eq"><i>s</i>(<i>t</i>) = e<sup>−<i>kt</i></sup>&thinsp;<span class="bigp">[</span>cos&thinsp;Ω<i>t</i> +
+    <span class="frac"><span><i>k</i></span><span>Ω</span></span>&thinsp;sin&thinsp;Ω<i>t</i><span
+    class="bigp">]</span>, &nbsp; Ω = √<span class="root">(πΔν)<sup>2</sup> − <i>k</i><sup>2</sup></span>.</p>
+    <p>The figure shows this signal. For Δν = 10&nbsp;Hz, πΔν is 31.4&nbsp;s<sup>−1</sup>.</p>
+    <p class="source">A. Keller, S. Benz and U. Haeberlen, <i>J. Magn. Reson.</i>, 1987, <b>72</b>, 434–448.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK"></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>signal</span><span class="key"><span class="sw dash"></span><span>±e<sup>−<i>kt</i></sup></span></span><span class="key"><span class="sw other"></span>no exchange</span></div>
+    <canvas class="plot" id="cSol" data-k="10" data-kmin="1" data-kmax="200" role="img" aria-label="The signal against time for the chosen rate constant"></canvas>
+    <div class="readout" id="rSol" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The exact signal of the model for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/exact.js"></script>
+</body>
+</html>

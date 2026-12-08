@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The height of the barrier – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The rate constant depends exponentially on the height of the barrier. At 25 °C an increase in ΔG‡ of 5.7 kJ mol−1 lowers k by a factor of ten.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/barrier-height.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The height of the barrier – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/barrier-height.html">
+<meta property="og:description" content="The rate constant depends exponentially on the height of the barrier. At 25 °C an increase in ΔG‡ of 5.7 kJ mol−1 lowers k by a factor of ten.">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The height of the barrier</h1>
+    <p>The rate constant depends exponentially on the height of the barrier. At 25&nbsp;°C an increase in Δ<i>G</i><sup>‡</sup> of
+    5.7&nbsp;kJ&nbsp;mol<sup>−1</sup> lowers <i>k</i> by a factor of ten.</p>
+    <p>The calculation below can be carried out for any barrier. Rotation about the C–C bond in ethane has an energy
+    barrier of about 12&nbsp;kJ&nbsp;mol<sup>−1</sup>. Inserted into the Eyring equation in place of Δ<i>G</i><sup>‡</sup>, this gives a mean
+    residence time of the order of 20&nbsp;ps. In DMF the partial double-bond character of the C–&#8288;N bond raises
+    the barrier to 87.9&nbsp;kJ&nbsp;mol<sup>−1</sup>, and the mean residence time is seven minutes. The barrier is seven times as high
+    as in ethane, and the residence time is longer by thirteen orders of magnitude.</p>
+    <p>The rotation of a methyl group about its bond to the nitrogen is, like the rotation in ethane, a rotation about
+    a single bond with a low barrier. It is so fast that the three protons of a methyl group are equivalent, and each
+    methyl group gives one signal.</p>
+    <p>Rearranged for the barrier, the Eyring equation reads</p>
+    <p class="eq">Δ<i>G</i><sup>‡</sup> = <i>RT</i>&nbsp;ln<span class="bigp">(</span><span class="frac"><span><i>k</i><sub>B</sub><i>T</i></span><span><i>hk</i></span></span><span class="bigp">)</span>.</p>
+    <p>A rate constant that is known at one temperature therefore gives the barrier.</p>
+    <p class="source">Barrier in ethane: J. McMurry, <i>Organic Chemistry: A Tenth Edition</i>, OpenStax, 2023,
+    section 3.6.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sG">Δ<i>G</i><sup>‡</sup>: <span class="val" id="vG"></span></label><input type="range" id="sG" min="5" max="100" step="0.1" value="87.9"></div><button class="btn setG" data-v="12">Ethane</button><button class="btn setG" data-v="87.9">DMF</button></div>
+    <div class="calc" id="calc" aria-live="polite"></div>
+    <canvas class="plot strip" id="cTau" data-lo="-12.6" data-hi="3.6" data-step="3" style="margin-top:22px" role="img" aria-label="The mean residence time on a logarithmic scale from picoseconds to minutes, with a mark at the present value"></canvas>
+    <figcaption><b class="fignum"></b>The Eyring equation at 25 °C for any barrier, and the residence time on a logarithmic scale.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/eyring.js"></script>
+</body>
+</html>

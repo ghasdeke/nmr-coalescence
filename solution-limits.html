@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The solution in the two limits – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="For k ≪ πΔν the solution becomes e−kt cos(πΔν t), the signal of section 5. As k increases, Ω decreases: the signal oscillates more slowly, which is the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/solution-limits.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The solution in the two limits – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/solution-limits.html">
+<meta property="og:description" content="For k ≪ πΔν the solution becomes e−kt cos(πΔν t), the signal of section 5. As k increases, Ω decreases: the signal oscillates more slowly, which is the…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The solution in the two limits</h1>
+    <p>For <i>k</i> ≪ πΔν the solution becomes e<sup>−<i>kt</i></sup>&thinsp;cos(πΔν&thinsp;<i>t</i>), the signal of
+    section 5. As <i>k</i> increases, Ω decreases: the signal oscillates more slowly, which is the pulling together of
+    the lines.</p>
+    <p>For <i>k</i> &gt; πΔν the oscillation has disappeared, and the signal is the sum of two decaying exponentials
+    with the rate constants <i>k</i> ± √<span class="root"><i>k</i><sup>2</sup> − (πΔν)<sup>2</sup></span>. For
+    <i>k</i> ≫ πΔν the faster of the two has a negligible amplitude, and the slower has the rate constant
+    (πΔν)<sup>2</sup>/(2<i>k</i>), which is the signal of section 6. Applying the integral of section 3 to
+    <i>s</i>(<i>t</i>) gives the line shape.</p>
+    <p>The signal stops oscillating only at <i>k</i> = πΔν, whereas the two maxima of the spectrum merge already at
+    <i>k</i> = πΔν/√2. Between these two values the two lines still exist as separate contributions to the spectrum,
+    but they overlap so strongly that their sum has a single maximum.</p>
+    <p class="source">A. D. Bain, <i>Prog. Nucl. Magn. Reson. Spectrosc.</i>, 2003, <b>43</b>, 63–103, eq.&nbsp;26;
+    M. H. Levitt, <i>Spin Dynamics</i>, 2nd edn, Wiley, 2008, ch.&nbsp;19, note&nbsp;4.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK"></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>rate constants of the decay</span><span class="key"><span class="sw red"></span>angular frequency Ω</span><span class="key"><span class="sw dash"></span><span>(πΔν)<sup>2</sup>/(2<i>k</i>)</span></span></div>
+    <canvas class="plot" id="cRates" data-k="10" data-kmin="1" data-kmax="100" role="img" aria-label="The rate constants with which the signal decays and the frequency of its oscillation against the rate constant of the exchange"></canvas>
+    <div class="readout" id="rSol" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>How fast the signal decays and how fast it oscillates, for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/exact.js"></script>
+</body>
+</html>

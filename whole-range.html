@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The whole range of rate constants – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The figure collects the results of the last three sections by showing the width of the lines over four orders of magnitude of the rate constant. In slow…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/whole-range.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The whole range of rate constants – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/whole-range.html">
+<meta property="og:description" content="The figure collects the results of the last three sections by showing the width of the lines over four orders of magnitude of the rate constant. In slow…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The whole range of rate constants</h1>
+    <p>The figure collects the results of the last three sections by showing the width of the lines over four orders
+    of magnitude of the rate constant. In slow exchange the width of each of the two lines increases in proportion to
+    <i>k</i>, following Δν<sub>1/2</sub> = <i>k</i>/π. At coalescence the single line that has just formed is exactly
+    as wide as the two signals were apart. In fast exchange the width decreases in proportion to 1/<i>k</i>, following
+    Δν<sub>1/2</sub> = πΔν<sup>2</sup>/(2<i>k</i>).</p>
+    <p>The scale at the top translates the rate constants into temperatures for DMF. The whole of the range in which
+    the spectrum changes is passed through between 60&nbsp;°C and 160&nbsp;°C.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK"></div></div>
+    <div class="keys"><span class="key"><span class="sw thin"></span>exact line shape</span><span class="key"><span class="sw dash"></span><span><i>k</i>/π and πΔν<sup>2</sup>/(2<i>k</i>)</span></span></div>
+    <canvas class="plot" id="cWidth" data-k="1" style="aspect-ratio:16/11;max-height:480px" role="img" aria-label="The width of the lines against the rate constant on logarithmic scales: it rises in slow exchange, reaches 10 Hz at coalescence and falls in fast exchange"></canvas>
+    <div class="readout" id="rWidth" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The width of the lines at half height for Δν = 10 Hz. In the grey range the two lines overlap above half height, so that no width of the individual lines can be given.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/overview.js"></script>
+</body>
+</html>

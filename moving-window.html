@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The frequency of a single nucleus – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The figure shows the result of asking, for one single nucleus, what its frequency is at a given moment. To answer this the contribution of the nucleus has…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/moving-window.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The frequency of a single nucleus – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/moving-window.html">
+<meta property="og:description" content="The figure shows the result of asking, for one single nucleus, what its frequency is at a given moment. To answer this the contribution of the nucleus has…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The frequency of a single nucleus</h1>
+    <p>The figure shows the result of asking, for one single nucleus, what its frequency is at a given moment. To
+    answer this the contribution of the nucleus has to be observed for a certain time, and the integral of section 3
+    applied to this stretch of it. With a window of 40&nbsp;ms, frequencies that are closer than about 11&nbsp;Hz
+    cannot be told apart; with a window of 300&nbsp;ms the limit is about 1.5&nbsp;Hz.</p>
+    <p>In slow exchange the long window shows the nucleus at +5&nbsp;Hz or at −5&nbsp;Hz, changing from one to the
+    other at each exchange event: it stays long enough in each site for its frequency there to be established. In fast
+    exchange any window that is long enough to distinguish +5 from −5&nbsp;Hz contains hundreds of stays, and what it
+    finds is the mean frequency. Near coalescence neither description fits.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">rate constant <i>k</i></span><div class="seg" id="segK"><button data-v="1" class="on">1</button><button data-v="22.2">22.2</button><button data-v="1000">1000 s<sup>−1</sup></button></div></div><div class="ctl"><span class="lab">window</span><div class="seg" id="segW"><button data-v="40">40 ms</button><button data-v="300" class="on">300 ms</button></div></div><button class="btn" id="bNew">Another nucleus</button></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>in site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>in site B</span><span class="key"><span class="sw dash"></span>frequencies of the two sites</span></div>
+    <canvas class="plot" id="cWin" role="img" aria-label="The frequencies found for one nucleus against time; above the plot a strip shows the site of the nucleus"></canvas>
+    <div class="readout" id="rWin" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The frequencies found when the contribution of one nucleus is analysed within a window that is moved along the time axis, for Δν = 10 Hz. The darker the blue, the stronger the frequency. The strip at the top shows the site of the nucleus.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/uncert.js"></script>
+</body>
+</html>

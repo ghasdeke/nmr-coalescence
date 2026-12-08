@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One sharp line – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="On further heating the single line becomes narrower. At 150 °C the spectrum shows one fairly sharp line, exactly half-way between the positions of the two…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/sharp-again.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One sharp line – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/sharp-again.html">
+<meta property="og:description" content="On further heating the single line becomes narrower. At 150 °C the spectrum shows one fairly sharp line, exactly half-way between the positions of the two…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>One sharp line</h1>
+    <p>On further heating the single line becomes narrower. At 150&nbsp;°C the spectrum shows one fairly sharp line,
+    exactly half-way between the positions of the two original lines.</p>
+    <p>The exchange therefore has opposite effects in the two temperature ranges. Below the coalescence temperature,
+    faster exchange makes the lines broader. Above it, faster exchange makes the line narrower.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sT">temperature: <span class="val" id="vT"></span></label><input type="range" id="sT" min="25" max="160" step="1"></div></div>
+    <canvas class="plot" id="cSpec" data-t="150" data-ref="25" role="img" aria-label="At 150 degrees Celsius there is one line at the midpoint"></canvas>
+    <div class="readout" id="rSpec" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>150 °C: one line at the midpoint.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/heating.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The model as a program – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Because the model consists only of the two rules, it can be simulated with a short program. The Python program below follows 10 000 nuclei.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/program.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The model as a program – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/program.html">
+<meta property="og:description" content="Because the model consists only of the two rules, it can be simulated with a short program. The Python program below follows 10 000 nuclei.">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The model as a program</h1>
+    <p>Because the model consists only of the two rules, it can be simulated with a short program. The Python program
+    below follows 10&nbsp;000 nuclei.</p>
+    <p>In each small time step the program records the signal, lets every nucleus precess for the time <code>dt</code>
+    (rule 1), and then lets every nucleus exchange with the probability <code>k*dt</code> (rule 2). The last two lines
+    calculate the spectrum from the signal with the integral of section 3, evaluated as a sum over the time steps.</p>
+    <details><summary>Running the program yourself</summary>
+    <p>With the values shown the program runs for about a second. For slow exchange (<i>k</i> = 1&nbsp;s<sup>−1</sup>) the signal
+    lasts for several seconds, so the record should be longer, for example <code>t = np.arange(0, 5, dt)</code> with
+    <code>dt = 0.001</code>. For fast exchange (<i>k</i> = 1000&nbsp;s<sup>−1</sup>) the time step must be shortened to
+    <code>dt = 0.00001</code>, so that <code>k*dt</code> remains small.</p></details>
+    <p class="source">Simulations of single nuclei or molecules: G. Lippens, L. Caron and C. Smet, <i>Concepts Magn.
+    Reson. A</i>, 2004, <b>21A</b>, 1–9; J. Keeler, <i>Understanding NMR Spectroscopy</i>, 2nd edn, Wiley, 2010,
+    section 9.8.1; M. H. Levitt, <i>Spin Dynamics</i>, 2nd edn, Wiley, 2008, section 19.5.</p>
+  </div>
+  <figure class="fig">
+<pre>import numpy as np
+rng = np.random.default_rng(1)
+
+dnu = 10.0      # separation of the two lines (Hz)
+k   = 22.0      # rate constant of the exchange (1/s)
+N   = 10000     # number of nuclei that are followed
+dt  = 0.0001    # time step (s); k*dt must be small
+t   = np.arange(0, 1, dt)             # times (s)
+
+site = rng.choice([+1, -1], size=N)   # +1: site A, -1: site B
+phi  = np.zeros(N)                    # phases (rad)
+signal = np.empty(len(t))
+
+for i in range(len(t)):
+    signal[i] = np.mean(np.cos(phi))  # the signal
+    phi += site * np.pi*dnu*dt        # rule 1
+    exchange = rng.random(N) &lt; k*dt   # rule 2
+    site[exchange] *= -1              # (phase is kept)
+
+freq = np.linspace(-15, 15, 301)      # frequencies (Hz)
+spectrum = [np.sum(signal*np.cos(2*np.pi*f*t))*dt
+            for f in freq]</pre>
+<figcaption><b class="fignum"></b>The whole model in Python (with the NumPy library).</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From the integral to the spectrum – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="One test frequency gives one number. To obtain the spectrum, the integral is evaluated for a range of test frequencies and plotted against the frequency. In…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/spectrum.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From the integral to the spectrum – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/spectrum.html">
+<meta property="og:description" content="One test frequency gives one number. To obtain the spectrum, the integral is evaluated for a range of test frequencies and plotted against the frequency. In…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>From the integral to the spectrum</h1>
+    <p>One test frequency gives one number. To obtain the spectrum, the integral is evaluated for a range of test
+    frequencies and plotted against the frequency. In the figure each test frequency that is set with the slider adds
+    a dot, and the button runs through all test frequencies in turn.</p>
+    <p>The integral is large only near 5&nbsp;Hz, where the dots form a line. This plot is the spectrum of the
+    signal.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sF">test frequency <i>f</i>: <span class="val" id="vF"></span></label><input type="range" id="sF" min="0" max="200" step="1" value="60"></div><button class="btn primary" id="bSweep">Try all test frequencies in turn</button></div>
+    <canvas class="plot" id="cFC" role="img" aria-label="The integral against the test frequency: a line at 5 Hz"></canvas>
+    <div class="readout" id="rF" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The integral for every test frequency tried so far.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/fourier.js"></script>
+<script>
+NMR.fourierDemo({ T2: 0.5, f: 3 });
+</script>
+</body>
+</html>

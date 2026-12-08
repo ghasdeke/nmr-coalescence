@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One sample, one temperature, three experiments – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The figure shows what this means for one sample at one temperature. At 150 °C the mean residence time of a methyl group of DMF is 8 ms.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/time-scale-example.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One sample, one temperature, three experiments – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/time-scale-example.html">
+<meta property="og:description" content="The figure shows what this means for one sample at one temperature. At 150 °C the mean residence time of a methyl group of DMF is 8 ms.">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>One sample, one temperature, three experiments</h1>
+    <p>The figure shows what this means for one sample at one temperature. At 150&nbsp;°C the mean residence time of a
+    methyl group of DMF is 8&nbsp;ms.</p>
+    <p>In the proton spectrum at 60&nbsp;MHz this is shorter than the time scale of 17&nbsp;ms, and we see a single
+    line. In the proton spectrum at 600&nbsp;MHz it is several times longer than the time scale of 1.7&nbsp;ms, and we
+    see two broad lines that have not yet merged. In the carbon-13 spectrum it is forty times longer than the time
+    scale, and we see two separate, fairly sharp lines.</p>
+  </div>
+  <figure class="fig">
+    <div class="trio">
+    <div><div class="ptitle"><sup>1</sup>H at 60 MHz</div><canvas class="plot panel" data-spec data-t="150" data-dnu="9.12" data-span="11" data-tick="5" role="img" aria-label="One line at the midpoint"></canvas><div class="pnote">time scale 17 ms</div></div>
+    <div><div class="ptitle"><sup>1</sup>H at 600 MHz</div><canvas class="plot panel" data-spec data-t="150" data-dnu="91.2" data-span="110" data-tick="50" role="img" aria-label="Two broad lines that overlap"></canvas><div class="pnote">time scale 1.7 ms</div></div>
+    <div><div class="ptitle"><sup>13</sup>C at 151 MHz</div><canvas class="plot panel" data-spec data-t="150" data-dnu="754.5" data-span="900" data-tick="400" role="img" aria-label="Two separate lines"></canvas><div class="pnote">time scale 0.21 ms</div></div>
+    </div>
+    <figcaption><b class="fignum"></b>The methyl signals of DMF at 150 °C (<i>k</i> = 124 s<sup>−1</sup>, τ = 8.0 ms) in three experiments. The dashed lines mark the positions of the two signals without exchange.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/spectra.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Eyring equation – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="To find out how large k is and how it changes with temperature, we need a relation between the rate constant and the height of the barrier to rotation. The…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/eyring.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Eyring equation – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/eyring.html">
+<meta property="og:description" content="To find out how large k is and how it changes with temperature, we need a relation between the rate constant and the height of the barrier to rotation. The…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The Eyring equation</h1>
+    <p>To find out how large <i>k</i> is and how it changes with temperature, we need a relation between the rate
+    constant and the height of the barrier to rotation. The relation generally used for this purpose is the
+    <em>Eyring equation</em>,</p>
+    <p class="eq"><i>k</i> = <span class="frac"><span><i>k</i><sub>B</sub><i>T</i></span><span><i>h</i></span></span>
+    exp<span class="bigp">(</span>−<span class="frac"><span>Δ<i>G</i><sup>‡</sup></span><span><i>RT</i></span></span><span class="bigp">)</span>.</p>
+    <p>Δ<i>G</i><sup>‡</sup> is the <em>Gibbs energy of activation</em>: the molar Gibbs energy of the transition state minus that of the
+    planar molecule. For DMF the transition state is the geometry in which the N(CH<sub>3</sub>)<sub>2</sub> group is twisted by 90°, and
+    Δ<i>G</i><sup>‡</sup> = 87.9&nbsp;kJ&nbsp;mol<sup>−1</sup>. This value changes little with temperature and is treated as a constant on these
+    pages. <i>k</i><sub>B</sub> is the Boltzmann constant, <i>h</i> the Planck constant, <i>R</i> the gas constant and <i>T</i> the absolute
+    temperature.</p>
+    <p class="source">H. Eyring, <i>J. Chem. Phys.</i>, 1935, <b>3</b>, 107–115. Barrier in DMF: M. Rabinovitz and A. Pines, <i>J. Am. Chem. Soc.</i>, 1969, <b>91</b>, 1585–1589;
+    their rate constants between 80&nbsp;°C and 128&nbsp;°C correspond to Δ<i>G</i><sup>‡</sup> = 87.2 to 88.0&nbsp;kJ&nbsp;mol<sup>−1</sup>.</p>
+  </div>
+  <figure class="fig">
+    <canvas class="plot" id="cProf" data-mode="barrier" role="img" aria-label="The barrier to rotation in DMF, 87.9 kJ per mole high, with the structure of the molecule at the two minima and at the maximum"></canvas>
+    <figcaption><b class="fignum"></b>The barrier to rotation in DMF, with the structure of the molecule at the two minima and at the maximum. The shape of the curve is schematic.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

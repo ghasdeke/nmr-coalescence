@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The three questions answered – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="We set out with three questions about the spectra of DMF (section 1). The answers have all come from following the phase of the nuclei.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/three-answers.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The three questions answered – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/three-answers.html">
+<meta property="og:description" content="We set out with three questions about the spectra of DMF (section 1). The answers have all come from following the phase of the nuclei.">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The three questions answered</h1>
+    <p>We set out with three questions about the spectra of DMF (section 1). The answers have all come from following
+    the phase of the nuclei.</p>
+    <ol>
+    <li>At 100&nbsp;°C a nucleus that has exchanged no longer has the phase of the nuclei it has left and no longer
+    contributes to their line. The signal of each site lasts only for the residence time, and each line is broadened
+    by 1/(πτ) = <i>k</i>/π, which is 1.2&nbsp;Hz at 100&nbsp;°C.</li>
+    <li>The two lines merge when the contributions of the two sites move 2√2&nbsp;rad apart during an average stay,
+    that is, at <i>k</i> = πΔν/√2. For DMF at 60&nbsp;MHz this is 20&nbsp;s<sup>−1</sup>.</li>
+    <li>At 150&nbsp;°C the phase of a nucleus hardly changes from one stay to the next. All nuclei precess together at
+    the mean frequency, and their phases spread only slowly, by a random walk whose steps become smaller as the exchange
+    becomes faster. The line therefore sharpens as <i>k</i> increases.</li>
+    </ol>
+  </div>
+  <figure class="fig">
+    <div class="trio">
+    <div><div class="ptitle">100 °C</div><canvas class="plot panel" data-spec data-t="100" role="img" aria-label="Two broadened lines"></canvas><div class="pnote"><b>1</b>width <i>k</i>/π</div></div>
+    <div><div class="ptitle">123 °C</div><canvas class="plot panel" data-spec data-t="123" role="img" aria-label="One broad band"></canvas><div class="pnote"><b>2</b><i>k</i> = πΔν/√2</div></div>
+    <div><div class="ptitle">150 °C</div><canvas class="plot panel" data-spec data-t="150" role="img" aria-label="One line at the midpoint"></canvas><div class="pnote"><b>3</b>width πΔν<sup>2</sup>/(2<i>k</i>)</div></div>
+    </div>
+    <figcaption><b class="fignum"></b>The three stages of section 1 and the result that answers each question.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/spectra.js"></script>
+</body>
+</html>

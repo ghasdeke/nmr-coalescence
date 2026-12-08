@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift differences in hertz – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="A shift difference Δδ in ppm corresponds to a difference in precession frequency of where ν0 is the Larmor frequency of the spectrometer. For the two methyl…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/shift-in-hertz.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shift differences in hertz – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/shift-in-hertz.html">
+<meta property="og:description" content="A shift difference Δδ in ppm corresponds to a difference in precession frequency of where ν0 is the Larmor frequency of the spectrometer. For the two methyl…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Shift differences in hertz</h1>
+    <p>A shift difference Δδ in ppm corresponds to a difference in precession frequency of</p>
+    <p class="eq">Δν = Δδ × 10<sup>−6</sup> × ν<sub>0</sub>,</p>
+    <p>where ν<sub>0</sub> is the Larmor frequency of the spectrometer. For the two methyl signals of DMF, which are
+    0.152&nbsp;ppm apart, this gives Δν = 9.1&nbsp;Hz on a 60&nbsp;MHz spectrometer and 91&nbsp;Hz on a 600&nbsp;MHz
+    spectrometer.</p>
+    <p>The separation in ppm is the same on every spectrometer, but the separation in hertz is not. For the effect of
+    exchange on the spectrum it is the separation in hertz that counts, as section 4 shows.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">spectrometer</span><div class="seg" id="segMHz"><button data-v="60" class="on">60 MHz</button><button data-v="400">400 MHz</button><button data-v="600">600 MHz</button></div></div></div>
+    <canvas class="plot half" id="cPpm" role="img" aria-label="On the ppm scale the two lines are always 0.152 ppm apart"></canvas>
+    <canvas class="plot half" id="cHz" role="img" aria-label="In hertz the separation of the two lines grows with the field of the spectrometer"></canvas>
+    <div class="readout" id="rShift" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The same two signals on the ppm scale and in hertz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/shift.js"></script>
+</body>
+</html>

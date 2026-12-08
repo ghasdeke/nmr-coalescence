@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The width of the lines in slow exchange – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The signal of slow exchange decays exponentially with the time constant T2 = 1/k = τ. According to section 3, a signal that decays with the time constant T2…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/slow-width.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The width of the lines in slow exchange – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/slow-width.html">
+<meta property="og:description" content="The signal of slow exchange decays exponentially with the time constant T2 = 1/k = τ. According to section 3, a signal that decays with the time constant T2…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The width of the lines in slow exchange</h1>
+    <p>The signal of slow exchange decays exponentially with the time constant <i>T</i><sub>2</sub> = 1/<i>k</i> = τ.
+    According to section 3, a signal that decays with the time constant <i>T</i><sub>2</sub> gives a line of the width
+    1/(π<i>T</i><sub>2</sub>). Each of the two lines therefore has the width</p>
+    <p class="eq">Δν<sub>1/2</sub> = <span class="frac"><span><i>k</i></span><span>π</span></span> = <span
+    class="frac"><span>1</span><span>πτ</span></span>.</p>
+    <p>For <i>k</i> = 1&nbsp;s<sup>−1</sup> this is 0.32&nbsp;Hz. The figure shows the line at +5&nbsp;Hz from the
+    exact solution of the model, on top of a line of the width <i>k</i>/π. In this limit the exchange does not change
+    the positions of the lines.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK"></div></div>
+    <div class="keys"><span class="key"><span class="sw band"></span><span>line of width <i>k</i>/π</span></span><span class="key"><span class="sw thin"></span>exact line shape</span></div>
+    <canvas class="plot" id="cLines" data-k="1" data-x0="3" data-x1="7" data-kmin="0.2" data-kmax="3" data-limit="slow" data-mark="width" data-read="slow" role="img" aria-label="One line at 5 Hz whose width at half height is marked"></canvas>
+    <div class="readout" id="rLines" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The line of site A, at +5 Hz, for Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/lines.js"></script>
+</body>
+</html>

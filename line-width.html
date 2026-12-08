@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The width of a line – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="From a signal that has decayed after a time T its frequency can be determined only to within about 1/(2πT), because the phases of two oscillations that are…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/line-width.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The width of a line – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/line-width.html">
+<meta property="og:description" content="From a signal that has decayed after a time T its frequency can be determined only to within about 1/(2πT), because the phases of two oscillations that are…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The width of a line</h1>
+    <p>From a signal that has decayed after a time <i>T</i> its frequency can be determined only to within about
+    1/(2π<i>T</i>), because the phases of two oscillations that are closer in frequency than this differ by less than one radian after
+    the time <i>T</i>. Its line is correspondingly broad.</p>
+    <p>For a signal whose amplitude decays exponentially, in proportion to e<sup>−<i>t</i>/<i>T</i><sub>2</sub></sup>, the result is
+    exact. The line has the shape called Lorentzian, and its full width at half height is</p>
+    <p class="eq">Δν<sub>1/2</sub> = <span class="frac"><span>1</span><span>π<i>T</i><sub>2</sub></span></span>.</p>
+    <p>For <i>T</i><sub>2</sub> = 1&nbsp;s the line is 0.32&nbsp;Hz wide, and for <i>T</i><sub>2</sub> = 0.5&nbsp;s it is 0.64&nbsp;Hz wide.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl"><span class="lab">the signal decays with <i>T</i><sub>2</sub> =</span><div class="seg" id="segT2"><button data-v="1" class="on">1 s</button><button data-v="0.5">0.5 s</button><button data-v="0.25">0.25 s</button></div></div></div>
+    <div class="keys"><span class="key"><span class="sw band"></span>Lorentzian line</span><span class="key"><span class="dot" style="background:var(--a);width:9px;height:9px"></span>integral, evaluated numerically</span></div>
+    <canvas class="plot" id="cLine" role="img" aria-label="A line at 5 Hz whose width at half height is marked"></canvas>
+    <div class="readout" id="rLine" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The line of a signal at 5 Hz that decays with the time constant <i>T</i><sub>2</sub>.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/fourier.js"></script>
+<script>
+NMR.lineDemo();
+</script>
+</body>
+</html>

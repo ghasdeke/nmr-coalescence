@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The two factors of the Eyring equation – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The Eyring equation is a product of two factors. The exponential factor has the form of an equilibrium constant, K = exp(−ΔG°/RT). It is, roughly, the…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/eyring-factors.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The two factors of the Eyring equation – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/eyring-factors.html">
+<meta property="og:description" content="The Eyring equation is a product of two factors. The exponential factor has the form of an equilibrium constant, K = exp(−ΔG°/RT). It is, roughly, the…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The two factors of the Eyring equation</h1>
+    <p>The Eyring equation is a product of two factors. The exponential factor has the form of an equilibrium constant,
+    <i>K</i> = exp(−Δ<i>G</i>°/<i>RT</i>). It is, roughly, the fraction of the molecules that are at the top of the
+    barrier at any instant. The factor <i>k</i><sub>B</sub><i>T</i>/<i>h</i> is the rate at which these molecules pass over to the other
+    side.</p>
+    <p>For DMF at 25&nbsp;°C the barrier is 35.5 times <i>RT</i>. The exponential factor is 4.0 × 10<sup>−16</sup>,
+    <i>k</i><sub>B</sub><i>T</i>/<i>h</i> is 6.2 × 10<sup>12</sup>&nbsp;s<sup>−1</sup>, and their product is <i>k</i> = 2.5 × 10<sup>−3</sup>&nbsp;s<sup>−1</sup>. The mean
+    residence time τ = 1/<i>k</i> is 400&nbsp;s, about seven minutes.</p>
+    <p>The temperature, which is set with the slider, acts almost entirely through the exponential factor. Between
+    25&nbsp;°C and 150&nbsp;°C, <i>k</i><sub>B</sub><i>T</i>/<i>h</i> increases by a factor of 1.4 and the exponential factor by a factor of
+    35&nbsp;000. The mean residence time falls from seven minutes to eight milliseconds. The spectrum changes between
+    about 80&nbsp;°C and 150&nbsp;°C, where the mean residence time falls from 1.4&nbsp;s to 8&nbsp;ms.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sT">temperature: <span class="val" id="vT"></span></label><input type="range" id="sT" min="0" max="200" step="1" value="25"></div></div>
+    <div class="calc" id="calc" aria-live="polite"></div>
+    <canvas class="plot strip" id="cTau" data-lo="-3.6" data-hi="4.4" data-step="1" style="margin-top:22px" role="img" aria-label="The mean residence time on a logarithmic scale from milliseconds to hours, with a mark at the present value"></canvas>
+    <figcaption><b class="fignum"></b>The Eyring equation for DMF, factor by factor, at the temperature set with the slider.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/eyring.js"></script>
+</body>
+</html>

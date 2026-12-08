@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steps in opposite senses cancel – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Now we go to the other extreme, k = 1000 s−1 with the same Δν = 10 Hz. A stay in a site lasts one millisecond on average. During a stay in site A the phase…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/fast-stay.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Steps in opposite senses cancel – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/fast-stay.html">
+<meta property="og:description" content="Now we go to the other extreme, k = 1000 s−1 with the same Δν = 10 Hz. A stay in a site lasts one millisecond on average. During a stay in site A the phase…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Steps in opposite senses cancel</h1>
+    <p>Now we go to the other extreme, <i>k</i> = 1000&nbsp;s<sup>−1</sup> with the same Δν = 10&nbsp;Hz. A stay in a
+    site lasts one millisecond on average. During a stay in site A the phase of a nucleus advances by πΔν&thinsp;τ =
+    0.031&nbsp;rad, which is less than two degrees, and during the following stay in site B it goes back by about the
+    same amount.</p>
+    <p>Over a time that covers many stays, a nucleus spends very nearly half of the time in each site. The advances
+    and the retreats very nearly cancel, and its phase stays close to zero. The figure shows this for one nucleus
+    during 50&nbsp;ms, which is about 50 stays. The dashed lines are the phases of nuclei that do not exchange.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn" id="bNew">Another nucleus</button></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>in site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>in site B</span><span class="key"><span class="sw dash"></span>no exchange</span></div>
+    <canvas class="plot" id="cStay" data-k="1000" data-tmax="0.05" data-unit="rad" data-ymax="0.6" role="img" aria-label="The phase of one nucleus in fast exchange: a zigzag line that stays close to zero"></canvas>
+    <div class="readout" id="rStay" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The phase of one nucleus for <i>k</i> = 1000 s<sup>−1</sup> and Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/stay.js"></script>
+</body>
+</html>

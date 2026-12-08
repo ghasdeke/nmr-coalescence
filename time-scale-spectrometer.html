@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The time scale is not a property of the spectrometer – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="It follows from this definition that the NMR time scale is not a property of the spectrometer or of the NMR method as such.">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/time-scale-spectrometer.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The time scale is not a property of the spectrometer – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/time-scale-spectrometer.html">
+<meta property="og:description" content="It follows from this definition that the NMR time scale is not a property of the spectrometer or of the NMR method as such.">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The time scale is not a property of the spectrometer</h1>
+    <p>It follows from this definition that the NMR time scale is not a property of the spectrometer or of the NMR
+    method as such.</p>
+    <p>There are other times that characterize an NMR experiment: the period of the Larmor precession, which is 17
+    nanoseconds at 60&nbsp;MHz; the length of the radiofrequency pulse, which is some microseconds; and the time for
+    which the signal is recorded, which is of the order of seconds. None of these enters. What matters is only the
+    difference in frequency between the two signals that are being exchanged.</p>
+  </div>
+  <figure class="fig">
+    <canvas class="plot scale" id="cScale" data-kind="nmr" role="img" aria-label="A logarithmic scale of times from one nanosecond to ten seconds with four marks: the Larmor period, the length of the pulse, the NMR time scale of DMF and the time for which the signal is recorded"></canvas>
+    <div class="marks" id="lScale"></div>
+    <figcaption><b class="fignum"></b>Times in an NMR experiment at 60 MHz. Only the third decides whether an exchange is slow or fast.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/timescale.js"></script>
+</body>
+</html>

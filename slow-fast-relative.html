@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow or fast depends on the separation – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The angle depends on the separation of the two signals as well as on the rate constant. The same exchange can therefore be slow for one pair of signals and…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/slow-fast-relative.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Slow or fast depends on the separation – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/slow-fast-relative.html">
+<meta property="og:description" content="The angle depends on the separation of the two signals as well as on the rate constant. The same exchange can therefore be slow for one pair of signals and…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Slow or fast depends on the separation</h1>
+    <p>The angle depends on the separation of the two signals as well as on the rate constant. The same exchange can
+    therefore be slow for one pair of signals and fast for another. With <i>k</i> = 100&nbsp;s<sup>−1</sup>, two signals that are
+    200&nbsp;Hz apart are in slow exchange (the angle is 13&nbsp;rad), and two signals that are 2&nbsp;Hz apart are in
+    fast exchange (0.13&nbsp;rad).</p>
+    <p>‘Slow’ and ‘fast’ therefore do not describe the molecule alone. They describe the rate constant in relation to
+    the separation of the signals in hertz. This is what the expression ‘NMR time scale’ refers to; section 8 treats it
+    in detail.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK" min="0" max="4500" step="1" data-k="100"></div><div class="ctl wide"><label for="sD">separation Δν: <span class="val" id="vD"></span></label><input type="range" id="sD" min="0" max="3000" step="1"></div></div>
+    <div class="calc" id="calc" aria-live="polite"></div>
+    <canvas class="plot strip" id="cAngle" style="margin-top:22px" role="img" aria-label="A logarithmic scale of the angle from 1000 radians on the left to 0.001 radians on the right, with a mark at the present value"></canvas>
+    <figcaption><b class="fignum"></b>The same angle for any rate constant and any separation of the two signals.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/angle.js"></script>
+</body>
+</html>

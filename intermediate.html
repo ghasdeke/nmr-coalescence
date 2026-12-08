@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intermediate exchange – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Neither of the two arguments applies when the angle 2πΔν τ is of the order of one radian. The phase of a nucleus that has exchanged is then neither random…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/intermediate.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Intermediate exchange – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/intermediate.html">
+<meta property="og:description" content="Neither of the two arguments applies when the angle 2πΔν τ is of the order of one radian. The phase of a nucleus that has exchanged is then neither random…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Intermediate exchange</h1>
+    <p>Neither of the two arguments applies when the angle 2πΔν&thinsp;τ is of the order of one radian. The phase of a
+    nucleus that has exchanged is then neither random relative to the phases of the others, as in section 5, nor
+    almost equal to them, as in section 6. There is no equally simple argument for this range, but the model itself is unchanged.</p>
+    <p>The figure shows the spectra that the model gives when <i>k</i> is increased from 5 to 100&nbsp;s<sup>−1</sup>.
+    They show the behaviour of DMF in section 1: the two lines become broader, move together, merge, and then become
+    sharper.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sK">rate constant <i>k</i>: <span class="val" id="vK"></span></label><input type="range" id="sK"></div></div>
+    <canvas class="plot" id="cLines" data-k="5" data-kmin="5" data-kmax="100" data-read="general" role="img" aria-label="The spectrum of the model for the chosen rate constant"></canvas>
+    <div class="readout" id="rLines" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The spectrum for Δν = 10 Hz and rate constants from 5 to 100 s<sup>−1</sup>. Each spectrum is drawn to the same height.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/lines.js"></script>
+</body>
+</html>

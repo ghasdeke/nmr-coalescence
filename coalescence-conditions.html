@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditions for the coalescence formula – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The formula kc = πΔν/√2 holds for the situation of the model: two sites with equal populations, nuclei that are not coupled to other nuclei, and a natural…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/coalescence-conditions.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Conditions for the coalescence formula – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/coalescence-conditions.html">
+<meta property="og:description" content="The formula kc = πΔν/√2 holds for the situation of the model: two sites with equal populations, nuclei that are not coupled to other nuclei, and a natural…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Conditions for the coalescence formula</h1>
+    <p>The formula <i>k</i><sub>c</sub> = πΔν/√2 holds for the situation of the model: two sites with equal
+    populations, nuclei that are not coupled to other nuclei, and a natural line width that is small compared with
+    Δν.</p>
+    <p>The separation Δν to be used is the one that the two signals would have at <i>T</i><sub>c</sub> in the absence
+    of exchange. It is measured at temperatures at which the exchange is slow and extrapolated to
+    <i>T</i><sub>c</sub>; for liquid DMF it falls from 9.4&nbsp;Hz to 8.7&nbsp;Hz on approaching
+    <i>T</i><sub>c</sub>.</p>
+    <p>The figure shows the effect of a natural line width for Δν = 10&nbsp;Hz. A natural line width fills in the dip
+    between the two maxima, so that they merge at a smaller rate constant than πΔν/√2. For DMF at 60&nbsp;MHz a
+    natural line width of 0.3&nbsp;Hz lowers the temperature at which the maxima merge by a quarter of a degree. In
+    addition, each methyl signal of DMF is split by 0.5 or 0.8&nbsp;Hz by the formyl proton; unresolved, this
+    splitting acts like a further line width.</p>
+    <p class="source">T. Drakenberg, K.-I. Dahlqvist and S. Forsén, <i>J. Phys. Chem.</i>, 1972, <b>76</b>,
+    2178–2183; A. Allerhand, H. S. Gutowsky, J. Jonas and R. A. Meinzer, <i>J. Am. Chem. Soc.</i>, 1966,
+    <b>88</b>, 3185–3194; D. Kost, E. H. Carlson and M. Raban, <i>Chem. Commun.</i>, 1971, 656–657.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sW">natural line width: <span class="val" id="vW"></span></label><input type="range" id="sW" min="0" max="30" step="1" value="0"></div></div>
+    <canvas class="plot" id="cLines" data-k="20" data-mark="max" data-read="natural" role="img" aria-label="The spectrum for a rate constant of 20 per second with the chosen natural line width; the two maxima are marked"></canvas>
+    <div class="readout" id="rLines" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The spectrum for Δν = 10 Hz and <i>k</i> = 20 s<sup>−1</sup>, a little below coalescence, with a natural line width between 0 and 3 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/lines.js"></script>
+</body>
+</html>

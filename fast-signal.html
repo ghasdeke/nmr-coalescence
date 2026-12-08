@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The signal in fast exchange – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="It remains to find the signal, which is the average of cos φ. A sum of many independent steps has the bell-shaped (Gaussian) distribution, and for phases…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/fast-signal.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The signal in fast exchange – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/fast-signal.html">
+<meta property="og:description" content="It remains to find the signal, which is the average of cos φ. A sum of many independent steps has the bell-shaped (Gaussian) distribution, and for phases…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>The signal in fast exchange</h1>
+    <p>It remains to find the signal, which is the average of cos&thinsp;φ. A sum of many independent steps has the
+    bell-shaped (Gaussian) distribution, and for phases with such a distribution about zero the average of the cosine
+    is ⟨cos&thinsp;φ⟩ = exp(−⟨φ<sup>2</sup>⟩/2). With the mean square phase of the last page the signal is</p>
+    <p class="eq"><i>s</i>(<i>t</i>) = exp<span class="bigp">(</span>−<span
+    class="frac"><span>1</span><span>2</span></span>(πΔν)<sup>2</sup>&thinsp;τ<i>t</i><span class="bigp">)</span>.</p>
+    <p>The signal decays exponentially, without oscillating. The figure compares the formula with the signal of 4000
+    simulated nuclei.</p>
+    <p class="aside">For a small spread the relation between the two averages is easily checked: cos&thinsp;φ ≈ 1 −
+    φ<sup>2</sup>/2, so the average is 1 − ⟨φ<sup>2</sup>⟩/2, which is how the exponential begins.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><button class="btn" id="bNew">Other nuclei</button></div>
+    <div class="keys"><span class="key"><span class="sw band"></span>formula</span><span class="key"><span class="sw thin"></span>simulation</span></div>
+    <canvas class="plot" id="cEnsS" data-k="1000" data-tmax="4" data-n="4000" data-form="fast" role="img" aria-label="A signal that decays smoothly without oscillating; the simulated signal follows the formula"></canvas>
+    <div class="readout" id="rEns" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The signal for <i>k</i> = 1000 s<sup>−1</sup> and Δν = 10 Hz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/ensemble.js"></script>
+</body>
+</html>

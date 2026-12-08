@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the line is not infinitely sharp – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="The cancellation of advances and retreats is not perfect, and the remaining imperfection determines the width of the line. Suppose that up to the time t a…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/fast-spread.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why the line is not infinitely sharp – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/fast-spread.html">
+<meta property="og:description" content="The cancellation of advances and retreats is not perfect, and the remaining imperfection determines the width of the line. Suppose that up to the time t a…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>Why the line is not infinitely sharp</h1>
+    <p>The cancellation of advances and retreats is not perfect, and the remaining imperfection determines the width
+    of the line. Suppose that up to the time <i>t</i> a nucleus has spent the total time <i>t</i><sub>A</sub> in site
+    A and <i>t</i><sub>B</sub> in site B. Its phase is then</p>
+    <p class="eq">φ = πΔν&thinsp;(<i>t</i><sub>A</sub> − <i>t</i><sub>B</sub>).</p>
+    <p>The two times add up to <i>t</i>, and on average they are equal. Since the individual stays are of random
+    length, they are not exactly equal for any particular nucleus. The figure shows the phases of 300 nuclei. They
+    stay together near the <i>x</i> axis and spread out only slowly.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sTime">time after the pulse: <span class="val" id="vTime"></span></label><input type="range" id="sTime"></div><button class="btn" id="bPlay">Play</button></div>
+    <div class="keys"><span class="key"><span class="dot" style="background:var(--a)"></span>in site A</span><span class="key"><span class="dot" style="background:var(--b)"></span>in site B</span></div>
+    <canvas class="plot round" id="cEns" data-k="1000" data-tmax="2" data-n="4000" data-t="0.5" data-form="fast" role="img" aria-label="Points on a circle that stay together near the x axis and spread out slowly"></canvas>
+    <div class="readout" id="rEns" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The phases of 300 nuclei for <i>k</i> = 1000 s<sup>−1</sup> and Δν = 10 Hz. The arrow is the average of 4000 nuclei.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/ensemble.js"></script>
+</body>
+</html>

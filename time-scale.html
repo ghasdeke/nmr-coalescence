@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A definition of the NMR time scale – Chemical exchange in NMR spectra</title>
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="We can now say precisely what is meant by the NMR time scale. In the last three sections the appearance of the spectrum was decided by the angle 2πΔν τ.…">
+<meta name="author" content="Shadan Ghassemi">
+<link rel="canonical" href="https://ghasdeke.github.io/nmr-coalescence/time-scale.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Chemical exchange in NMR spectra">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A definition of the NMR time scale – Chemical exchange in NMR spectra">
+<meta property="og:url" content="https://ghasdeke.github.io/nmr-coalescence/time-scale.html">
+<meta property="og:description" content="We can now say precisely what is meant by the NMR time scale. In the last three sections the appearance of the spectrum was decided by the angle 2πΔν τ.…">
+</head>
+<body>
+<main class="two">
+  <div class="text">
+    <h1>A definition of the NMR time scale</h1>
+    <p>We can now say precisely what is meant by the NMR time scale. In the last three sections the appearance of the
+    spectrum was decided by the angle 2πΔν&thinsp;τ. This angle is the ratio of two times: the mean residence time τ,
+    and the time</p>
+    <p class="eq"><span class="frac"><span>1</span><span>2πΔν</span></span></p>
+    <p>that the contributions of the two sites need to move one radian apart. The exchange is slow when the residence
+    time is much longer than this time, and fast when it is much shorter. At coalescence the residence time is 2√2
+    times as long, τ<sub>c</sub> = √2/(πΔν).</p>
+    <p>The time 1/(2πΔν) is thus the yardstick against which the residence time is measured, and it is this that is
+    called the NMR time scale. For the methyl signals of DMF at 60&nbsp;MHz it is 17&nbsp;ms.</p>
+    <p class="source">The same criterion: M. H. Levitt, <i>Spin Dynamics</i>, 2nd edn, Wiley, 2008, section 19.2.</p>
+  </div>
+  <figure class="fig">
+    <div class="controls"><div class="ctl wide"><label for="sT">temperature: <span class="val" id="vT"></span></label><input type="range" id="sT" min="25" max="160" step="1" value="100"></div></div>
+    <div class="keys"><span class="key"><span class="tri"></span>mean residence time at this temperature</span></div>
+    <canvas class="plot scale" id="cScale" data-kind="dmf" role="img" aria-label="A logarithmic scale of times from one millisecond to one thousand seconds with the NMR time scale, the residence time at coalescence and the residence time at the chosen temperature"></canvas>
+    <div class="marks" id="lScale"></div>
+    <div class="readout" id="rScale" aria-live="polite"></div>
+    <figcaption><b class="fignum"></b>The mean residence time of a methyl group of DMF and the NMR time scale of its two signals at 60 MHz.</figcaption>
+  </figure>
+</main>
+<script src="js/core.js"></script>
+<script src="js/timescale.js"></script>
+</body>
+</html>
