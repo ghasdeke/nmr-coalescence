@@ -528,7 +528,7 @@ function chrome() {
   const foot = document.createElement('footer'); foot.className = 'site';
   foot.innerHTML = 'Everything on these pages is calculated in your browser; nothing is loaded from other servers. ' +
     '<a href="checks.html">How the calculations were checked</a>.' + (idx >= 0 || start ? ' The arrow keys ← and → turn the pages.' : '') +
-    '<span class="legal">© 2026 Shadan Ghassemi · <a href="about.html">About these pages</a> · ' +
+    '<span class="legal">© 2026 Shadan Ghassemi, <a href="legal.html">CC BY-NC 4.0</a> · <a href="about.html">About these pages</a> · ' +
     '<a href="legal.html">Legal notice (Impressum)</a> · <a href="privacy.html">Privacy</a></span>';
   document.body.appendChild(foot);
 }
