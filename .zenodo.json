@@ -1,0 +1,29 @@
+{
+  "title": "Chemical exchange in NMR spectra: coalescence and the NMR time scale",
+  "upload_type": "lesson",
+  "description": "<p>A step-by-step explanation of the coalescence of two NMR signals under chemical exchange, with the two methyl signals of N,N-dimethylformamide as the example: why the signals become broad, merge and become sharp again when the sample is heated, what the NMR time scale is, and how the barrier to rotation is obtained from the coalescence temperature. 100 short pages with interactive figures; every curve is calculated in the browser and checked against an independent reference.</p><p>The pages are online at <a href=\"https://ghasdeke.github.io/nmr-coalescence/\">https://ghasdeke.github.io/nmr-coalescence/</a>. This record holds the files of the published pages: after unpacking, <code>index.html</code> opens them in a browser without an internet connection.</p><p>The pages were created with the help of Claude Code, an AI coding assistant.</p>",
+  "creators": [
+    {
+      "name": "Ghassemi, Shadan"
+    }
+  ],
+  "license": "cc-by-nc-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "NMR spectroscopy",
+    "chemical exchange",
+    "coalescence",
+    "NMR time scale",
+    "dynamic NMR",
+    "Eyring equation",
+    "teaching"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://ghasdeke.github.io/nmr-coalescence/",
+      "relation": "isIdenticalTo",
+      "resource_type": "lesson"
+    }
+  ]
+}
